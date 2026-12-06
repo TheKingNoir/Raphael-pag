@@ -50,6 +50,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+            padding-left: 72px;
         }
 
         /* Canvas de fondo eléctrico */
@@ -83,76 +84,25 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        /* Barra superior minimalista */
-        .topbar {
+        /* Badge de estado flotante arriba a la derecha */
+        .status-badge-floating {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 70px;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            top: 18px;
+            right: 20px;
             z-index: 900;
-            background: rgba(3, 5, 8, 0.55);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .menu-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.6);
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            padding: 9px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-        }
-
-        .menu-btn:hover {
-            border-color: var(--glass-border-hover);
-            background: rgba(20, 32, 54, 0.8);
-        }
-
-        .menu-btn:active {
-            transform: scale(0.97);
-        }
-
-        .brand-mini {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.14em;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            display: none;
-        }
-
-        @media (min-width: 640px) {
-            .brand-mini {
-                display: block;
-            }
-        }
-
-        /* Insignia de estado */
-        .status-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(10, 16, 28, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: rgba(10, 16, 28, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             color: var(--text-main);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .status-dot {
@@ -169,132 +119,175 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Fondo oscuro cuando se abre el menú */
-        .menu-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            z-index: 1000;
-        }
-
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Menú lateral Glassmorphism */
-        .side-menu {
+        /* --- Sidebar Colapsable (Icon Rail) --- */
+        .sidebar {
             position: fixed;
             top: 0;
             left: 0;
-            height: 100%;
-            width: 280px;
-            max-width: 85vw;
-            transform: translateX(-100%);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            height: 100vh;
+            width: 72px;
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            background: rgba(6, 10, 18, 0.88);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border-right: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
+            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 1001;
-            padding: 24px 18px;
-            display: flex;
-            flex-direction: column;
-            background: rgba(6, 10, 18, 0.84);
-            backdrop-filter: blur(26px) saturate(150%);
-            -webkit-backdrop-filter: blur(26px) saturate(150%);
-            border-right: 1px solid rgba(56, 189, 248, 0.18);
-            box-shadow: 20px 0 60px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
         }
 
-        .side-menu.open {
-            transform: translateX(0);
+        @media (hover: hover) {
+            .sidebar:hover {
+                width: 245px;
+            }
         }
 
-        .side-menu-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 10px 20px 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            margin-bottom: 16px;
+        .sidebar.expanded {
+            width: 245px;
         }
 
-        .side-menu-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 0.08em;
-            color: var(--text-main);
-        }
-
-        .close-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .close-btn:hover {
-            color: #fff;
-            border-color: var(--glass-border-hover);
-            background: rgba(56, 189, 248, 0.1);
-        }
-
-        .side-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
-        }
-
-        .side-nav a {
+        .sidebar-header {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 11px 14px;
-            border-radius: 10px;
+            padding: 4px 2px 18px 2px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .sidebar-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            border: 1px solid rgba(125, 211, 252, 0.6);
+            box-shadow: 0 0 18px rgba(0, 168, 255, 0.4);
+            display: grid;
+            place-items: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .sidebar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar.expanded .sidebar-brand,
+        .sidebar:hover .sidebar-brand {
+            opacity: 1;
+        }
+
+        .nav-section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 12px 10px 6px 10px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .sidebar.expanded .nav-section-label,
+        .sidebar:hover .nav-section-label {
+            opacity: 1;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 12px;
+            border-radius: 12px;
             text-decoration: none;
             color: var(--text-muted);
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-weight: 500;
+            white-space: nowrap;
             border: 1px solid transparent;
-            transition: all 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .side-nav a svg {
-            width: 18px;
-            height: 18px;
+        .sidebar-nav a svg {
+            width: 21px;
+            height: 21px;
             stroke: currentColor;
             flex-shrink: 0;
-            opacity: 0.8;
         }
 
-        .side-nav a:hover,
-        .side-nav a.active {
-            color: var(--text-main);
-            background: rgba(56, 189, 248, 0.09);
-            border-color: rgba(56, 189, 248, 0.22);
+        .sidebar-nav a span {
+            opacity: 0;
+            transition: opacity 0.2s ease;
         }
 
-        .side-nav a:hover svg,
-        .side-nav a.active svg {
-            color: var(--electric-cyan);
+        .sidebar.expanded .sidebar-nav a span,
+        .sidebar:hover .sidebar-nav a span {
             opacity: 1;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22) 0%, rgba(56, 189, 248, 0.1) 100%);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(0, 168, 255, 0.18);
+        }
+
+        .sidebar-nav a:hover svg,
+        .sidebar-nav a.active svg {
+            color: var(--electric-cyan);
+        }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            z-index: 1000;
+        }
+
+        .sidebar-backdrop.active {
+            opacity: 1;
+            visibility: visible;
         }
 
         /* Contenedor principal */
         main {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 112px 20px 60px 20px;
+            padding: 72px 20px 60px 20px;
         }
 
         /* Tarjeta Hero en Glassmorphism */
@@ -470,7 +463,6 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
-        /* En pantallas móviles se organizan simétricamente en 2x2 */
         @media (max-width: 768px) {
             .btn-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -506,7 +498,7 @@
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
         }
 
@@ -596,11 +588,22 @@
         }
 
         @media (max-width: 600px) {
+            body {
+                padding-left: 62px;
+            }
+            .sidebar {
+                width: 62px;
+                padding: 14px 9px;
+            }
+            .sidebar-logo {
+                width: 40px;
+                height: 40px;
+            }
             .hero-card {
                 padding: 36px 20px;
             }
             main {
-                padding-top: 96px;
+                padding-top: 72px;
             }
         }
     </style>
@@ -611,66 +614,59 @@
     <canvas id="electric-canvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
 
-    <!-- Barra superior -->
-    <header class="topbar">
-        <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menú de navegación">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <span>Menú</span>
-        </button>
+    <!-- Badge de estado flotante -->
+    <div class="status-badge-floating">
+        <span class="status-dot"></span>
+        <span>En Línea</span>
+    </div>
 
-        <span class="brand-mini">RAPHAEL // WA-BOT</span>
+    <!-- Backdrop para cerrar al tocar fuera en celular -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
 
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>En Línea</span>
-        </div>
-    </header>
-
-    <!-- Overlay y Menú Lateral -->
-    <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
-
-    <aside id="sideMenu" class="side-menu" aria-label="Navegación principal">
-        <div class="side-menu-header">
-            <span class="side-menu-title">NAVEGACIÓN</span>
-            <button class="close-btn" onclick="closeMenu()" aria-label="Cerrar menú">&times;</button>
+    <!-- Sidebar Colapsable -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+        <div class="sidebar-header" onclick="toggleSidebar()" title="Expandir o contraer menú">
+            <div class="sidebar-logo">R</div>
+            <span class="sidebar-brand">RAPHAEL BOT</span>
         </div>
 
-        <nav class="side-nav">
+        <nav class="sidebar-nav">
+            <span class="nav-section-label">Principal</span>
             <a href="index.html" class="active">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                Inicio
+                <span>Inicio</span>
             </a>
             <a href="../pestañas/comandos.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                Comandos
-            </a>
-            <a href="../pestañas/apis.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                APIs
+                <span>Comandos</span>
             </a>
             <a href="../pestañas/vincular.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Vincular
+                <span>Vincular</span>
             </a>
+
+            <span class="nav-section-label">Herramientas</span>
             <a href="../pestañas/Personalizar.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Personalizar
+                <span>Personalizar</span>
             </a>
-            <a href="../pestañas/juegos.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-                Juegos
-            </a>
-            <a href="../pestañas/donaciones.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                Donaciones
+            <a href="../pestañas/apis.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                <span>APIs</span>
             </a>
             <a href="../pestañas/statusnumber.html">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Ban Check
+                <span>Ban Check</span>
+            </a>
+
+            <span class="nav-section-label">Extras</span>
+            <a href="../pestañas/juegos.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+                <span>Juegos</span>
+            </a>
+            <a href="../pestañas/donaciones.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>Donaciones</span>
             </a>
         </nav>
     </aside>
@@ -775,22 +771,19 @@
     </footer>
 
     <script>
-        /* --- Control del Menú Lateral --- */
-        const sideMenu = document.getElementById("sideMenu");
-        const menuOverlay = document.getElementById("menuOverlay");
+        /* --- Control del Sidebar Colapsable --- */
+        const sidebar = document.getElementById("sidebar");
+        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
-        function toggleMenu() {
-            const isOpen = sideMenu.classList.toggle("open");
-            menuOverlay.classList.toggle("active", isOpen);
-        }
-
-        function closeMenu() {
-            sideMenu.classList.remove("open");
-            menuOverlay.classList.remove("active");
+        function toggleSidebar(forceState) {
+            const isExpanded = typeof forceState === "boolean"
+                ? sidebar.classList.toggle("expanded", forceState)
+                : sidebar.classList.toggle("expanded");
+            sidebarBackdrop.classList.toggle("active", isExpanded);
         }
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeMenu();
+            if (e.key === "Escape") toggleSidebar(false);
         });
 
         /* --- Fondo Eléctrico Azul en Canvas --- */
@@ -811,7 +804,6 @@
             initConduits();
         }
 
-        /* Líneas de corriente base que fluyen suavemente detrás del vidrio */
         function initConduits() {
             conduits = [];
             const count = width < 768 ? 4 : 6;
@@ -829,7 +821,6 @@
             }
         }
 
-        /* Genera un segmento de rayo realista usando desplazamiento de punto medio */
         function buildLightningPath(x1, y1, x2, y2, displace) {
             if (displace < 6) {
                 return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
