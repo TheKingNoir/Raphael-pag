@@ -8,7 +8,7 @@
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -23,6 +23,8 @@
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --text-dim: #64748b;
+            --success: #22c55e;
+            --danger: #f87171;
         }
 
         * {
@@ -150,9 +152,14 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background-color: #22c55e;
+            background-color: var(--success);
             box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
             animation: pulseDot 2.4s ease-in-out infinite;
+        }
+
+        .status-dot.offline {
+            background-color: var(--danger);
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
         }
 
         @keyframes pulseDot {
@@ -357,18 +364,15 @@
         .link-card h3 {
             font-family: 'Space Grotesk', sans-serif;
             color: #ffffff;
-            margin-bottom: 22px;
+            margin-bottom: 8px;
             font-size: 1.3rem;
             font-weight: 600;
         }
 
-        /* Botones de método alineados */
-        .method-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            max-width: 440px;
-            margin: 0 auto 26px auto;
+        .link-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
         }
 
         .btn {
@@ -377,14 +381,21 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            min-height: 44px;
-            padding: 10px 16px;
+            min-height: 46px;
+            padding: 10px 18px;
             border-radius: 11px;
             font-family: 'Inter', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
-            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+            text-decoration: none;
+            transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
         }
 
         .btn svg {
@@ -393,11 +404,11 @@
             flex-shrink: 0;
         }
 
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             transform: translateY(-2px);
         }
 
-        .btn:active {
+        .btn:active:not(:disabled) {
             transform: translateY(0) scale(0.98);
         }
 
@@ -408,29 +419,28 @@
             box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             box-shadow: 0 10px 28px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
 
         .btn-glass {
             background: rgba(15, 23, 42, 0.55);
-            color: var(--text-muted);
+            color: var(--text-main);
             border: 1px solid var(--glass-border);
             backdrop-filter: blur(10px);
         }
 
-        .btn-glass:hover {
+        .btn-glass:hover:not(:disabled) {
             background: rgba(20, 34, 58, 0.78);
             border-color: var(--glass-border-hover);
             color: #ffffff;
         }
 
-        /* Caja de autenticación (QR / Código) */
+        /* Caja de autenticación */
         .auth-box {
             background: rgba(5, 9, 18, 0.65);
             padding: 32px 24px;
             border-radius: 16px;
-            min-height: 250px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -439,34 +449,33 @@
             box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
         }
 
-        .auth-hint {
-            color: var(--text-muted);
-            font-size: 0.92rem;
+        .field-group {
+            width: 100%;
+            max-width: 360px;
+            text-align: left;
             margin-bottom: 16px;
         }
 
-        .status-text {
+        .field-label {
+            display: block;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             color: var(--electric-cyan);
-        }
-
-        .status-text.error {
-            color: #f87171;
+            margin-bottom: 6px;
         }
 
         .phone-input {
             padding: 13px 16px;
             width: 100%;
-            max-width: 320px;
             border-radius: 11px;
             border: 1px solid var(--glass-border);
-            background: rgba(10, 16, 28, 0.8);
+            background: rgba(10, 16, 28, 0.85);
             color: var(--text-main);
-            margin-bottom: 16px;
             text-align: center;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1rem;
+            font-size: 0.98rem;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -481,27 +490,66 @@
         }
 
         .btn-request {
-            max-width: 240px;
+            max-width: 360px;
+            margin-top: 6px;
+        }
+
+        .status-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86rem;
+            color: var(--electric-cyan);
+        }
+
+        .status-text.error {
+            color: var(--danger);
+        }
+
+        .status-text.success {
+            color: var(--success);
         }
 
         #display-code {
-            margin-top: 20px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.05rem;
-            color: var(--electric-cyan);
+            margin-top: 22px;
+            width: 100%;
+            max-width: 420px;
             min-height: 28px;
+        }
+
+        .code-result-card {
+            background: rgba(10, 18, 34, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
         }
 
         .code-pill {
             display: inline-block;
-            margin-left: 8px;
             color: #ffffff;
             background: rgba(14, 165, 233, 0.16);
-            padding: 6px 14px;
-            border-radius: 8px;
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            letter-spacing: 0.12em;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            letter-spacing: 0.14em;
             font-weight: 600;
+            user-select: all;
+        }
+
+        .code-steps {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .btn-copy {
+            max-width: 220px;
+            min-height: 38px;
+            font-size: 0.82rem;
         }
 
         footer {
@@ -522,12 +570,11 @@
             .link-card {
                 padding: 24px 18px;
             }
-            .method-buttons {
-                grid-template-columns: 1fr;
+            .auth-box {
+                padding: 24px 16px;
             }
         }
     </style>
-    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
 </head>
 <body>
 
@@ -549,8 +596,8 @@
         <span class="brand-mini">RAPHAEL // VINCULAR</span>
 
         <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>En Línea</span>
+            <span id="api-dot" class="status-dot"></span>
+            <span id="api-status-text">En Línea</span>
         </div>
     </header>
 
@@ -609,34 +656,30 @@
                 </svg>
             </div>
             <span class="hero-kicker">Device Pairing</span>
-            <h1>VINCULA TU DISPOSITIVO</h1>
-            <p>Conecta tu WhatsApp a Raphael-WA-BOT de forma rápida y segura.</p>
+            <h1>VINCULA TU SUB-BOT</h1>
+            <p>Ingresa tu token de licencia y tu número de WhatsApp para recibir tu código de vinculación.</p>
         </section>
 
         <section class="link-card glass">
-            <h3>Selecciona el método de vinculación</h3>
+            <h3>Vinculación por Código</h3>
+            <p class="link-subtitle">Tu licencia se activará automáticamente al conectar el dispositivo.</p>
 
-            <div class="method-buttons">
-                <button id="btn-qr" class="btn btn-primary" onclick="showMethod('qr')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14h1v7h-7v-1"/></svg>
-                    Código QR
-                </button>
-                <button id="btn-code" class="btn btn-glass" onclick="showMethod('code')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                    Código Numérico
-                </button>
-            </div>
-
-            <div id="qr-section" class="auth-box">
-                <div id="qr-content">
-                    <p class="status-text">Conectando con el servidor...</p>
+            <div class="auth-box">
+                <div class="field-group">
+                    <label class="field-label" for="token-input">Token de Licencia</label>
+                    <input type="text" id="token-input" class="phone-input" placeholder="Ej: RAPH-BOT-XXXX" autocomplete="off">
                 </div>
-            </div>
 
-            <div id="code-section" class="auth-box" style="display: none;">
-                <p class="auth-hint">Ingresa tu número con código de país</p>
-                <input type="text" id="phone-input" class="phone-input" placeholder="Ej: 584123456789">
-                <button class="btn btn-primary btn-request" onclick="requestPairingCode()">Obtener Código</button>
+                <div class="field-group">
+                    <label class="field-label" for="phone-input">Número de WhatsApp (con código de país)</label>
+                    <input type="text" id="phone-input" class="phone-input" placeholder="Ej: 584121234567" inputmode="numeric" autocomplete="off">
+                </div>
+
+                <button id="btn-pair" class="btn btn-primary btn-request" onclick="requestPairingCode()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    Generar Código
+                </button>
+
                 <div id="display-code"></div>
             </div>
         </section>
@@ -647,6 +690,9 @@
     </footer>
 
     <script>
+        /* --- URL DE TU API EN CLOUDFLARE TUNNEL --- */
+        const API_URL = "https://api.raphaelbot.com";
+
         /* --- Control del Menú Lateral --- */
         const sideMenu = document.getElementById("sideMenu");
         const menuOverlay = document.getElementById("menuOverlay");
@@ -665,71 +711,133 @@
             if (e.key === "Escape") closeMenu();
         });
 
-        /* --- Lógica de Vinculación (Socket.IO + Pairing Code) --- */
-        const SOCKET_URL = "https://tu-vps-ip-o-dominio.com:3000";
-        const socket = io(SOCKET_URL, { autoConnect: false });
+        /* --- Verificar estado de la API --- */
+        async function checkApiHealth() {
+            const dot = document.getElementById("api-dot");
+            const txt = document.getElementById("api-status-text");
+            try {
+                const res = await fetch(`${API_URL}/api/health`);
+                const data = await res.json();
+                if (data.ok) {
+                    dot.classList.remove("offline");
+                    txt.textContent = "En Línea";
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                dot.classList.add("offline");
+                txt.textContent = "Sin Conexión";
+            }
+        }
+        checkApiHealth();
 
-        function showMethod(method) {
-            const qrSection = document.getElementById('qr-section');
-            const codeSection = document.getElementById('code-section');
-            const btnQr = document.getElementById('btn-qr');
-            const btnCode = document.getElementById('btn-code');
+        /* --- Lógica de Vinculación con Token --- */
+        let statusInterval = null;
 
-            if (method === 'qr') {
-                qrSection.style.display = 'flex';
-                codeSection.style.display = 'none';
-                btnQr.className = 'btn btn-primary';
-                btnCode.className = 'btn btn-glass';
-                if (!socket.connected) socket.connect();
-            } else {
-                qrSection.style.display = 'none';
-                codeSection.style.display = 'flex';
-                btnQr.className = 'btn btn-glass';
-                btnCode.className = 'btn btn-primary';
-                if (socket.connected) socket.disconnect();
+        function stopPolling() {
+            if (statusInterval) {
+                clearInterval(statusInterval);
+                statusInterval = null;
             }
         }
 
-        socket.on('connect', () => {
-            document.getElementById('qr-content').innerHTML = '<p class="status-text">Esperando código QR del bot...</p>';
-        });
+        function copyCode(codeText, btnEl) {
+            navigator.clipboard.writeText(codeText).then(() => {
+                const prev = btnEl.textContent;
+                btnEl.textContent = "¡Código Copiado!";
+                setTimeout(() => { btnEl.textContent = prev; }, 2000);
+            });
+        }
 
-        socket.on('qr', (qrImageSrc) => {
-            document.getElementById('qr-content').innerHTML = `<img src="${qrImageSrc}" alt="Código QR de WhatsApp" style="max-width: 210px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.4); box-shadow: 0 0 24px rgba(0, 168, 255, 0.28);">`;
-        });
+        function startStatusPolling(phone) {
+            stopPolling();
+            let attempts = 0;
+            statusInterval = setInterval(async () => {
+                attempts++;
+                if (attempts > 45) {
+                    stopPolling();
+                    return;
+                }
+                try {
+                    const res = await fetch(`${API_URL}/api/subbot/status?phone=${encodeURIComponent(phone)}`);
+                    const data = await res.json();
+                    const liveEl = document.getElementById("live-status");
+                    if (!liveEl) return;
 
-        socket.on('disconnect', () => {
-            document.getElementById('qr-content').innerHTML = '<p class="status-text error">Desconectado del servidor.</p>';
-        });
+                    if (data.connected || data.pairingStatus === "connected") {
+                        stopPolling();
+                        document.getElementById("display-code").innerHTML = `
+                            <div class="code-result-card">
+                                <span class="status-text success">✔ Sub-Bot conectado correctamente</span>
+                                <p class="code-steps">Tu sesión (+${data.phone}) ya está activa.${data.remaining ? `<br>Tiempo restante: <strong>${data.remaining}</strong>` : ""}</p>
+                                <a href="../pestañas/Personalizar.html" class="btn btn-primary btn-copy">Personalizar mi Bot</a>
+                            </div>
+                        `;
+                    } else if (data.pairingStatus === "failed") {
+                        stopPolling();
+                        liveEl.className = "status-text error";
+                        liveEl.textContent = data.message || "La vinculación falló. Intenta de nuevo.";
+                    }
+                } catch {}
+            }, 3000);
+        }
 
-        function requestPairingCode() {
-            const phoneNumber = document.getElementById('phone-input').value.trim();
-            const displayDiv = document.getElementById('display-code');
+        async function requestPairingCode() {
+            const token = document.getElementById("token-input").value.trim().toUpperCase();
+            const phone = document.getElementById("phone-input").value.replace(/\D/g, "");
+            const displayDiv = document.getElementById("display-code");
+            const btn = document.getElementById("btn-pair");
 
-            if (!phoneNumber) {
-                alert("Por favor, ingresa un número de teléfono válido.");
+            if (!token) {
+                displayDiv.innerHTML = '<span class="status-text error">Ingresa tu token de licencia.</span>';
+                return;
+            }
+            if (!phone || phone.length < 10) {
+                displayDiv.innerHTML = '<span class="status-text error">Ingresa un número válido con código de país (ej: 584121234567).</span>';
                 return;
             }
 
-            displayDiv.innerHTML = '<span class="status-text">Solicitando código...</span>';
+            stopPolling();
+            btn.disabled = true;
+            btn.textContent = "Generando código...";
+            displayDiv.innerHTML = '<span class="status-text">Validando licencia y solicitando código a WhatsApp...</span>';
 
-            fetch(`${SOCKET_URL}/pairing-code`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone: phoneNumber })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.code) {
-                    displayDiv.innerHTML = `Tu código es:<span class="code-pill">${data.code}</span>`;
-                } else {
-                    displayDiv.innerHTML = `<span class="status-text error">Error al generar el código.</span>`;
+            try {
+                const res = await fetch(`${API_URL}/api/subbot/pair`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ token, phone })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    displayDiv.innerHTML = `<span class="status-text error">${data.message || "No se pudo generar el código."}</span>`;
+                    return;
                 }
-            })
-            .catch(error => {
-                console.error("Error:", error);
-                displayDiv.innerHTML = `<span class="status-text error">No se pudo conectar con la VPS.</span>`;
-            });
+
+                const cleanCode = data.rawCode || data.code;
+                displayDiv.innerHTML = `
+                    <div class="code-result-card">
+                        <span class="status-text">Tu código de vinculación:</span>
+                        <span class="code-pill">${data.code}</span>
+                        <button class="btn btn-glass btn-copy" onclick="copyCode('${cleanCode}', this)">Copiar Código</button>
+                        <p class="code-steps">
+                            WhatsApp → Dispositivos vinculados → Vincular un dispositivo → <strong>Vincular con el número de teléfono</strong>.
+                        </p>
+                        <span id="live-status" class="status-text">Esperando confirmación en WhatsApp...</span>
+                    </div>
+                `;
+                startStatusPolling(data.phone || phone);
+            } catch (error) {
+                console.error(error);
+                displayDiv.innerHTML = '<span class="status-text error">No se pudo conectar con el servidor de Raphael.</span>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    Generar Código
+                `;
+            }
         }
 
         /* --- Fondo Eléctrico Azul en Canvas --- */
