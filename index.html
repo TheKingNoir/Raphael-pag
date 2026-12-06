@@ -50,7 +50,6 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            padding-left: 72px;
         }
 
         /* Canvas de fondo eléctrico */
@@ -84,11 +83,67 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
+        /* --- Botón Flotante R + Flecha --- */
+        .nav-trigger {
+            position: fixed;
+            top: 16px;
+            left: 18px;
+            z-index: 1002;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 14px;
+            background: rgba(8, 14, 26, 0.78);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-trigger:hover {
+            border-color: rgba(56, 189, 248, 0.6);
+            background: rgba(12, 22, 40, 0.9);
+            box-shadow: 0 12px 32px rgba(0, 168, 255, 0.22);
+        }
+
+        .nav-trigger:active {
+            transform: scale(0.96);
+        }
+
+        .nav-logo-r {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            border: 1px solid rgba(125, 211, 252, 0.65);
+            box-shadow: 0 0 14px rgba(0, 168, 255, 0.45);
+            display: grid;
+            place-items: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        .nav-arrow {
+            width: 16px;
+            height: 16px;
+            color: var(--electric-cyan);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-trigger.open .nav-arrow {
+            transform: rotate(180deg);
+        }
+
         /* Badge de estado flotante arriba a la derecha */
         .status-badge-floating {
             position: fixed;
-            top: 18px;
-            right: 20px;
+            top: 20px;
+            right: 18px;
             z-index: 900;
             display: inline-flex;
             align-items: center;
@@ -119,175 +174,147 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* --- Sidebar Colapsable (Icon Rail) --- */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: 72px;
-            padding: 18px 12px;
-            display: flex;
-            flex-direction: column;
-            background: rgba(6, 10, 18, 0.88);
-            backdrop-filter: blur(22px) saturate(150%);
-            -webkit-backdrop-filter: blur(22px) saturate(150%);
-            border-right: 1px solid rgba(56, 189, 248, 0.2);
-            box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 1001;
-            overflow: hidden;
-        }
-
-        @media (hover: hover) {
-            .sidebar:hover {
-                width: 245px;
-            }
-        }
-
-        .sidebar.expanded {
-            width: 245px;
-        }
-
-        .sidebar-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 4px 2px 18px 2px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .sidebar-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            border: 1px solid rgba(125, 211, 252, 0.6);
-            box-shadow: 0 0 18px rgba(0, 168, 255, 0.4);
-            display: grid;
-            place-items: center;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #ffffff;
-            flex-shrink: 0;
-        }
-
-        .sidebar-brand {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            color: #ffffff;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .sidebar.expanded .sidebar-brand,
-        .sidebar:hover .sidebar-brand {
-            opacity: 1;
-        }
-
-        .nav-section-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            padding: 12px 10px 6px 10px;
-            white-space: nowrap;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .sidebar.expanded .nav-section-label,
-        .sidebar:hover .nav-section-label {
-            opacity: 1;
-        }
-
-        .sidebar-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: none;
-        }
-
-        .sidebar-nav::-webkit-scrollbar {
-            display: none;
-        }
-
-        .sidebar-nav a {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 11px 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            font-weight: 500;
-            white-space: nowrap;
-            border: 1px solid transparent;
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .sidebar-nav a svg {
-            width: 21px;
-            height: 21px;
-            stroke: currentColor;
-            flex-shrink: 0;
-        }
-
-        .sidebar-nav a span {
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .sidebar.expanded .sidebar-nav a span,
-        .sidebar:hover .sidebar-nav a span {
-            opacity: 1;
-        }
-
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
-            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22) 0%, rgba(56, 189, 248, 0.1) 100%);
-            border-color: rgba(56, 189, 248, 0.45);
-            color: #ffffff;
-            box-shadow: 0 0 18px rgba(0, 168, 255, 0.18);
-        }
-
-        .sidebar-nav a:hover svg,
-        .sidebar-nav a.active svg {
-            color: var(--electric-cyan);
-        }
-
-        .sidebar-backdrop {
+        /* Backdrop invisible/sutil para cerrar al tocar fuera */
+        .cascade-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(3px);
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(2px);
             opacity: 0;
             visibility: hidden;
             transition: opacity 0.25s ease, visibility 0.25s ease;
             z-index: 1000;
         }
 
-        .sidebar-backdrop.active {
+        .cascade-backdrop.active {
             opacity: 1;
             visibility: visible;
+        }
+
+        /* --- Menú Desplegable en Cascada --- */
+        .cascade-menu {
+            position: fixed;
+            top: 72px;
+            left: 18px;
+            width: 245px;
+            max-height: calc(100vh - 92px);
+            overflow-y: auto;
+            padding: 12px;
+            border-radius: 18px;
+            background: rgba(6, 10, 18, 0.92);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 168, 255, 0.12);
+            z-index: 1001;
+            transform-origin: top left;
+            opacity: 0;
+            transform: translateY(-12px) scale(0.95);
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+            scrollbar-width: none;
+        }
+
+        .cascade-menu::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cascade-menu.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .cascade-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 10px 10px 4px 10px;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .nav-section-label:first-child {
+            padding-top: 4px;
+        }
+
+        .cascade-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 11px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition:
+                opacity 0.28s ease,
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .cascade-nav a svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            flex-shrink: 0;
+        }
+
+        .cascade-menu.open .nav-section-label,
+        .cascade-menu.open .cascade-nav a {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Retraso escalonado para el efecto cascada */
+        .cascade-menu.open .cascade-nav > :nth-child(1)  { transition-delay: 0.02s; }
+        .cascade-menu.open .cascade-nav > :nth-child(2)  { transition-delay: 0.05s; }
+        .cascade-menu.open .cascade-nav > :nth-child(3)  { transition-delay: 0.08s; }
+        .cascade-menu.open .cascade-nav > :nth-child(4)  { transition-delay: 0.11s; }
+        .cascade-menu.open .cascade-nav > :nth-child(5)  { transition-delay: 0.14s; }
+        .cascade-menu.open .cascade-nav > :nth-child(6)  { transition-delay: 0.17s; }
+        .cascade-menu.open .cascade-nav > :nth-child(7)  { transition-delay: 0.20s; }
+        .cascade-menu.open .cascade-nav > :nth-child(8)  { transition-delay: 0.23s; }
+        .cascade-menu.open .cascade-nav > :nth-child(9)  { transition-delay: 0.26s; }
+        .cascade-menu.open .cascade-nav > :nth-child(10) { transition-delay: 0.29s; }
+        .cascade-menu.open .cascade-nav > :nth-child(11) { transition-delay: 0.32s; }
+
+        .cascade-nav a:hover,
+        .cascade-nav a.active {
+            background: linear-gradient(90deg, rgba(14, 165, 233, 0.22) 0%, rgba(56, 189, 248, 0.1) 100%);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(0, 168, 255, 0.16);
+        }
+
+        .cascade-nav a:hover svg,
+        .cascade-nav a.active svg {
+            color: var(--electric-cyan);
         }
 
         /* Contenedor principal */
         main {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 72px 20px 60px 20px;
+            padding: 90px 20px 60px 20px;
         }
 
         /* Tarjeta Hero en Glassmorphism */
@@ -498,7 +525,7 @@
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
@@ -588,22 +615,11 @@
         }
 
         @media (max-width: 600px) {
-            body {
-                padding-left: 62px;
-            }
-            .sidebar {
-                width: 62px;
-                padding: 14px 9px;
-            }
-            .sidebar-logo {
-                width: 40px;
-                height: 40px;
-            }
             .hero-card {
                 padding: 36px 20px;
             }
             main {
-                padding-top: 72px;
+                padding-top: 82px;
             }
         }
     </style>
@@ -614,23 +630,26 @@
     <canvas id="electric-canvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
 
+    <!-- Botón flotante R + Flecha -->
+    <button id="navTrigger" class="nav-trigger" onclick="toggleCascadeMenu()" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="nav-logo-r">R</span>
+        <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </button>
+
     <!-- Badge de estado flotante -->
     <div class="status-badge-floating">
         <span class="status-dot"></span>
         <span>En Línea</span>
     </div>
 
-    <!-- Backdrop para cerrar al tocar fuera en celular -->
-    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+    <!-- Backdrop para cerrar al tocar fuera -->
+    <div id="cascadeBackdrop" class="cascade-backdrop" onclick="toggleCascadeMenu(false)"></div>
 
-    <!-- Sidebar Colapsable -->
-    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
-        <div class="sidebar-header" onclick="toggleSidebar()" title="Expandir o contraer menú">
-            <div class="sidebar-logo">R</div>
-            <span class="sidebar-brand">RAPHAEL BOT</span>
-        </div>
-
-        <nav class="sidebar-nav">
+    <!-- Menú Desplegable en Cascada -->
+    <aside id="cascadeMenu" class="cascade-menu" aria-label="Navegación principal">
+        <nav class="cascade-nav">
             <span class="nav-section-label">Principal</span>
             <a href="index.html" class="active">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -771,19 +790,22 @@
     </footer>
 
     <script>
-        /* --- Control del Sidebar Colapsable --- */
-        const sidebar = document.getElementById("sidebar");
-        const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+        /* --- Control del Menú en Cascada --- */
+        const navTrigger = document.getElementById("navTrigger");
+        const cascadeMenu = document.getElementById("cascadeMenu");
+        const cascadeBackdrop = document.getElementById("cascadeBackdrop");
 
-        function toggleSidebar(forceState) {
-            const isExpanded = typeof forceState === "boolean"
-                ? sidebar.classList.toggle("expanded", forceState)
-                : sidebar.classList.toggle("expanded");
-            sidebarBackdrop.classList.toggle("active", isExpanded);
+        function toggleCascadeMenu(forceState) {
+            const isOpen = typeof forceState === "boolean"
+                ? cascadeMenu.classList.toggle("open", forceState)
+                : cascadeMenu.classList.toggle("open");
+            navTrigger.classList.toggle("open", isOpen);
+            navTrigger.setAttribute("aria-expanded", String(isOpen));
+            cascadeBackdrop.classList.toggle("active", isOpen);
         }
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") toggleSidebar(false);
+            if (e.key === "Escape") toggleCascadeMenu(false);
         });
 
         /* --- Fondo Eléctrico Azul en Canvas --- */
