@@ -552,6 +552,10 @@
             font-size: 0.82rem;
         }
 
+        .btn-go-customize {
+            max-width: 250px;
+        }
+
         footer {
             margin-top: 64px;
             padding: 28px 20px;
@@ -749,6 +753,24 @@
             });
         }
 
+        function renderConnectedCard(phoneValue, remainingText) {
+            const normalizedPhone = String(phoneValue || "").replace(/\D/g, "");
+            if (normalizedPhone) {
+                try { localStorage.setItem("raphael_last_subbot_phone", normalizedPhone); } catch {}
+            }
+            const targetUrl = normalizedPhone
+                ? `../pestañas/Personalizar.html?phone=${encodeURIComponent(normalizedPhone)}`
+                : "../pestañas/Personalizar.html";
+
+            document.getElementById("display-code").innerHTML = `
+                <div class="code-result-card">
+                    <span class="status-text success">✔ Sub-Bot conectado correctamente</span>
+                    <p class="code-steps">Tu sesión (+${normalizedPhone || phoneValue}) ya está activa.${remainingText ? `<br>Tiempo restante: <strong>${remainingText}</strong>` : ""}</p>
+                    <a href="${targetUrl}" class="btn btn-primary btn-go-customize">Ir a Personalizar</a>
+                </div>
+            `;
+        }
+
         function startStatusPolling(phone) {
             stopPolling();
             let attempts = 0;
@@ -766,13 +788,7 @@
 
                     if (data.connected || data.pairingStatus === "connected") {
                         stopPolling();
-                        document.getElementById("display-code").innerHTML = `
-                            <div class="code-result-card">
-                                <span class="status-text success">✔ Sub-Bot conectado correctamente</span>
-                                <p class="code-steps">Tu sesión (+${data.phone}) ya está activa.${data.remaining ? `<br>Tiempo restante: <strong>${data.remaining}</strong>` : ""}</p>
-                                <a href="../pestañas/Personalizar.html" class="btn btn-primary btn-copy">Personalizar mi Bot</a>
-                            </div>
-                        `;
+                        renderConnectedCard(data.phone || phone, data.remaining);
                     } else if (data.pairingStatus === "failed") {
                         stopPolling();
                         liveEl.className = "status-text error";
