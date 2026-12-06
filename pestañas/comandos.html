@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Comandos - Raphael-WA-BOT</title>
 
+    <link rel="icon" type="image/jpeg" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
+    <link rel="apple-touch-icon" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
+
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +19,8 @@
             --electric-blue: #00a8ff;
             --electric-cyan: #38bdf8;
             --electric-deep: #0284c7;
-            --glass-bg: rgba(10, 16, 28, 0.48);
-            --glass-bg-hover: rgba(14, 24, 42, 0.65);
+            --glass-bg: rgba(10, 16, 28, 0.52);
+            --glass-bg-hover: rgba(14, 24, 42, 0.66);
             --glass-border: rgba(148, 210, 255, 0.14);
             --glass-border-hover: rgba(56, 189, 248, 0.45);
             --text-main: #f1f5f9;
@@ -54,6 +57,7 @@
             z-index: -2;
             pointer-events: none;
             background: radial-gradient(circle at 50% 0%, #071226 0%, #030508 65%, #000000 100%);
+            transform: translateZ(0);
         }
 
         .ambient-vignette {
@@ -67,83 +71,34 @@
         /* Glassmorphism base */
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
             border: 1px solid var(--glass-border);
             box-shadow:
-                0 20px 45px rgba(0, 0, 0, 0.65),
+                0 16px 36px rgba(0, 0, 0, 0.6),
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            contain: content;
         }
 
-        /* Barra superior fija */
-        .topbar {
+        /* Badge de estado flotante arriba a la derecha */
+        .status-badge-floating {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 70px;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 950;
-            background: rgba(3, 5, 8, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .menu-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.6);
-            color: var(--text-main);
-            border: 1px solid var(--glass-border);
-            padding: 9px 14px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-        }
-
-        .menu-btn:hover {
-            border-color: var(--glass-border-hover);
-            background: rgba(20, 32, 54, 0.8);
-        }
-
-        .menu-btn:active {
-            transform: scale(0.97);
-        }
-
-        .brand-mini {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            letter-spacing: 0.14em;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            display: none;
-        }
-
-        @media (min-width: 640px) {
-            .brand-mini {
-                display: block;
-            }
-        }
-
-        .status-badge {
+            top: 18px;
+            right: 18px;
+            z-index: 900;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(10, 16, 28, 0.65);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            background: rgba(10, 16, 28, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
             color: var(--text-main);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .status-dot {
@@ -160,131 +115,11 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Overlay y Menú Lateral */
-        .menu-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-            z-index: 1000;
-        }
-
-        .menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .side-menu {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 280px;
-            max-width: 85vw;
-            transform: translateX(-100%);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 1001;
-            padding: 24px 18px;
-            display: flex;
-            flex-direction: column;
-            background: rgba(6, 10, 18, 0.84);
-            backdrop-filter: blur(26px) saturate(150%);
-            -webkit-backdrop-filter: blur(26px) saturate(150%);
-            border-right: 1px solid rgba(56, 189, 248, 0.18);
-            box-shadow: 20px 0 60px rgba(0, 0, 0, 0.85);
-        }
-
-        .side-menu.open {
-            transform: translateX(0);
-        }
-
-        .side-menu-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 10px 20px 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            margin-bottom: 16px;
-        }
-
-        .side-menu-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.95rem;
-            letter-spacing: 0.08em;
-            color: var(--text-main);
-        }
-
-        .close-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-
-        .close-btn:hover {
-            color: #fff;
-            border-color: var(--glass-border-hover);
-            background: rgba(56, 189, 248, 0.1);
-        }
-
-        .side-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
-        }
-
-        .side-nav a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 14px;
-            border-radius: 10px;
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            font-weight: 500;
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-        }
-
-        .side-nav a svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            flex-shrink: 0;
-            opacity: 0.8;
-        }
-
-        .side-nav a:hover,
-        .side-nav a.active {
-            color: var(--text-main);
-            background: rgba(56, 189, 248, 0.09);
-            border-color: rgba(56, 189, 248, 0.22);
-        }
-
-        .side-nav a:hover svg,
-        .side-nav a.active svg {
-            color: var(--electric-cyan);
-            opacity: 1;
-        }
-
         /* Cabecera de página */
         .page-header-wrap {
             max-width: 1040px;
             margin: 0 auto;
-            padding: 106px 20px 24px 20px;
+            padding: 72px 20px 24px 20px;
         }
 
         .page-hero {
@@ -347,7 +182,7 @@
             scroll-margin-top: 90px;
             position: relative;
             overflow: hidden;
-            transition: border-color 0.25s ease, background 0.25s ease;
+            transition: border-color 0.22s ease, background 0.22s ease;
         }
 
         .category-section:hover {
@@ -441,9 +276,7 @@
         }
 
         .command-card {
-            background: rgba(5, 9, 18, 0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(5, 9, 18, 0.62);
             border: 1px solid rgba(148, 210, 255, 0.12);
             padding: 18px 20px;
             border-radius: 14px;
@@ -452,7 +285,7 @@
 
         .command-card:hover {
             transform: translateY(-2px);
-            background: rgba(12, 20, 36, 0.72);
+            background: rgba(12, 20, 36, 0.76);
             border-color: var(--glass-border-hover);
         }
 
@@ -494,14 +327,24 @@
         footer {
             text-align: center;
             padding: 28px 20px;
-            background: rgba(3, 5, 8, 0.65);
-            backdrop-filter: blur(12px);
+            background: rgba(3, 5, 8, 0.75);
             color: var(--text-dim);
             border-top: 1px solid rgba(255, 255, 255, 0.07);
             font-size: 0.85rem;
         }
 
+        @media (max-width: 768px) {
+            .glass {
+                background: rgba(10, 16, 28, 0.72);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+        }
+
         @media (max-width: 600px) {
+            .page-header-wrap {
+                padding-top: 68px;
+            }
             .page-hero {
                 padding: 32px 20px;
             }
@@ -517,69 +360,11 @@
     <canvas id="electric-canvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
 
-    <!-- Barra superior -->
-    <header class="topbar">
-        <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menú de navegación">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            <span>Menú</span>
-        </button>
-
-        <span class="brand-mini">RAPHAEL // COMANDOS</span>
-
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            <span>En Línea</span>
-        </div>
-    </header>
-
-    <!-- Overlay y Menú Lateral -->
-    <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
-
-    <aside id="sideMenu" class="side-menu" aria-label="Navegación principal">
-        <div class="side-menu-header">
-            <span class="side-menu-title">NAVEGACIÓN</span>
-            <button class="close-btn" onclick="closeMenu()" aria-label="Cerrar menú">&times;</button>
-        </div>
-
-        <nav class="side-nav">
-            <a href="index.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                Inicio
-            </a>
-            <a href="../pestañas/comandos.html" class="active">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                Comandos
-            </a>
-            <a href="../pestañas/vincular.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                Vincular
-            </a>
-            <a href="../pestañas/apis.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-                APIs
-            </a>
-            <a href="../pestañas/Personalizar.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Personalizar
-            </a>
-            <a href="../pestañas/juegos.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
-                Juegos
-            </a>
-            <a href="../pestañas/donaciones.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                Donaciones
-            </a>
-            <a href="../pestañas/statusnumber.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Ban Check
-            </a>
-        </nav>
-    </aside>
+    <!-- Badge de estado flotante -->
+    <div class="status-badge-floating">
+        <span class="status-dot"></span>
+        <span>En Línea</span>
+    </div>
 
     <!-- Cabecera -->
     <div class="page-header-wrap">
@@ -753,36 +538,22 @@
     </footer>
 
     <script>
-        /* --- Control del Menú Lateral --- */
-        const sideMenu = document.getElementById("sideMenu");
-        const menuOverlay = document.getElementById("menuOverlay");
-
-        function toggleMenu() {
-            const isOpen = sideMenu.classList.toggle("open");
-            menuOverlay.classList.toggle("active", isOpen);
-        }
-
-        function closeMenu() {
-            sideMenu.classList.remove("open");
-            menuOverlay.classList.remove("active");
-        }
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeMenu();
-        });
-
-        /* --- Fondo Eléctrico Azul en Canvas --- */
+        /* --- Fondo Eléctrico Azul Optimizado --- */
         const canvas = document.getElementById("electric-canvas");
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext("2d", { alpha: true });
 
-        let width, height, dpr;
+        let width, height, dpr, isMobile;
         let bolts = [];
         let conduits = [];
+        let lastBoltTime = 0;
+        let lastFrameTime = 0;
+        let animId = null;
 
         function resizeCanvas() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
+            isMobile = width <= 768;
+            dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = width * dpr;
             canvas.height = height * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -791,23 +562,23 @@
 
         function initConduits() {
             conduits = [];
-            const count = width < 768 ? 4 : 6;
+            const count = isMobile ? 3 : 5;
             for (let i = 0; i < count; i++) {
                 const yBase = (height / (count + 1)) * (i + 1);
                 conduits.push({
                     yBase,
-                    amplitude: 28 + Math.random() * 45,
-                    frequency: 0.002 + Math.random() * 0.0025,
+                    amplitude: 24 + Math.random() * 40,
+                    frequency: 0.002 + Math.random() * 0.0022,
                     phase: Math.random() * Math.PI * 2,
-                    speed: 0.004 + Math.random() * 0.006,
+                    speed: 0.005 + Math.random() * 0.006,
                     pulsePos: Math.random(),
-                    pulseSpeed: 0.0018 + Math.random() * 0.0025
+                    pulseSpeed: 0.0022 + Math.random() * 0.0025
                 });
             }
         }
 
         function buildLightningPath(x1, y1, x2, y2, displace) {
-            if (displace < 6) {
+            if (displace < 10) {
                 return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
             }
             const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
@@ -822,62 +593,66 @@
             const startX = fromLeft ? -20 : width + 20;
             const startY = Math.random() * height;
             const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
-            const endY = startY + (Math.random() - 0.5) * 320;
+            const endY = startY + (Math.random() - 0.5) * 300;
 
-            const mainPath = buildLightningPath(startX, startY, endX, endY, 110);
+            const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
             const branches = [];
 
-            const branchCount = 1 + Math.floor(Math.random() * 2);
+            const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
             for (let i = 0; i < branchCount; i++) {
                 const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
                 const origin = mainPath[idx];
                 if (origin) {
-                    const bx = origin.x + (Math.random() - 0.5) * 200;
-                    const by = origin.y + (Math.random() - 0.5) * 180;
-                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 55));
+                    const bx = origin.x + (Math.random() - 0.5) * 180;
+                    const by = origin.y + (Math.random() - 0.5) * 160;
+                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
                 }
             }
 
             bolts.push({
                 path: mainPath,
                 branches,
-                alpha: 0.95,
-                decay: 0.018 + Math.random() * 0.02
+                alpha: 0.9,
+                decay: 0.025 + Math.random() * 0.02
             });
         }
 
-        function drawPath(points, lineWidth, strokeStyle, glowBlur, glowColor) {
+        function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
             if (points.length < 2) return;
-            ctx.save();
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
             for (let i = 1; i < points.length; i++) {
                 ctx.lineTo(points[i].x, points[i].y);
             }
-            ctx.lineWidth = lineWidth;
-            ctx.strokeStyle = strokeStyle;
-            ctx.shadowBlur = glowBlur;
-            ctx.shadowColor = glowColor;
+            ctx.lineWidth = outerWidth;
+            ctx.strokeStyle = outerColor;
             ctx.stroke();
-            ctx.restore();
+
+            ctx.lineWidth = innerWidth;
+            ctx.strokeStyle = innerColor;
+            ctx.stroke();
         }
 
-        let lastBoltTime = 0;
-
         function animate(timestamp) {
+            animId = requestAnimationFrame(animate);
+
+            const frameInterval = isMobile ? 33 : 16;
+            if (timestamp - lastFrameTime < frameInterval) return;
+            lastFrameTime = timestamp;
+
             ctx.clearRect(0, 0, width, height);
 
+            const step = isMobile ? 42 : 30;
             for (const c of conduits) {
                 c.phase += c.speed;
                 c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
 
                 ctx.beginPath();
-                const step = 28;
                 const pts = [];
                 for (let x = -step; x <= width + step; x += step) {
                     const y = c.yBase
                         + Math.sin(x * c.frequency + c.phase) * c.amplitude
-                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.3);
+                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.28);
                     pts.push({ x, y });
                     if (x === -step) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
@@ -888,29 +663,38 @@
                 ctx.stroke();
 
                 const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
-                const segStart = Math.max(0, pulseCenter - 4);
-                const segEnd = Math.min(pts.length - 1, pulseCenter + 4);
+                const segStart = Math.max(0, pulseCenter - 3);
+                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
                 const segment = pts.slice(segStart, segEnd + 1);
 
-                drawPath(segment, 2.2, "rgba(56, 189, 248, 0.65)", 16, "#00a8ff");
-                drawPath(segment, 1, "rgba(224, 242, 254, 0.85)", 6, "#38bdf8");
+                drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
             }
 
-            if (timestamp - lastBoltTime > 1600 + Math.random() * 2200) {
+            if (timestamp - lastBoltTime > 2000 + Math.random() * 2400) {
                 spawnBolt();
                 lastBoltTime = timestamp;
             }
 
             for (let i = bolts.length - 1; i >= 0; i--) {
                 const b = bolts[i];
-                const flicker = b.alpha * (0.75 + Math.random() * 0.25);
+                const flicker = b.alpha * (0.78 + Math.random() * 0.22);
 
-                drawPath(b.path, 3, `rgba(0, 168, 255, ${flicker * 0.45})`, 22, "#00a8ff");
-                drawPath(b.path, 1.2, `rgba(224, 242, 254, ${flicker * 0.9})`, 8, "#38bdf8");
+                drawGlowPath(
+                    b.path,
+                    6,
+                    `rgba(0, 168, 255, ${flicker * 0.25})`,
+                    1.3,
+                    `rgba(224, 242, 254, ${flicker * 0.9})`
+                );
 
                 for (const br of b.branches) {
-                    drawPath(br, 1.6, `rgba(14, 165, 233, ${flicker * 0.35})`, 14, "#00a8ff");
-                    drawPath(br, 0.7, `rgba(186, 230, 253, ${flicker * 0.7})`, 4, "#38bdf8");
+                    drawGlowPath(
+                        br,
+                        3.5,
+                        `rgba(14, 165, 233, ${flicker * 0.2})`,
+                        0.8,
+                        `rgba(186, 230, 253, ${flicker * 0.7})`
+                    );
                 }
 
                 b.alpha -= b.decay;
@@ -918,14 +702,25 @@
                     bolts.splice(i, 1);
                 }
             }
-
-            requestAnimationFrame(animate);
         }
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (animId) cancelAnimationFrame(animId);
+                animId = null;
+            } else if (!animId) {
+                lastFrameTime = 0;
+                animId = requestAnimationFrame(animate);
+            }
+        });
 
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
         spawnBolt();
-        requestAnimationFrame(animate);
+        animId = requestAnimationFrame(animate);
     </script>
+
+    <!-- Navegación centralizada (Sidebar PC + Dock Móvil) -->
+    <script src="../nav.js" data-root="../" data-active="comandos"></script>
 </body>
 </html>
