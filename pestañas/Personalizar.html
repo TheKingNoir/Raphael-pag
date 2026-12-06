@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
     <style>
         :root {
             --bg-black: #030508;
@@ -652,6 +655,100 @@
         .feedback-msg.success { color: var(--success); }
         .feedback-msg.info { color: var(--electric-cyan); }
 
+        /* Modal de Recorte Cuadrado */
+        .crop-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 14, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 2000;
+        }
+
+        .crop-modal-overlay.open {
+            display: flex;
+        }
+
+        .crop-modal {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            padding: 22px;
+            background: rgba(8, 14, 26, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .crop-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .crop-modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        .crop-modal-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .crop-stage {
+            width: 100%;
+            height: 320px;
+            max-height: 52vh;
+            background: #020408;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 210, 255, 0.14);
+        }
+
+        .crop-stage img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .crop-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-cancel-crop {
+            min-height: 44px;
+            border-radius: 11px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .btn-cancel-crop:hover {
+            border-color: var(--glass-border-hover);
+            color: #ffffff;
+            background: rgba(20, 34, 58, 0.9);
+        }
+
+        .crop-actions .btn-save {
+            margin-top: 0;
+            min-height: 44px;
+        }
+
         footer {
             margin-top: 64px;
             padding: 28px 20px;
@@ -749,6 +846,24 @@
         </nav>
     </aside>
 
+    <!-- Modal de Recorte Cuadrado -->
+    <div id="cropModal" class="crop-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+        <div class="crop-modal">
+            <div class="crop-modal-header">
+                <span id="cropModalTitle" class="crop-modal-title">Recortar Imagen (1:1)</span>
+                <button type="button" class="close-btn" onclick="cerrarEditorRecorte()" aria-label="Cerrar">&times;</button>
+            </div>
+            <p class="crop-modal-sub">Ajusta el encuadre cuadrado para que el menú de WhatsApp no se deforme.</p>
+            <div class="crop-stage">
+                <img id="cropTargetImage" alt="Imagen a recortar">
+            </div>
+            <div class="crop-actions">
+                <button type="button" class="btn-cancel-crop" onclick="cerrarEditorRecorte()">Cancelar</button>
+                <button type="button" id="btn-confirm-crop" class="btn-save" onclick="confirmarRecorteYSubir()">Recortar y Subir</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Contenido Principal -->
     <main>
         <section class="page-hero glass">
@@ -787,7 +902,7 @@
 
                 <!-- Vista Previa -->
                 <div class="preview-container">
-                    <span class="preview-label">Vista Previa de la Imagen</span>
+                    <span class="preview-label">Vista Previa de la Imagen (1:1)</span>
                     <div class="preview-box">
                         <img id="imagePreview" src="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg" alt="Vista previa de la foto del bot">
                     </div>
@@ -798,10 +913,10 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                         Imagen del Menú
                     </label>
-                    <p class="instruction-text">Sube una imagen desde tu dispositivo o pega un enlace directo (JPG, PNG, WEBP o GIF, máx. 5 MB).</p>
+                    <p class="instruction-text">Sube una imagen desde tu dispositivo (se abrirá el recortador cuadrado) o pega un enlace directo.</p>
                     <div class="upload-row">
                         <input type="text" id="botImage" placeholder="https://..." oninput="actualizarVistaPrevia()">
-                        <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" onchange="subirImagenDispositivo(this)">
+                        <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp" style="display: none;" onchange="abrirEditorRecorte(this)">
                         <button type="button" id="btn-upload" class="btn-upload" onclick="document.getElementById('imageFileInput').click()">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                             Subir imagen
@@ -842,11 +957,13 @@
         <p>&copy; 2026 RAPHAEL-WA-BOT ° Hecho y Desarrollado Por Ares Arcane.©</p>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
     <script>
         /* --- URL DE TU API EN CLOUDFLARE TUNNEL --- */
         const API_URL = "https://api.raphaelbot.com";
         const DEFAULT_IMAGE = "https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg";
         let currentPhone = "";
+        let cropperInstance = null;
 
         /* --- Control del Menú Lateral --- */
         const sideMenu = document.getElementById("sideMenu");
@@ -863,7 +980,10 @@
         }
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closeMenu();
+            if (e.key === "Escape") {
+                closeMenu();
+                cerrarEditorRecorte();
+            }
         });
 
         /* --- Verificar estado de la API --- */
@@ -967,57 +1087,110 @@
             }
         }
 
-        async function subirImagenDispositivo(inputEl) {
+        /* --- Editor de Recorte Cuadrado (Cropper.js) --- */
+        function abrirEditorRecorte(inputEl) {
             const file = inputEl.files && inputEl.files[0];
             if (!file || !currentPhone) return;
 
-            if (file.size > 5 * 1024 * 1024) {
-                setUploadStatus("La imagen supera el límite de 5 MB.", "error");
+            if (file.size > 10 * 1024 * 1024) {
+                setUploadStatus("La imagen seleccionada es demasiado pesada (máx. 10 MB).", "error");
                 inputEl.value = "";
                 return;
             }
 
-            const btnUpload = document.getElementById("btn-upload");
-            btnUpload.disabled = true;
-            setUploadStatus("Subiendo imagen...", "info");
-
             const reader = new FileReader();
-            reader.onload = async () => {
-                const imageBase64 = reader.result;
-                document.getElementById("imagePreview").src = imageBase64;
+            reader.onload = () => {
+                const modal = document.getElementById("cropModal");
+                const imgEl = document.getElementById("cropTargetImage");
 
-                try {
-                    const res = await fetch(`${API_URL}/api/upload`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ phone: currentPhone, imageBase64 })
-                    });
-                    const data = await res.json();
-
-                    if (!res.ok || !data.ok) {
-                        setUploadStatus(data.message || "Error al subir la imagen.", "error");
-                        actualizarVistaPrevia();
-                        return;
-                    }
-
-                    document.getElementById("botImage").value = data.url;
-                    actualizarVistaPrevia();
-                    setUploadStatus("✔ Imagen subida. Pulsa Guardar Cambios para aplicarla.", "success");
-                } catch (err) {
-                    console.error(err);
-                    setUploadStatus("No se pudo conectar con el servidor para subir la imagen.", "error");
-                    actualizarVistaPrevia();
-                } finally {
-                    btnUpload.disabled = false;
-                    inputEl.value = "";
+                if (cropperInstance) {
+                    cropperInstance.destroy();
+                    cropperInstance = null;
                 }
+
+                imgEl.src = reader.result;
+                modal.classList.add("open");
+
+                imgEl.onload = () => {
+                    cropperInstance = new Cropper(imgEl, {
+                        aspectRatio: 1, // 1:1 cuadrado obligatorio
+                        viewMode: 1,
+                        dragMode: "move",
+                        autoCropArea: 1,
+                        restore: false,
+                        guides: true,
+                        center: true,
+                        highlight: false,
+                        cropBoxMovable: true,
+                        cropBoxResizable: true,
+                        toggleDragModeOnDblclick: false
+                    });
+                };
             };
             reader.onerror = () => {
                 setUploadStatus("No se pudo leer el archivo seleccionado.", "error");
-                btnUpload.disabled = false;
                 inputEl.value = "";
             };
             reader.readAsDataURL(file);
+        }
+
+        function cerrarEditorRecorte() {
+            const modal = document.getElementById("cropModal");
+            modal.classList.remove("open");
+            if (cropperInstance) {
+                cropperInstance.destroy();
+                cropperInstance = null;
+            }
+            document.getElementById("imageFileInput").value = "";
+        }
+
+        async function confirmarRecorteYSubir() {
+            if (!cropperInstance || !currentPhone) return;
+
+            const btnConfirm = document.getElementById("btn-confirm-crop");
+            const btnUpload = document.getElementById("btn-upload");
+            btnConfirm.disabled = true;
+            btnConfirm.textContent = "Subiendo...";
+            btnUpload.disabled = true;
+            setUploadStatus("Procesando y subiendo imagen cuadrada...", "info");
+
+            try {
+                const croppedCanvas = cropperInstance.getCroppedCanvas({
+                    width: 800,
+                    height: 800,
+                    imageSmoothingEnabled: true,
+                    imageSmoothingQuality: "high"
+                });
+
+                const imageBase64 = croppedCanvas.toDataURL("image/jpeg", 0.9);
+                document.getElementById("imagePreview").src = imageBase64;
+                cerrarEditorRecorte();
+
+                const res = await fetch(`${API_URL}/api/upload`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone: currentPhone, imageBase64 })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    setUploadStatus(data.message || "Error al subir la imagen.", "error");
+                    actualizarVistaPrevia();
+                    return;
+                }
+
+                document.getElementById("botImage").value = data.url;
+                actualizarVistaPrevia();
+                setUploadStatus("✔ Imagen recortada y subida. Pulsa Guardar Cambios para aplicarla.", "success");
+            } catch (err) {
+                console.error(err);
+                setUploadStatus("No se pudo conectar con el servidor para subir la imagen.", "error");
+                actualizarVistaPrevia();
+            } finally {
+                btnConfirm.disabled = false;
+                btnConfirm.textContent = "Recortar y Subir";
+                btnUpload.disabled = false;
+            }
         }
 
         async function guardarConfiguracion() {
