@@ -23,8 +23,8 @@
             --electric-blue: #00a8ff;
             --electric-cyan: #38bdf8;
             --electric-deep: #0284c7;
-            --glass-bg: rgba(10, 16, 28, 0.48);
-            --glass-bg-hover: rgba(14, 24, 42, 0.62);
+            --glass-bg: rgba(10, 16, 28, 0.52);
+            --glass-bg-hover: rgba(14, 24, 42, 0.66);
             --glass-border: rgba(148, 210, 255, 0.14);
             --glass-border-hover: rgba(56, 189, 248, 0.45);
             --text-main: #f1f5f9;
@@ -62,6 +62,7 @@
             z-index: -2;
             pointer-events: none;
             background: radial-gradient(circle at 50% 0%, #071226 0%, #030508 65%, #000000 100%);
+            transform: translateZ(0);
         }
 
         .ambient-vignette {
@@ -75,12 +76,13 @@
         /* Clase base Glassmorphism */
         .glass {
             background: var(--glass-bg);
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
             border: 1px solid var(--glass-border);
             box-shadow:
-                0 20px 45px rgba(0, 0, 0, 0.65),
+                0 16px 36px rgba(0, 0, 0, 0.6),
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            contain: content;
         }
 
         /* Badge de estado flotante arriba a la derecha */
@@ -94,9 +96,9 @@
             gap: 8px;
             padding: 7px 14px;
             border-radius: 999px;
-            background: rgba(10, 16, 28, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(10, 16, 28, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(56, 189, 248, 0.25);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.78rem;
@@ -130,12 +132,12 @@
             padding: 18px 12px;
             display: flex;
             flex-direction: column;
-            background: rgba(6, 10, 18, 0.88);
-            backdrop-filter: blur(22px) saturate(150%);
-            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            background: rgba(6, 10, 18, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-right: 1px solid rgba(56, 189, 248, 0.2);
             box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 1001;
             overflow: hidden;
         }
@@ -281,13 +283,13 @@
             gap: 4px;
             padding: 7px;
             border-radius: 999px;
-            background: rgba(8, 14, 26, 0.76);
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            background: rgba(8, 14, 26, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(148, 210, 255, 0.22);
             box-shadow:
-                0 18px 42px rgba(0, 0, 0, 0.78),
-                0 0 24px rgba(0, 168, 255, 0.12),
+                0 16px 36px rgba(0, 0, 0, 0.78),
+                0 0 20px rgba(0, 168, 255, 0.12),
                 inset 0 1px 0 rgba(255, 255, 255, 0.14);
             max-width: 100%;
             overflow-x: auto;
@@ -320,14 +322,14 @@
             border: 1px solid transparent;
             -webkit-tap-highlight-color: transparent;
             outline: none;
-            transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+            transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
         }
 
         .dock-item svg {
             width: 19px;
             height: 19px;
             stroke: currentColor;
-            transition: transform 0.22s ease, color 0.22s ease, filter 0.22s ease;
+            transition: transform 0.2s ease, color 0.2s ease;
         }
 
         @media (hover: hover) and (pointer: fine) {
@@ -351,7 +353,7 @@
             background: linear-gradient(180deg, rgba(14, 165, 233, 0.28) 0%, rgba(2, 132, 199, 0.16) 100%);
             border-color: rgba(56, 189, 248, 0.55);
             box-shadow:
-                0 6px 18px rgba(0, 168, 255, 0.28),
+                0 6px 16px rgba(0, 168, 255, 0.26),
                 inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
 
@@ -461,6 +463,7 @@
         .marquee-track {
             display: inline-flex;
             white-space: nowrap;
+            will-change: transform;
             animation: marqueeScroll 24s linear infinite;
         }
 
@@ -482,8 +485,8 @@
         }
 
         @keyframes marqueeScroll {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
         /* Botones de acción (4 alineados del mismo tamaño) */
@@ -539,14 +542,13 @@
         }
 
         .btn-glass {
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 23, 42, 0.62);
             color: var(--text-main);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
         }
 
         .btn-glass:hover {
-            background: rgba(20, 34, 58, 0.78);
+            background: rgba(20, 34, 58, 0.82);
             border-color: var(--glass-border-hover);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
@@ -588,7 +590,7 @@
             padding: 28px 26px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
         }
 
         .feature-card::after {
@@ -600,7 +602,7 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
             opacity: 0;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.22s ease;
         }
 
         .feature-card:hover {
@@ -662,14 +664,13 @@
             padding: 28px 20px;
             text-align: center;
             border-top: 1px solid rgba(255, 255, 255, 0.07);
-            background: rgba(3, 5, 8, 0.65);
-            backdrop-filter: blur(12px);
+            background: rgba(3, 5, 8, 0.75);
             font-size: 0.85rem;
             color: var(--text-dim);
         }
 
         /* =========================================================
-           CAMBIO AUTOMÁTICO A MÓVIL (<= 768px)
+           CAMBIO AUTOMÁTICO A MÓVIL (<= 768px) + OPTIMIZACIÓN GPU
            ========================================================= */
         @media (max-width: 768px) {
             body {
@@ -680,6 +681,12 @@
             }
             .glass-dock-wrap {
                 display: flex;
+            }
+            /* Desenfoque más ligero en tarjetas móviles para scroll a 60fps */
+            .glass {
+                background: rgba(10, 16, 28, 0.72);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
             }
             .btn-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -764,7 +771,7 @@
     <main>
         <section class="hero-card glass">
             <div class="profile-frame">
-                <img src="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg" alt="Foto de Raphael Bot">
+                <img src="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg" alt="Foto de Raphael Bot" loading="eager">
             </div>
 
             <span class="hero-kicker">WhatsApp Automation System</span>
@@ -906,18 +913,22 @@
             }
         });
 
-        /* --- Fondo Eléctrico Azul en Canvas --- */
+        /* --- Fondo Eléctrico Azul Optimizado (sin shadowBlur + 30fps en móvil) --- */
         const canvas = document.getElementById("electric-canvas");
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext("2d", { alpha: true });
 
-        let width, height, dpr;
+        let width, height, dpr, isMobile;
         let bolts = [];
         let conduits = [];
+        let lastBoltTime = 0;
+        let lastFrameTime = 0;
+        let animId = null;
 
         function resizeCanvas() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
             width = window.innerWidth;
             height = window.innerHeight;
+            isMobile = width <= 768;
+            dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = width * dpr;
             canvas.height = height * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -926,23 +937,23 @@
 
         function initConduits() {
             conduits = [];
-            const count = width < 768 ? 4 : 6;
+            const count = isMobile ? 3 : 5;
             for (let i = 0; i < count; i++) {
                 const yBase = (height / (count + 1)) * (i + 1);
                 conduits.push({
                     yBase,
-                    amplitude: 28 + Math.random() * 45,
-                    frequency: 0.002 + Math.random() * 0.0025,
+                    amplitude: 24 + Math.random() * 40,
+                    frequency: 0.002 + Math.random() * 0.0022,
                     phase: Math.random() * Math.PI * 2,
-                    speed: 0.004 + Math.random() * 0.006,
+                    speed: 0.005 + Math.random() * 0.006,
                     pulsePos: Math.random(),
-                    pulseSpeed: 0.0018 + Math.random() * 0.0025
+                    pulseSpeed: 0.0022 + Math.random() * 0.0025
                 });
             }
         }
 
         function buildLightningPath(x1, y1, x2, y2, displace) {
-            if (displace < 6) {
+            if (displace < 10) {
                 return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
             }
             const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
@@ -957,62 +968,68 @@
             const startX = fromLeft ? -20 : width + 20;
             const startY = Math.random() * height;
             const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
-            const endY = startY + (Math.random() - 0.5) * 320;
+            const endY = startY + (Math.random() - 0.5) * 300;
 
-            const mainPath = buildLightningPath(startX, startY, endX, endY, 110);
+            const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
             const branches = [];
 
-            const branchCount = 1 + Math.floor(Math.random() * 2);
+            const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
             for (let i = 0; i < branchCount; i++) {
                 const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
                 const origin = mainPath[idx];
                 if (origin) {
-                    const bx = origin.x + (Math.random() - 0.5) * 200;
-                    const by = origin.y + (Math.random() - 0.5) * 180;
-                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 55));
+                    const bx = origin.x + (Math.random() - 0.5) * 180;
+                    const by = origin.y + (Math.random() - 0.5) * 160;
+                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
                 }
             }
 
             bolts.push({
                 path: mainPath,
                 branches,
-                alpha: 0.95,
-                decay: 0.018 + Math.random() * 0.02
+                alpha: 0.9,
+                decay: 0.025 + Math.random() * 0.02
             });
         }
 
-        function drawPath(points, lineWidth, strokeStyle, glowBlur, glowColor) {
+        /* Doble trazo ligero en lugar de shadowBlur */
+        function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
             if (points.length < 2) return;
-            ctx.save();
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
             for (let i = 1; i < points.length; i++) {
                 ctx.lineTo(points[i].x, points[i].y);
             }
-            ctx.lineWidth = lineWidth;
-            ctx.strokeStyle = strokeStyle;
-            ctx.shadowBlur = glowBlur;
-            ctx.shadowColor = glowColor;
+            ctx.lineWidth = outerWidth;
+            ctx.strokeStyle = outerColor;
             ctx.stroke();
-            ctx.restore();
+
+            ctx.lineWidth = innerWidth;
+            ctx.strokeStyle = innerColor;
+            ctx.stroke();
         }
 
-        let lastBoltTime = 0;
-
         function animate(timestamp) {
+            animId = requestAnimationFrame(animate);
+
+            /* Limita a ~30fps en móvil y ~60fps en PC */
+            const frameInterval = isMobile ? 33 : 16;
+            if (timestamp - lastFrameTime < frameInterval) return;
+            lastFrameTime = timestamp;
+
             ctx.clearRect(0, 0, width, height);
 
+            const step = isMobile ? 42 : 30;
             for (const c of conduits) {
                 c.phase += c.speed;
                 c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
 
                 ctx.beginPath();
-                const step = 28;
                 const pts = [];
                 for (let x = -step; x <= width + step; x += step) {
                     const y = c.yBase
                         + Math.sin(x * c.frequency + c.phase) * c.amplitude
-                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.3);
+                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.28);
                     pts.push({ x, y });
                     if (x === -step) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
@@ -1023,29 +1040,38 @@
                 ctx.stroke();
 
                 const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
-                const segStart = Math.max(0, pulseCenter - 4);
-                const segEnd = Math.min(pts.length - 1, pulseCenter + 4);
+                const segStart = Math.max(0, pulseCenter - 3);
+                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
                 const segment = pts.slice(segStart, segEnd + 1);
 
-                drawPath(segment, 2.2, "rgba(56, 189, 248, 0.65)", 16, "#00a8ff");
-                drawPath(segment, 1, "rgba(224, 242, 254, 0.85)", 6, "#38bdf8");
+                drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
             }
 
-            if (timestamp - lastBoltTime > 1600 + Math.random() * 2200) {
+            if (timestamp - lastBoltTime > 2000 + Math.random() * 2400) {
                 spawnBolt();
                 lastBoltTime = timestamp;
             }
 
             for (let i = bolts.length - 1; i >= 0; i--) {
                 const b = bolts[i];
-                const flicker = b.alpha * (0.75 + Math.random() * 0.25);
+                const flicker = b.alpha * (0.78 + Math.random() * 0.22);
 
-                drawPath(b.path, 3, `rgba(0, 168, 255, ${flicker * 0.45})`, 22, "#00a8ff");
-                drawPath(b.path, 1.2, `rgba(224, 242, 254, ${flicker * 0.9})`, 8, "#38bdf8");
+                drawGlowPath(
+                    b.path,
+                    6,
+                    `rgba(0, 168, 255, ${flicker * 0.25})`,
+                    1.3,
+                    `rgba(224, 242, 254, ${flicker * 0.9})`
+                );
 
                 for (const br of b.branches) {
-                    drawPath(br, 1.6, `rgba(14, 165, 233, ${flicker * 0.35})`, 14, "#00a8ff");
-                    drawPath(br, 0.7, `rgba(186, 230, 253, ${flicker * 0.7})`, 4, "#38bdf8");
+                    drawGlowPath(
+                        br,
+                        3.5,
+                        `rgba(14, 165, 233, ${flicker * 0.2})`,
+                        0.8,
+                        `rgba(186, 230, 253, ${flicker * 0.7})`
+                    );
                 }
 
                 b.alpha -= b.decay;
@@ -1053,14 +1079,23 @@
                     bolts.splice(i, 1);
                 }
             }
-
-            requestAnimationFrame(animate);
         }
+
+        /* Pausa el canvas si cambias de pestaña para ahorrar batería/CPU */
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (animId) cancelAnimationFrame(animId);
+                animId = null;
+            } else if (!animId) {
+                lastFrameTime = 0;
+                animId = requestAnimationFrame(animate);
+            }
+        });
 
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
         spawnBolt();
-        requestAnimationFrame(animate);
+        animId = requestAnimationFrame(animate);
     </script>
 </body>
 </html>
