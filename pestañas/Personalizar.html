@@ -529,7 +529,7 @@
             line-height: 1.45;
         }
 
-        .form-group input {
+        .form-group input[type="text"] {
             width: 100%;
             padding: 12px 15px;
             border-radius: 11px;
@@ -542,14 +542,66 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-group input::placeholder {
+        .form-group input[type="text"]::placeholder {
             color: var(--text-dim);
         }
 
-        .form-group input:focus {
+        .form-group input[type="text"]:focus {
             border-color: var(--glass-border-hover);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
         }
+
+        .upload-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .upload-row input[type="text"] {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-upload {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border-radius: 11px;
+            background: rgba(14, 165, 233, 0.14);
+            color: var(--electric-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-upload:hover:not(:disabled) {
+            background: rgba(14, 165, 233, 0.24);
+            border-color: var(--glass-border-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-upload:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .upload-status {
+            margin-top: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            min-height: 18px;
+        }
+
+        .upload-status.info { color: var(--electric-cyan); }
+        .upload-status.success { color: var(--success); }
+        .upload-status.error { color: var(--danger); }
 
         /* Botón Guardar */
         .btn-save {
@@ -617,6 +669,12 @@
             }
             .panel-card {
                 padding: 24px 18px;
+            }
+            .upload-row {
+                flex-direction: column;
+            }
+            .btn-upload {
+                min-height: 44px;
             }
         }
     </style>
@@ -740,8 +798,16 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                         Imagen del Menú
                     </label>
-                    <p class="instruction-text">Envía la imagen en un chat donde esté el bot, responde con <strong>!tourl</strong> y pega el enlace aquí.</p>
-                    <input type="text" id="botImage" placeholder="https://..." oninput="actualizarVistaPrevia()">
+                    <p class="instruction-text">Sube una imagen desde tu dispositivo o pega un enlace directo (JPG, PNG, WEBP o GIF, máx. 5 MB).</p>
+                    <div class="upload-row">
+                        <input type="text" id="botImage" placeholder="https://..." oninput="actualizarVistaPrevia()">
+                        <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;" onchange="subirImagenDispositivo(this)">
+                        <button type="button" id="btn-upload" class="btn-upload" onclick="document.getElementById('imageFileInput').click()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Subir imagen
+                        </button>
+                    </div>
+                    <div id="upload-status" class="upload-status"></div>
                 </div>
 
                 <div class="form-group">
@@ -833,12 +899,22 @@
             el.textContent = text;
         }
 
+        function setUploadStatus(text, type = "info") {
+            const el = document.getElementById("upload-status");
+            el.className = `upload-status ${type}`;
+            el.textContent = text;
+        }
+
         function cambiarNumero() {
             currentPhone = "";
             document.getElementById("editor-panel").style.display = "none";
             document.getElementById("auth-gate").style.display = "block";
             setFeedback("save-feedback", "", "info");
             setFeedback("gate-feedback", "", "info");
+            setUploadStatus("", "info");
+            if (window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
         }
 
         async function cargarSubbot() {
@@ -881,6 +957,7 @@
                 document.getElementById("auth-gate").style.display = "none";
                 document.getElementById("editor-panel").style.display = "block";
                 setFeedback("save-feedback", "", "info");
+                setUploadStatus("", "info");
             } catch (err) {
                 console.error(err);
                 setFeedback("gate-feedback", "No se pudo conectar con el servidor de Raphael.", "error");
@@ -888,6 +965,59 @@
                 btn.disabled = false;
                 btn.textContent = "Entrar al Panel";
             }
+        }
+
+        async function subirImagenDispositivo(inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file || !currentPhone) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                setUploadStatus("La imagen supera el límite de 5 MB.", "error");
+                inputEl.value = "";
+                return;
+            }
+
+            const btnUpload = document.getElementById("btn-upload");
+            btnUpload.disabled = true;
+            setUploadStatus("Subiendo imagen...", "info");
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                const imageBase64 = reader.result;
+                document.getElementById("imagePreview").src = imageBase64;
+
+                try {
+                    const res = await fetch(`${API_URL}/api/upload`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phone: currentPhone, imageBase64 })
+                    });
+                    const data = await res.json();
+
+                    if (!res.ok || !data.ok) {
+                        setUploadStatus(data.message || "Error al subir la imagen.", "error");
+                        actualizarVistaPrevia();
+                        return;
+                    }
+
+                    document.getElementById("botImage").value = data.url;
+                    actualizarVistaPrevia();
+                    setUploadStatus("✔ Imagen subida. Pulsa Guardar Cambios para aplicarla.", "success");
+                } catch (err) {
+                    console.error(err);
+                    setUploadStatus("No se pudo conectar con el servidor para subir la imagen.", "error");
+                    actualizarVistaPrevia();
+                } finally {
+                    btnUpload.disabled = false;
+                    inputEl.value = "";
+                }
+            };
+            reader.onerror = () => {
+                setUploadStatus("No se pudo leer el archivo seleccionado.", "error");
+                btnUpload.disabled = false;
+                inputEl.value = "";
+            };
+            reader.readAsDataURL(file);
         }
 
         async function guardarConfiguracion() {
@@ -935,6 +1065,16 @@
         document.getElementById("lookupPhone").addEventListener("keydown", (e) => {
             if (e.key === "Enter") cargarSubbot();
         });
+
+        /* --- Entrada directa solo cuando viene desde el botón de Vincular.html (?phone=...) --- */
+        (function autoLoadFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const urlPhone = (params.get("phone") || "").replace(/\D/g, "");
+            if (urlPhone && urlPhone.length >= 10) {
+                document.getElementById("lookupPhone").value = urlPhone;
+                cargarSubbot();
+            }
+        })();
 
         /* --- Fondo Eléctrico Azul en Canvas --- */
         const canvas = document.getElementById("electric-canvas");
