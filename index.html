@@ -175,6 +175,8 @@
             white-space: nowrap;
             flex-shrink: 0;
             border: 1px solid transparent;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
             transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
         }
 
@@ -185,14 +187,17 @@
             transition: transform 0.22s ease, color 0.22s ease, filter 0.22s ease;
         }
 
-        .dock-item:hover {
-            color: #ffffff;
-            background: rgba(56, 189, 248, 0.1);
-        }
+        /* Hover solo en PC con ratón (evita que se quede pegado en celulares) */
+        @media (hover: hover) and (pointer: fine) {
+            .dock-item:hover {
+                color: #ffffff;
+                background: rgba(56, 189, 248, 0.1);
+            }
 
-        .dock-item:hover svg {
-            transform: translateY(-2px);
-            color: var(--electric-cyan);
+            .dock-item:hover svg {
+                transform: translateY(-2px);
+                color: var(--electric-cyan);
+            }
         }
 
         .dock-item:active {
