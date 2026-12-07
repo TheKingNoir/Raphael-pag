@@ -1,374 +1,1384 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personalizar Sub-Bot — Raphael-WA-BOT</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --panel: rgba(13, 20, 36, 0.78);
-      --border: rgba(56, 189, 248, 0.24);
-      --accent: #38bdf8;
-      --accent-strong: #0284c7;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --ok: #22c55e;
-      --err: #ef4444;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalizar Bot - Raphael-WA-BOT</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
+    <link rel="icon" type="image/jpeg" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
+    <link rel="apple-touch-icon" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(2, 132, 199, 0.14), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      padding: 24px 16px;
-    }
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 
-    .card {
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-      margin-bottom: 18px;
-    }
+    <style>
+        :root {
+            --bg-black: #030508;
+            --electric-blue: #00a8ff;
+            --electric-cyan: #38bdf8;
+            --electric-deep: #0284c7;
+            --glass-bg: rgba(10, 16, 28, 0.52);
+            --glass-bg-hover: rgba(14, 24, 42, 0.66);
+            --glass-border: rgba(148, 210, 255, 0.14);
+            --glass-border-hover: rgba(56, 189, 248, 0.45);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --success: #22c55e;
+            --danger: #f87171;
+        }
 
-    h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.4px;
-      margin-bottom: 6px;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    p.sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-    input {
-      flex: 1;
-      min-width: 180px;
-      background: rgba(6, 10, 20, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: var(--text);
-      font-size: 0.98rem;
-      outline: none;
-    }
+        /* Fondo eléctrico */
+        #electric-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 0%, #071226 0%, #030508 65%, #000000 100%);
+            transform: translateZ(0);
+        }
 
-    input:focus {
-      border-color: var(--accent);
-    }
+        .ambient-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 40%, transparent 25%, rgba(0, 0, 0, 0.72) 100%);
+        }
 
-    input.pin-input {
-      text-align: center;
-      letter-spacing: 8px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      max-width: 190px;
-    }
+        /* Glassmorphism base */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 16px 36px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            contain: content;
+        }
 
-    button {
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: #04101d;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
+        /* Badge de estado flotante arriba a la derecha */
+        .status-badge-floating {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(10, 16, 28, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
 
-    button:hover {
-      transform: translateY(-1px);
-    }
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--success);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+            animation: pulseDot 2.4s ease-in-out infinite;
+        }
 
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
+        .status-dot.offline {
+            background-color: var(--danger);
+            box-shadow: 0 0 10px rgba(248, 113, 113, 0.9);
+        }
 
-    button.secondary {
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.85); }
+        }
 
-    .msg {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      min-height: 20px;
-    }
+        .close-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
 
-    .msg.ok { color: var(--ok); }
-    .msg.err { color: var(--err); }
-    .msg.info { color: var(--accent); }
+        .close-btn:hover {
+            color: #fff;
+            border-color: var(--glass-border-hover);
+            background: rgba(56, 189, 248, 0.1);
+        }
 
-    .hidden { display: none; }
+        /* Contenedor Principal */
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 72px 20px 60px 20px;
+        }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-  </style>
+        /* Cabecera Hero */
+        .page-hero {
+            border-radius: 24px;
+            padding: 38px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .page-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16%;
+            right: 16%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.75), transparent);
+        }
+
+        .hero-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px auto;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--electric-cyan);
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--electric-cyan);
+            margin-bottom: 8px;
+        }
+
+        .page-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 4.8vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de Formulario */
+        .panel-card {
+            border-radius: 22px;
+            padding: 32px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Pantalla de acceso por número y PIN */
+        .auth-gate {
+            text-align: center;
+            padding: 12px 6px;
+        }
+
+        .auth-gate h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .auth-gate p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+
+        .pin-phone-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            color: var(--electric-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .gate-input {
+            width: 100%;
+            max-width: 360px;
+            padding: 13px 16px;
+            border-radius: 11px;
+            border: 1px solid var(--glass-border);
+            background: rgba(5, 9, 18, 0.78);
+            color: var(--text-main);
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-input.pin-code {
+            max-width: 220px;
+            font-size: 1.45rem;
+            letter-spacing: 0.45em;
+            padding-left: 24px;
+        }
+
+        .gate-input:focus {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .gate-btn-wrap {
+            max-width: 360px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .gate-secondary-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Barra de info del sub-bot cargado */
+        .bot-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+            border-radius: 14px;
+            background: rgba(5, 9, 18, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .bot-meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .bot-meta-phone {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .bot-meta-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .btn-switch {
+            padding: 7px 13px;
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .btn-switch:hover {
+            border-color: var(--glass-border-hover);
+            color: #ffffff;
+            background: rgba(20, 34, 58, 0.85);
+        }
+
+        /* Vista Previa */
+        .preview-container {
+            text-align: center;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: rgba(5, 9, 18, 0.55);
+            border-radius: 16px;
+            border: 1px solid rgba(148, 210, 255, 0.12);
+        }
+
+        .preview-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--electric-cyan);
+            margin-bottom: 14px;
+        }
+
+        .preview-box {
+            width: 168px;
+            height: 168px;
+            margin: 0 auto;
+            padding: 5px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.4));
+            border: 1px dashed rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            background-color: #05080f;
+        }
+
+        /* Campos del formulario */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group label svg {
+            width: 17px;
+            height: 17px;
+            color: var(--electric-cyan);
+            flex-shrink: 0;
+        }
+
+        .instruction-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 11px;
+            border: 1px solid var(--glass-border);
+            background: rgba(5, 9, 18, 0.68);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input[type="text"]::placeholder {
+            color: var(--text-dim);
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .upload-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .upload-row input[type="text"] {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .btn-upload {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 16px;
+            border-radius: 11px;
+            background: rgba(14, 165, 233, 0.14);
+            color: var(--electric-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-upload:hover:not(:disabled) {
+            background: rgba(14, 165, 233, 0.24);
+            border-color: var(--glass-border-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-upload:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .upload-status {
+            margin-top: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            min-height: 18px;
+        }
+
+        .upload-status.info { color: var(--electric-cyan); }
+        .upload-status.success { color: var(--success); }
+        .upload-status.error { color: var(--danger); }
+
+        /* Botón Guardar */
+        .btn-save {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 1px solid rgba(125, 211, 252, 0.55);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            margin-top: 6px;
+        }
+
+        .btn-save:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-save:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-save:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .feedback-msg {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            min-height: 22px;
+        }
+
+        .feedback-msg.error { color: var(--danger); }
+        .feedback-msg.success { color: var(--success); }
+        .feedback-msg.info { color: var(--electric-cyan); }
+
+        /* Modal de Recorte Cuadrado */
+        .crop-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 14, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 2000;
+        }
+
+        .crop-modal-overlay.open {
+            display: flex;
+        }
+
+        .crop-modal {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            padding: 22px;
+            background: rgba(8, 14, 26, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .crop-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .crop-modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            color: #ffffff;
+        }
+
+        .crop-modal-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .crop-stage {
+            width: 100%;
+            height: 320px;
+            max-height: 52vh;
+            background: #020408;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 210, 255, 0.14);
+        }
+
+        .crop-stage img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .crop-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-cancel-crop {
+            min-height: 44px;
+            border-radius: 11px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .btn-cancel-crop:hover {
+            border-color: var(--glass-border-hover);
+            color: #ffffff;
+            background: rgba(20, 34, 58, 0.9);
+        }
+
+        .crop-actions .btn-save {
+            margin-top: 0;
+            min-height: 44px;
+        }
+
+        footer {
+            margin-top: 64px;
+            padding: 28px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(3, 5, 8, 0.75);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 768px) {
+            .glass {
+                background: rgba(10, 16, 28, 0.72);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+        }
+
+        @media (max-width: 540px) {
+            main {
+                padding-top: 68px;
+            }
+            .page-hero {
+                padding: 32px 20px;
+            }
+            .panel-card {
+                padding: 24px 18px;
+            }
+            .upload-row {
+                flex-direction: column;
+            }
+            .btn-upload {
+                min-height: 44px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Paso 1: Número del sub-bot -->
-    <div class="card" id="phoneCard">
-      <h1>Personalización de Sub-Bot</h1>
-      <p class="sub">Ingresa el número del sub-bot para verificar o configurar su PIN de 4 dígitos.</p>
-      <div class="row">
-        <input
-          type="tel"
-          id="phoneInput"
-          placeholder="Ej. 584121234567"
-          autocomplete="tel"
-        />
-        <button id="checkBtn" type="button">Continuar</button>
-      </div>
-      <div id="phoneMsg" class="msg"></div>
+
+    <!-- Fondo animado eléctrico -->
+    <canvas id="electric-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <!-- Badge de estado flotante -->
+    <div class="status-badge-floating">
+        <span id="api-dot" class="status-dot"></span>
+        <span id="api-status-text">En Línea</span>
     </div>
 
-    <!-- Paso 2: Crear o verificar PIN -->
-    <div class="card hidden" id="pinCard">
-      <span class="badge" id="phoneBadge"></span>
-      <h2 id="pinTitle" style="font-size: 1.08rem; margin-bottom: 6px;"></h2>
-      <p class="sub" id="pinDesc"></p>
-
-      <div class="row" style="align-items: center;">
-        <input
-          type="password"
-          id="pinInput"
-          class="pin-input"
-          inputmode="numeric"
-          maxlength="4"
-          pattern="\d{4}"
-          placeholder="••••"
-          autocomplete="off"
-        />
-        <button id="submitPinBtn" type="button"></button>
-        <button id="useLastPinBtn" type="button" class="secondary hidden">Usar último PIN</button>
-        <button id="changePhoneBtn" type="button" class="secondary">Cambiar número</button>
-      </div>
-      <div id="pinMsg" class="msg"></div>
+    <!-- Modal de Recorte Cuadrado -->
+    <div id="cropModal" class="crop-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cropModalTitle">
+        <div class="crop-modal">
+            <div class="crop-modal-header">
+                <span id="cropModalTitle" class="crop-modal-title">Recortar Imagen (1:1)</span>
+                <button type="button" class="close-btn" onclick="cerrarEditorRecorte()" aria-label="Cerrar">&times;</button>
+            </div>
+            <p class="crop-modal-sub">Ajusta el encuadre cuadrado para que el menú de WhatsApp no se deforme.</p>
+            <div class="crop-stage">
+                <img id="cropTargetImage" alt="Imagen a recortar">
+            </div>
+            <div class="crop-actions">
+                <button type="button" class="btn-cancel-crop" onclick="cerrarEditorRecorte()">Cancelar</button>
+                <button type="button" id="btn-confirm-crop" class="btn-save" onclick="confirmarRecorteYSubir()">Recortar y Subir</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Paso 3: Panel de personalización desbloqueado -->
-    <div class="card hidden" id="editorCard">
-      <span class="badge" id="sessionBadge">Sesión activa</span>
-      <h2 style="font-size: 1.1rem; margin-bottom: 8px;">Ajustes del Sub-Bot</h2>
-      <p class="sub" id="editorSub">Acceso concedido. Aquí puedes aplicar los cambios de personalización de tu sub-bot.</p>
-      <div class="row">
-        <button id="lockBtn" type="button" class="secondary">Bloquear / Cerrar sesión</button>
-      </div>
-    </div>
-  </div>
+    <!-- Contenido Principal -->
+    <main>
+        <section class="page-hero glass">
+            <div class="hero-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </div>
+            <span class="hero-kicker">Bot Configuration</span>
+            <h1>Panel de Personalización</h1>
+            <p>Ingresa el número de tu Sub-Bot para editar su nombre, prefijo e imagen del menú en tiempo real.</p>
+        </section>
 
-  <script>
-    const PIN_API_URL = "https://pin.raphaelbot.com";
-    const STORAGE_LAST_PIN = "raphael_subbot_last_pin";
+        <section class="panel-card glass">
+            <!-- Paso 1: Acceso por Número -->
+            <div id="auth-gate" class="auth-gate">
+                <h2>Identifica tu Sub-Bot</h2>
+                <p>Escribe el número de WhatsApp vinculado con su código de país (sin espacios ni símbolos).</p>
+                <input type="text" id="lookupPhone" class="gate-input" placeholder="Ej: 584121234567" inputmode="numeric" autocomplete="off">
+                <div class="gate-btn-wrap">
+                    <button id="btn-load" class="btn-save" onclick="cargarSubbot()">Entrar al Panel</button>
+                </div>
+                <div id="gate-feedback" class="feedback-msg"></div>
+            </div>
 
-    let currentPhone = "";
-    let mode = "verify"; // "set" | "verify"
+            <!-- Paso 1.5: Verificación / Creación de PIN (4 dígitos) -->
+            <div id="pin-gate" class="auth-gate" style="display: none;">
+                <span id="pin-phone-pill" class="pin-phone-pill">+0000000000</span>
+                <h2 id="pin-title">Verificar PIN</h2>
+                <p id="pin-desc">Ingresa tu PIN de 4 dígitos para abrir la personalización.</p>
+                <input type="password" id="pinInput" class="gate-input pin-code" placeholder="••••" inputmode="numeric" maxlength="4" autocomplete="off">
+                <div class="gate-btn-wrap">
+                    <button id="btn-verify-pin" class="btn-save" onclick="enviarPin()">Desbloquear</button>
+                    <div class="gate-secondary-row">
+                        <button type="button" id="btn-last-pin" class="btn-switch" style="display: none;" onclick="usarUltimoPin()">Usar último PIN</button>
+                        <button type="button" class="btn-switch" onclick="cambiarNumero()">Cambiar número</button>
+                    </div>
+                </div>
+                <div id="pin-feedback" class="feedback-msg"></div>
+            </div>
 
-    const phoneInput = document.getElementById("phoneInput");
-    const checkBtn = document.getElementById("checkBtn");
-    const phoneMsg = document.getElementById("phoneMsg");
+            <!-- Paso 2: Panel de Edición -->
+            <div id="editor-panel" style="display: none;">
+                <div class="bot-meta-bar">
+                    <div class="bot-meta-info">
+                        <span id="meta-phone" class="bot-meta-phone">+0000000000</span>
+                        <span id="meta-status" class="bot-meta-sub">Estado: —</span>
+                    </div>
+                    <button class="btn-switch" onclick="cambiarNumero()">Cambiar número</button>
+                </div>
 
-    const pinCard = document.getElementById("pinCard");
-    const phoneBadge = document.getElementById("phoneBadge");
-    const pinTitle = document.getElementById("pinTitle");
-    const pinDesc = document.getElementById("pinDesc");
-    const pinInput = document.getElementById("pinInput");
-    const submitPinBtn = document.getElementById("submitPinBtn");
-    const useLastPinBtn = document.getElementById("useLastPinBtn");
-    const changePhoneBtn = document.getElementById("changePhoneBtn");
-    const pinMsg = document.getElementById("pinMsg");
+                <!-- Vista Previa -->
+                <div class="preview-container">
+                    <span class="preview-label">Vista Previa de la Imagen (1:1)</span>
+                    <div class="preview-box">
+                        <img id="imagePreview" src="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg" alt="Vista previa de la foto del bot">
+                    </div>
+                </div>
 
-    const editorCard = document.getElementById("editorCard");
-    const sessionBadge = document.getElementById("sessionBadge");
-    const lockBtn = document.getElementById("lockBtn");
+                <div class="form-group">
+                    <label for="botImage">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        Imagen del Menú
+                    </label>
+                    <p class="instruction-text">Sube una imagen desde tu dispositivo (se abrirá el recortador cuadrado) o pega un enlace directo.</p>
+                    <div class="upload-row">
+                        <input type="text" id="botImage" placeholder="https://..." oninput="actualizarVistaPrevia()">
+                        <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp" style="display: none;" onchange="abrirEditorRecorte(this)">
+                        <button type="button" id="btn-upload" class="btn-upload" onclick="document.getElementById('imageFileInput').click()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Subir imagen
+                        </button>
+                    </div>
+                    <div id="upload-status" class="upload-status"></div>
+                </div>
 
-    function setMsg(el, text, type = "") {
-      el.textContent = text;
-      el.className = `msg ${type}`.trim();
-    }
+                <div class="form-group">
+                    <label for="botName">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+                        Nombre del Bot
+                    </label>
+                    <p class="instruction-text">El nombre que aparecerá en el menú y mensajes de tu Sub-Bot.</p>
+                    <input type="text" id="botName" placeholder="Ej. Raphael-Bot">
+                </div>
 
-    function normalizePhone(raw) {
-      return String(raw || "").replace(/\D/g, "");
-    }
+                <div class="form-group">
+                    <label for="botPrefix">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        Prefijo
+                    </label>
+                    <p class="instruction-text">Elige un signo o símbolo para activar tus comandos (ej. <strong>!</strong>, <strong>.</strong>, <strong>#</strong>).</p>
+                    <input type="text" id="botPrefix" placeholder="Ej. !">
+                </div>
 
-    async function postApi(path, payload) {
-      const res = await fetch(`${PIN_API_URL}${path}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        throw new Error(data.message || `Error HTTP ${res.status}`);
-      }
-      return data;
-    }
+                <button id="btn-save" class="btn-save" onclick="guardarConfiguracion()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Guardar Cambios
+                </button>
 
-    function syncLastPinButton() {
-      const saved = localStorage.getItem(STORAGE_LAST_PIN);
-      if (mode === "verify" && saved && /^\d{4}$/.test(saved)) {
-        useLastPinBtn.classList.remove("hidden");
-      } else {
-        useLastPinBtn.classList.add("hidden");
-      }
-    }
+                <div id="save-feedback" class="feedback-msg"></div>
+            </div>
+        </section>
+    </main>
 
-    function showVerifyScreen() {
-      mode = "verify";
-      pinTitle.textContent = "Verificar PIN de 4 dígitos";
-      pinDesc.textContent = "Ingresa el PIN de 4 dígitos de este sub-bot (o el PIN maestro) para continuar.";
-      submitPinBtn.textContent = "Desbloquear";
-      syncLastPinButton();
-    }
+    <footer>
+        <p>&copy; 2026 RAPHAEL-WA-BOT ° Hecho y Desarrollado Por Ares Arcane.©</p>
+    </footer>
 
-    async function handleCheckPhone() {
-      const phone = normalizePhone(phoneInput.value);
-      if (!phone || phone.length < 10) {
-        setMsg(phoneMsg, "Ingresa un número válido con código de país.", "err");
-        return;
-      }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <script>
+        /* --- URL DE TUS APIS --- */
+        const API_URL = "https://api.raphaelbot.com";
+        const PIN_API_URL = "https://pin.raphaelbot.com";
+        const STORAGE_LAST_PIN = "raphael_subbot_last_pin";
+        const DEFAULT_IMAGE = "https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg";
 
-      checkBtn.disabled = true;
-      setMsg(phoneMsg, "Consultando estado del PIN...", "info");
+        let currentPhone = "";
+        let pendingSubbotData = null;
+        let pinMode = "verify"; // "set" | "verify"
+        let cropperInstance = null;
 
-      try {
-        const data = await postApi("/pin/status", { phone });
-        currentPhone = phone;
-        phoneBadge.textContent = `Sub-bot: +${currentPhone}`;
-        pinInput.value = "";
-        setMsg(pinMsg, "", "");
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") cerrarEditorRecorte();
+        });
 
-        if (data.hasPin) {
-          showVerifyScreen();
-        } else {
-          mode = "set";
-          pinTitle.textContent = "Crear PIN de 4 dígitos";
-          pinDesc.textContent = "Este número aún no tiene PIN. Crea uno de 4 dígitos para proteger su personalización.";
-          submitPinBtn.textContent = "Guardar PIN";
-          syncLastPinButton();
+        /* --- Verificar estado de la API --- */
+        async function checkApiHealth() {
+            const dot = document.getElementById("api-dot");
+            const txt = document.getElementById("api-status-text");
+            try {
+                const res = await fetch(`${API_URL}/api/health`);
+                const data = await res.json();
+                if (data.ok) {
+                    dot.classList.remove("offline");
+                    txt.textContent = "En Línea";
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                dot.classList.add("offline");
+                txt.textContent = "Sin Conexión";
+            }
+        }
+        checkApiHealth();
+
+        /* --- Lógica de Personalización --- */
+        function actualizarVistaPrevia() {
+            const imageUrl = document.getElementById("botImage").value.trim();
+            const previewImg = document.getElementById("imagePreview");
+            previewImg.src = imageUrl || DEFAULT_IMAGE;
         }
 
-        pinCard.classList.remove("hidden");
-        editorCard.classList.add("hidden");
-        pinInput.focus();
-        setMsg(phoneMsg, "", "");
-      } catch (err) {
-        setMsg(phoneMsg, err.message || "No se pudo consultar el PIN.", "err");
-      } finally {
-        checkBtn.disabled = false;
-      }
-    }
-
-    async function submitPinValue(pin) {
-      if (!/^\d{4}$/.test(pin)) {
-        setMsg(pinMsg, "El PIN debe tener exactamente 4 dígitos numéricos.", "err");
-        return;
-      }
-
-      submitPinBtn.disabled = true;
-      useLastPinBtn.disabled = true;
-      setMsg(pinMsg, mode === "set" ? "Guardando PIN..." : "Verificando PIN...", "info");
-
-      try {
-        const endpoint = mode === "set" ? "/pin/set" : "/pin/verify";
-        const data = await postApi(endpoint, { phone: currentPhone, pin });
-
-        if (!data.isMaster) {
-          localStorage.setItem(STORAGE_LAST_PIN, pin);
+        function setFeedback(id, text, type = "info") {
+            const el = document.getElementById(id);
+            el.className = `feedback-msg ${type}`;
+            el.textContent = text;
         }
 
-        sessionBadge.textContent = data.isMaster
-          ? `Acceso Maestro · +${currentPhone}`
-          : `Sesión activa · +${currentPhone}`;
+        function setUploadStatus(text, type = "info") {
+            const el = document.getElementById("upload-status");
+            el.className = `upload-status ${type}`;
+            el.textContent = text;
+        }
 
-        pinCard.classList.add("hidden");
-        editorCard.classList.remove("hidden");
-        setMsg(pinMsg, "", "");
-      } catch (err) {
-        setMsg(pinMsg, err.message || "Error al validar el PIN.", "err");
-      } finally {
-        submitPinBtn.disabled = false;
-        useLastPinBtn.disabled = false;
-      }
-    }
+        function cambiarNumero() {
+            currentPhone = "";
+            pendingSubbotData = null;
+            document.getElementById("pinInput").value = "";
+            document.getElementById("editor-panel").style.display = "none";
+            document.getElementById("pin-gate").style.display = "none";
+            document.getElementById("auth-gate").style.display = "block";
+            setFeedback("save-feedback", "", "info");
+            setFeedback("gate-feedback", "", "info");
+            setFeedback("pin-feedback", "", "info");
+            setUploadStatus("", "info");
+            if (window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
 
-    checkBtn.addEventListener("click", handleCheckPhone);
-    phoneInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleCheckPhone();
-    });
+        async function postPinApi(path, payload) {
+            const res = await fetch(`${PIN_API_URL}${path}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+                throw new Error(data.message || `Error HTTP ${res.status}`);
+            }
+            return data;
+        }
 
-    submitPinBtn.addEventListener("click", () => submitPinValue(pinInput.value.trim()));
-    pinInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") submitPinValue(pinInput.value.trim());
-    });
+        function abrirPanelConDatos(data, isMaster = false) {
+            currentPhone = data.phone;
+            document.getElementById("meta-phone").textContent = `+${data.phone}`;
+            const connLabel = data.connected ? "Conectado" : "Desconectado";
+            const remLabel = data.remaining ? ` · Tiempo: ${data.remaining}` : "";
+            const masterLabel = isMaster ? " · Acceso Maestro" : "";
+            document.getElementById("meta-status").textContent = `${connLabel}${remLabel}${masterLabel}`;
 
-    useLastPinBtn.addEventListener("click", () => {
-      const saved = localStorage.getItem(STORAGE_LAST_PIN);
-      if (saved && /^\d{4}$/.test(saved)) {
-        pinInput.value = saved;
-        submitPinValue(saved);
-      }
-    });
+            document.getElementById("botName").value = data.config?.botName || "Raphael Bot";
+            document.getElementById("botPrefix").value = data.config?.prefix || "!";
+            document.getElementById("botImage").value = data.config?.menuImage || "";
+            actualizarVistaPrevia();
 
-    changePhoneBtn.addEventListener("click", () => {
-      pinCard.classList.add("hidden");
-      editorCard.classList.add("hidden");
-      pinInput.value = "";
-      setMsg(pinMsg, "", "");
-      phoneInput.focus();
-    });
+            document.getElementById("auth-gate").style.display = "none";
+            document.getElementById("pin-gate").style.display = "none";
+            document.getElementById("editor-panel").style.display = "block";
+            setFeedback("save-feedback", "", "info");
+            setUploadStatus("", "info");
+        }
 
-    lockBtn.addEventListener("click", () => {
-      editorCard.classList.add("hidden");
-      pinInput.value = "";
-      if (currentPhone) {
-        showVerifyScreen();
-        pinCard.classList.remove("hidden");
-        pinInput.focus();
-      }
-    });
+        async function cargarSubbot() {
+            const rawPhone = document.getElementById("lookupPhone").value.replace(/\D/g, "");
+            const btn = document.getElementById("btn-load");
 
-    pinInput.addEventListener("input", () => {
-      pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 4);
-    });
-  </script>
+            if (!rawPhone || rawPhone.length < 10) {
+                setFeedback("gate-feedback", "Ingresa un número válido con código de país (ej: 584121234567).", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Verificando...";
+            setFeedback("gate-feedback", "Buscando tu Sub-Bot...", "info");
+
+            try {
+                // 1. Verificar que el sub-bot exista en tu servidor
+                const res = await fetch(`${API_URL}/api/subbot/config`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone: rawPhone })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    setFeedback("gate-feedback", data.message || "No se encontró un Sub-Bot con ese número.", "error");
+                    return;
+                }
+
+                // 2. Consultar estado del PIN en Cloudflare Worker
+                setFeedback("gate-feedback", "Verificando seguridad PIN...", "info");
+                const pinStatus = await postPinApi("/pin/status", { phone: data.phone });
+
+                pendingSubbotData = data;
+                pinMode = pinStatus.hasPin ? "verify" : "set";
+
+                document.getElementById("pin-phone-pill").textContent = `+${data.phone}`;
+                const pinInput = document.getElementById("pinInput");
+                pinInput.value = "";
+                setFeedback("pin-feedback", "", "info");
+
+                const btnVerify = document.getElementById("btn-verify-pin");
+                const btnLastPin = document.getElementById("btn-last-pin");
+                const savedPin = localStorage.getItem(STORAGE_LAST_PIN);
+
+                if (pinMode === "set") {
+                    document.getElementById("pin-title").textContent = "Crea tu PIN de 4 dígitos";
+                    document.getElementById("pin-desc").textContent = "Este Sub-Bot aún no tiene PIN. Crea uno de 4 dígitos para proteger su personalización.";
+                    btnVerify.textContent = "Guardar PIN y Entrar";
+                    btnLastPin.style.display = "none";
+                } else {
+                    document.getElementById("pin-title").textContent = "Ingresa tu PIN de 4 dígitos";
+                    document.getElementById("pin-desc").textContent = "Escribe el PIN de seguridad de este Sub-Bot para abrir el panel.";
+                    btnVerify.textContent = "Desbloquear Panel";
+                    btnLastPin.style.display = (savedPin && /^\d{4}$/.test(savedPin)) ? "inline-block" : "none";
+                }
+
+                document.getElementById("auth-gate").style.display = "none";
+                document.getElementById("pin-gate").style.display = "block";
+                setFeedback("gate-feedback", "", "info");
+                pinInput.focus();
+            } catch (err) {
+                console.error(err);
+                setFeedback("gate-feedback", err.message || "No se pudo conectar con el servidor de Raphael.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Entrar al Panel";
+            }
+        }
+
+        async function enviarPin(pinOverride = null) {
+            if (!pendingSubbotData) return;
+
+            const pinInput = document.getElementById("pinInput");
+            const pin = (pinOverride !== null ? pinOverride : pinInput.value).trim();
+
+            if (!/^\d{4}$/.test(pin)) {
+                setFeedback("pin-feedback", "El PIN debe tener exactamente 4 dígitos numéricos.", "error");
+                return;
+            }
+
+            const btnVerify = document.getElementById("btn-verify-pin");
+            const btnLastPin = document.getElementById("btn-last-pin");
+            btnVerify.disabled = true;
+            btnLastPin.disabled = true;
+            setFeedback("pin-feedback", pinMode === "set" ? "Guardando PIN..." : "Verificando PIN...", "info");
+
+            try {
+                const endpoint = pinMode === "set" ? "/pin/set" : "/pin/verify";
+                const result = await postPinApi(endpoint, {
+                    phone: pendingSubbotData.phone,
+                    pin
+                });
+
+                if (!result.isMaster) {
+                    localStorage.setItem(STORAGE_LAST_PIN, pin);
+                }
+
+                // Abre automáticamente el panel de personalización
+                abrirPanelConDatos(pendingSubbotData, Boolean(result.isMaster));
+            } catch (err) {
+                setFeedback("pin-feedback", err.message || "PIN incorrecto.", "error");
+            } finally {
+                btnVerify.disabled = false;
+                btnLastPin.disabled = false;
+            }
+        }
+
+        function usarUltimoPin() {
+            const savedPin = localStorage.getItem(STORAGE_LAST_PIN);
+            if (savedPin && /^\d{4}$/.test(savedPin)) {
+                document.getElementById("pinInput").value = savedPin;
+                enviarPin(savedPin);
+            }
+        }
+
+        /* --- Editor de Recorte Cuadrado (Cropper.js) --- */
+        function abrirEditorRecorte(inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file || !currentPhone) return;
+
+            if (file.size > 10 * 1024 * 1024) {
+                setUploadStatus("La imagen seleccionada es demasiado pesada (máx. 10 MB).", "error");
+                inputEl.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const modal = document.getElementById("cropModal");
+                const imgEl = document.getElementById("cropTargetImage");
+
+                if (cropperInstance) {
+                    cropperInstance.destroy();
+                    cropperInstance = null;
+                }
+
+                imgEl.src = reader.result;
+                modal.classList.add("open");
+
+                imgEl.onload = () => {
+                    cropperInstance = new Cropper(imgEl, {
+                        aspectRatio: 1,
+                        viewMode: 1,
+                        dragMode: "move",
+                        autoCropArea: 1,
+                        restore: false,
+                        guides: true,
+                        center: true,
+                        highlight: false,
+                        cropBoxMovable: true,
+                        cropBoxResizable: true,
+                        toggleDragModeOnDblclick: false
+                    });
+                };
+            };
+            reader.onerror = () => {
+                setUploadStatus("No se pudo leer el archivo seleccionado.", "error");
+                inputEl.value = "";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function cerrarEditorRecorte() {
+            const modal = document.getElementById("cropModal");
+            modal.classList.remove("open");
+            if (cropperInstance) {
+                cropperInstance.destroy();
+                cropperInstance = null;
+            }
+            document.getElementById("imageFileInput").value = "";
+        }
+
+        async function confirmarRecorteYSubir() {
+            if (!cropperInstance || !currentPhone) return;
+
+            const btnConfirm = document.getElementById("btn-confirm-crop");
+            const btnUpload = document.getElementById("btn-upload");
+            btnConfirm.disabled = true;
+            btnConfirm.textContent = "Subiendo...";
+            btnUpload.disabled = true;
+            setUploadStatus("Procesando y subiendo imagen cuadrada...", "info");
+
+            try {
+                const croppedCanvas = cropperInstance.getCroppedCanvas({
+                    width: 800,
+                    height: 800,
+                    imageSmoothingEnabled: true,
+                    imageSmoothingQuality: "high"
+                });
+
+                const imageBase64 = croppedCanvas.toDataURL("image/jpeg", 0.9);
+                document.getElementById("imagePreview").src = imageBase64;
+                cerrarEditorRecorte();
+
+                const res = await fetch(`${API_URL}/api/upload`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone: currentPhone, imageBase64 })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    setUploadStatus(data.message || "Error al subir la imagen.", "error");
+                    actualizarVistaPrevia();
+                    return;
+                }
+
+                document.getElementById("botImage").value = data.url;
+                actualizarVistaPrevia();
+                setUploadStatus("✔ Imagen recortada y subida. Pulsa Guardar Cambios para aplicarla.", "success");
+            } catch (err) {
+                console.error(err);
+                setUploadStatus("No se pudo conectar con el servidor para subir la imagen.", "error");
+                actualizarVistaPrevia();
+            } finally {
+                btnConfirm.disabled = false;
+                btnConfirm.textContent = "Recortar y Subir";
+                btnUpload.disabled = false;
+            }
+        }
+
+        async function guardarConfiguracion() {
+            if (!currentPhone) return;
+            const botName = document.getElementById("botName").value.trim();
+            const prefix = document.getElementById("botPrefix").value.trim();
+            const menuImage = document.getElementById("botImage").value.trim();
+            const btn = document.getElementById("btn-save");
+
+            btn.disabled = true;
+            btn.textContent = "Guardando...";
+            setFeedback("save-feedback", "Aplicando cambios...", "info");
+
+            try {
+                const res = await fetch(`${API_URL}/api/subbot/config/save`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        phone: currentPhone,
+                        botName,
+                        prefix,
+                        menuImage
+                    })
+                });
+                const data = await res.json();
+
+                if (!res.ok || !data.ok) {
+                    setFeedback("save-feedback", data.message || "Error al guardar la configuración.", "error");
+                    return;
+                }
+
+                setFeedback("save-feedback", "✔ Cambios guardados y aplicados al instante.", "success");
+            } catch (err) {
+                console.error(err);
+                setFeedback("save-feedback", "No se pudo conectar con el servidor.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Guardar Cambios
+                `;
+            }
+        }
+
+        document.getElementById("lookupPhone").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") cargarSubbot();
+        });
+
+        const pinInputEl = document.getElementById("pinInput");
+        pinInputEl.addEventListener("input", () => {
+            pinInputEl.value = pinInputEl.value.replace(/\D/g, "").slice(0, 4);
+        });
+        pinInputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") enviarPin();
+        });
+
+        /* --- Entrada directa desde Vincular.html (?phone=...) --- */
+        (function autoLoadFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const urlPhone = (params.get("phone") || "").replace(/\D/g, "");
+            if (urlPhone && urlPhone.length >= 10) {
+                document.getElementById("lookupPhone").value = urlPhone;
+                cargarSubbot();
+            }
+        })();
+
+        /* --- Fondo Eléctrico Azul Optimizado --- */
+        const canvas = document.getElementById("electric-canvas");
+        const ctx = canvas.getContext("2d", { alpha: true });
+
+        let width, height, dpr, isMobile;
+        let bolts = [];
+        let conduits = [];
+        let lastBoltTime = 0;
+        let lastFrameTime = 0;
+        let animId = null;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            isMobile = width <= 768;
+            dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            initConduits();
+        }
+
+        function initConduits() {
+            conduits = [];
+            const count = isMobile ? 3 : 5;
+            for (let i = 0; i < count; i++) {
+                const yBase = (height / (count + 1)) * (i + 1);
+                conduits.push({
+                    yBase,
+                    amplitude: 24 + Math.random() * 40,
+                    frequency: 0.002 + Math.random() * 0.0022,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.005 + Math.random() * 0.006,
+                    pulsePos: Math.random(),
+                    pulseSpeed: 0.0022 + Math.random() * 0.0025
+                });
+            }
+        }
+
+        function buildLightningPath(x1, y1, x2, y2, displace) {
+            if (displace < 10) {
+                return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+            }
+            const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+            const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
+            const left = buildLightningPath(x1, y1, midX, midY, displace * 0.55);
+            const right = buildLightningPath(midX, midY, x2, y2, displace * 0.55);
+            return left.slice(0, -1).concat(right);
+        }
+
+        function spawnBolt() {
+            const fromLeft = Math.random() > 0.5;
+            const startX = fromLeft ? -20 : width + 20;
+            const startY = Math.random() * height;
+            const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
+            const endY = startY + (Math.random() - 0.5) * 300;
+
+            const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
+            const branches = [];
+
+            const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
+            for (let i = 0; i < branchCount; i++) {
+                const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
+                const origin = mainPath[idx];
+                if (origin) {
+                    const bx = origin.x + (Math.random() - 0.5) * 180;
+                    const by = origin.y + (Math.random() - 0.5) * 160;
+                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
+                }
+            }
+
+            bolts.push({
+                path: mainPath,
+                branches,
+                alpha: 0.9,
+                decay: 0.025 + Math.random() * 0.02
+            });
+        }
+
+        function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
+            if (points.length < 2) return;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.lineWidth = outerWidth;
+            ctx.strokeStyle = outerColor;
+            ctx.stroke();
+
+            ctx.lineWidth = innerWidth;
+            ctx.strokeStyle = innerColor;
+            ctx.stroke();
+        }
+
+        function animate(timestamp) {
+            animId = requestAnimationFrame(animate);
+
+            const frameInterval = isMobile ? 33 : 16;
+            if (timestamp - lastFrameTime < frameInterval) return;
+            lastFrameTime = timestamp;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const step = isMobile ? 42 : 30;
+            for (const c of conduits) {
+                c.phase += c.speed;
+                c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
+
+                ctx.beginPath();
+                const pts = [];
+                for (let x = -step; x <= width + step; x += step) {
+                    const y = c.yBase
+                        + Math.sin(x * c.frequency + c.phase) * c.amplitude
+                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.28);
+                    pts.push({ x, y });
+                    if (x === -step) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+
+                ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
+                const segStart = Math.max(0, pulseCenter - 3);
+                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
+                const segment = pts.slice(segStart, segEnd + 1);
+
+                drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
+            }
+
+            if (timestamp - lastBoltTime > 2000 + Math.random() * 2400) {
+                spawnBolt();
+                lastBoltTime = timestamp;
+            }
+
+            for (let i = bolts.length - 1; i >= 0; i--) {
+                const b = bolts[i];
+                const flicker = b.alpha * (0.78 + Math.random() * 0.22);
+
+                drawGlowPath(
+                    b.path,
+                    6,
+                    `rgba(0, 168, 255, ${flicker * 0.25})`,
+                    1.3,
+                    `rgba(224, 242, 254, ${flicker * 0.9})`
+                );
+
+                for (const br of b.branches) {
+                    drawGlowPath(
+                        br,
+                        3.5,
+                        `rgba(14, 165, 233, ${flicker * 0.2})`,
+                        0.8,
+                        `rgba(186, 230, 253, ${flicker * 0.7})`
+                    );
+                }
+
+                b.alpha -= b.decay;
+                if (b.alpha <= 0) {
+                    bolts.splice(i, 1);
+                }
+            }
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (animId) cancelAnimationFrame(animId);
+                animId = null;
+            } else if (!animId) {
+                lastFrameTime = 0;
+                animId = requestAnimationFrame(animate);
+            }
+        });
+
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+        spawnBolt();
+        animId = requestAnimationFrame(animate);
+    </script>
+
+    <!-- Navegación centralizada (Sidebar PC + Dock Móvil) -->
+    <script src="../nav.js" data-root="../" data-active="personalizar"></script>
 </body>
 </html>
