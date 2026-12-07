@@ -219,7 +219,7 @@
             overflow: hidden;
         }
 
-        /* Pantalla de acceso por número */
+        /* Pantalla de acceso por número y PIN */
         .auth-gate {
             text-align: center;
             padding: 12px 6px;
@@ -235,7 +235,7 @@
         .auth-gate p {
             color: var(--text-muted);
             font-size: 0.9rem;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .gate-input {
@@ -250,13 +250,84 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 1rem;
             outline: none;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .gate-input:focus {
             border-color: var(--glass-border-hover);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .pin-box {
+            max-width: 360px;
+            margin: 0 auto 14px auto;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(5, 9, 18, 0.65);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .pin-label {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--electric-cyan);
+            margin-bottom: 8px;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(10, 16, 28, 0.88);
+            color: #ffffff;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 0.35em;
+            outline: none;
+            margin-bottom: 10px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pin-input:focus {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .pin-input:last-child {
+            margin-bottom: 0;
+        }
+
+        .pin-helper-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-pin-reuse {
+            background: rgba(14, 165, 233, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            color: var(--electric-cyan);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-pin-reuse:hover {
+            background: rgba(14, 165, 233, 0.26);
+            color: #ffffff;
         }
 
         .gate-btn-wrap {
@@ -680,17 +751,29 @@
             </div>
             <span class="hero-kicker">Bot Configuration</span>
             <h1>Panel de Personalización</h1>
-            <p>Ingresa el número de tu Sub-Bot para editar su nombre, prefijo e imagen del menú en tiempo real.</p>
+            <p>Ingresa el número de tu Sub-Bot y su PIN de 4 dígitos para editar su configuración en tiempo real.</p>
         </section>
 
         <section class="panel-card glass">
-            <!-- Paso 1: Acceso por Número -->
+            <!-- Paso 1: Acceso por Número + PIN de 4 dígitos -->
             <div id="auth-gate" class="auth-gate">
                 <h2>Identifica tu Sub-Bot</h2>
                 <p>Escribe el número de WhatsApp vinculado con su código de país (sin espacios ni símbolos).</p>
-                <input type="text" id="lookupPhone" class="gate-input" placeholder="Ej: 584121234567" inputmode="numeric" autocomplete="off">
+                <input type="text" id="lookupPhone" class="gate-input" placeholder="Ej: 584121234567" inputmode="numeric" autocomplete="off" oninput="onPhoneInput()">
+
+                <!-- Bloque de PIN (se adapta si el número ya tiene PIN o si es la primera vez) -->
+                <div id="pin-section" class="pin-box" style="display: none;">
+                    <span id="pin-label" class="pin-label">PIN de 4 dígitos</span>
+                    <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="off">
+                    <input type="password" id="pinConfirmInput" class="pin-input" placeholder="Confirmar PIN" maxlength="4" inputmode="numeric" autocomplete="off" style="display: none;">
+                    <div id="pin-reuse-row" class="pin-helper-row" style="display: none;">
+                        <span>¿Quieres usar el mismo PIN anterior?</span>
+                        <button type="button" class="btn-pin-reuse" onclick="usarUltimoPin()">Conservar PIN</button>
+                    </div>
+                </div>
+
                 <div class="gate-btn-wrap">
-                    <button id="btn-load" class="btn-save" onclick="cargarSubbot()">Entrar al Panel</button>
+                    <button id="btn-load" class="btn-save" onclick="manejarAcceso()">Continuar</button>
                 </div>
                 <div id="gate-feedback" class="feedback-msg"></div>
             </div>
@@ -767,7 +850,11 @@
         /* --- URL DE TU API EN CLOUDFLARE TUNNEL --- */
         const API_URL = "https://api.raphaelbot.com";
         const DEFAULT_IMAGE = "https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg";
+
         let currentPhone = "";
+        let pendingPhone = "";
+        let pinMode = "lookup"; // "lookup" | "create" | "verify"
+        let lastCreatedPin = "";
         let cropperInstance = null;
 
         document.addEventListener("keydown", (e) => {
@@ -794,7 +881,7 @@
         }
         checkApiHealth();
 
-        /* --- Lógica de Personalización --- */
+        /* --- Lógica de Personalización y PIN de 4 dígitos --- */
         function actualizarVistaPrevia() {
             const imageUrl = document.getElementById("botImage").value.trim();
             const previewImg = document.getElementById("imagePreview");
@@ -813,8 +900,35 @@
             el.textContent = text;
         }
 
+        function onPhoneInput() {
+            const digits = document.getElementById("lookupPhone").value.replace(/\D/g, "");
+            if (pendingPhone && digits !== pendingPhone) {
+                resetPinStage();
+            }
+        }
+
+        function resetPinStage() {
+            pendingPhone = "";
+            pinMode = "lookup";
+            document.getElementById("pin-section").style.display = "none";
+            document.getElementById("pinInput").value = "";
+            document.getElementById("pinConfirmInput").value = "";
+            document.getElementById("pinConfirmInput").style.display = "none";
+            document.getElementById("pin-reuse-row").style.display = "none";
+            document.getElementById("btn-load").textContent = "Continuar";
+        }
+
+        function usarUltimoPin() {
+            if (!lastCreatedPin) return;
+            document.getElementById("pinInput").value = lastCreatedPin;
+            document.getElementById("pinConfirmInput").value = lastCreatedPin;
+            setFeedback("gate-feedback", "Se cargó tu PIN anterior para conservarlo en este número.", "info");
+        }
+
         function cambiarNumero() {
             currentPhone = "";
+            resetPinStage();
+            document.getElementById("lookupPhone").value = "";
             document.getElementById("editor-panel").style.display = "none";
             document.getElementById("auth-gate").style.display = "block";
             setFeedback("save-feedback", "", "info");
@@ -825,7 +939,59 @@
             }
         }
 
-        async function cargarSubbot() {
+        function abrirEditorConDatos(data) {
+            currentPhone = data.phone;
+            document.getElementById("meta-phone").textContent = `+${data.phone}`;
+            const connLabel = data.connected ? "Conectado" : "Desconectado";
+            const remLabel = data.remaining ? ` · Tiempo: ${data.remaining}` : "";
+            document.getElementById("meta-status").textContent = `${connLabel}${remLabel}`;
+
+            document.getElementById("botName").value = data.config?.botName || "Raphael Bot";
+            document.getElementById("botPrefix").value = data.config?.prefix || "!";
+            document.getElementById("botImage").value = data.config?.menuImage || "";
+            actualizarVistaPrevia();
+
+            document.getElementById("auth-gate").style.display = "none";
+            document.getElementById("editor-panel").style.display = "block";
+            setFeedback("save-feedback", "", "info");
+            setUploadStatus("", "info");
+        }
+
+        function prepararModoPin(mode, phone, botDataCache = null) {
+            pendingPhone = phone;
+            pinMode = mode;
+            if (botDataCache) {
+                window.__cachedSubbotData = botDataCache;
+            }
+
+            const pinSection = document.getElementById("pin-section");
+            const pinLabel = document.getElementById("pin-label");
+            const pinInput = document.getElementById("pinInput");
+            const pinConfirm = document.getElementById("pinConfirmInput");
+            const reuseRow = document.getElementById("pin-reuse-row");
+            const btn = document.getElementById("btn-load");
+
+            pinSection.style.display = "block";
+            pinInput.value = "";
+            pinConfirm.value = "";
+
+            if (mode === "create") {
+                pinLabel.textContent = "Crea tu PIN de 4 dígitos";
+                pinConfirm.style.display = "block";
+                reuseRow.style.display = lastCreatedPin ? "flex" : "none";
+                btn.textContent = "Crear PIN y Entrar";
+                setFeedback("gate-feedback", "Primera vez con este número: crea un PIN de 4 dígitos.", "info");
+            } else {
+                pinLabel.textContent = "Ingresa tu PIN de 4 dígitos";
+                pinConfirm.style.display = "none";
+                reuseRow.style.display = "none";
+                btn.textContent = "Verificar PIN y Entrar";
+                setFeedback("gate-feedback", "Este número ya tiene PIN. Ingrésalo para continuar.", "info");
+            }
+            pinInput.focus();
+        }
+
+        async function manejarAcceso() {
             const rawPhone = document.getElementById("lookupPhone").value.replace(/\D/g, "");
             const btn = document.getElementById("btn-load");
 
@@ -834,44 +1000,91 @@
                 return;
             }
 
+            // Paso inicial: consultar sub-bot y si requiere crear o verificar PIN
+            if (pinMode === "lookup" || pendingPhone !== rawPhone) {
+                btn.disabled = true;
+                btn.textContent = "Verificando...";
+                setFeedback("gate-feedback", "Buscando tu Sub-Bot...", "info");
+
+                try {
+                    const res = await fetch(`${API_URL}/api/subbot/config`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phone: rawPhone })
+                    });
+                    const data = await res.json();
+
+                    if (!res.ok || !data.ok) {
+                        setFeedback("gate-feedback", data.message || "No se encontró un Sub-Bot con ese número.", "error");
+                        return;
+                    }
+
+                    if (typeof data.hasPin === "boolean") {
+                        prepararModoPin(data.hasPin ? "verify" : "create", data.phone, data);
+                    } else {
+                        prepararModoPin("create", data.phone, data);
+                    }
+                } catch (err) {
+                    console.error(err);
+                    setFeedback("gate-feedback", "No se pudo conectar con el servidor de Raphael.", "error");
+                } finally {
+                    btn.disabled = false;
+                    if (pinMode === "lookup") btn.textContent = "Continuar";
+                    else if (pinMode === "create") btn.textContent = "Crear PIN y Entrar";
+                    else btn.textContent = "Verificar PIN y Entrar";
+                }
+                return;
+            }
+
+            // Validación de PIN de 4 dígitos (el PIN maestro se valida en el backend)
+            const pin = document.getElementById("pinInput").value.trim();
+            if (!/^\d{4}$/.test(pin)) {
+                setFeedback("gate-feedback", "El PIN debe tener exactamente 4 números.", "error");
+                return;
+            }
+
+            if (pinMode === "create") {
+                const pinConfirm = document.getElementById("pinConfirmInput").value.trim();
+                if (pin !== pinConfirm) {
+                    setFeedback("gate-feedback", "Los dos PIN ingresados no coinciden.", "error");
+                    return;
+                }
+            }
+
             btn.disabled = true;
-            btn.textContent = "Verificando...";
-            setFeedback("gate-feedback", "Buscando tu Sub-Bot...", "info");
+            btn.textContent = "Validando PIN...";
+            setFeedback("gate-feedback", "Comprobando PIN...", "info");
 
             try {
-                const res = await fetch(`${API_URL}/api/subbot/config`, {
+                const endpoint = pinMode === "create"
+                    ? `${API_URL}/api/subbot/pin/set`
+                    : `${API_URL}/api/subbot/pin/verify`;
+
+                const res = await fetch(endpoint, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ phone: rawPhone })
+                    body: JSON.stringify({ phone: pendingPhone, pin })
                 });
                 const data = await res.json();
 
                 if (!res.ok || !data.ok) {
-                    setFeedback("gate-feedback", data.message || "No se encontró un Sub-Bot con ese número.", "error");
+                    setFeedback("gate-feedback", data.message || "PIN incorrecto.", "error");
                     return;
                 }
 
-                currentPhone = data.phone;
-                document.getElementById("meta-phone").textContent = `+${data.phone}`;
-                const connLabel = data.connected ? "Conectado" : "Desconectado";
-                const remLabel = data.remaining ? ` · Tiempo: ${data.remaining}` : "";
-                document.getElementById("meta-status").textContent = `${connLabel}${remLabel}`;
+                // Conserva el último PIN propio creado en esta sesión para ofrecer reutilizarlo al cambiar de número
+                if (pinMode === "create" && !data.isMaster) {
+                    lastCreatedPin = pin;
+                }
 
-                document.getElementById("botName").value = data.config?.botName || "Raphael Bot";
-                document.getElementById("botPrefix").value = data.config?.prefix || "!";
-                document.getElementById("botImage").value = data.config?.menuImage || "";
-                actualizarVistaPrevia();
-
-                document.getElementById("auth-gate").style.display = "none";
-                document.getElementById("editor-panel").style.display = "block";
-                setFeedback("save-feedback", "", "info");
-                setUploadStatus("", "info");
+                const payload = data.config ? { ...window.__cachedSubbotData, config: data.config } : window.__cachedSubbotData;
+                abrirEditorConDatos(payload || { phone: pendingPhone });
             } catch (err) {
                 console.error(err);
-                setFeedback("gate-feedback", "No se pudo conectar con el servidor de Raphael.", "error");
+                setFeedback("gate-feedback", "No se pudo validar el PIN con el servidor.", "error");
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Entrar al Panel";
+                btn.textContent = pinMode === "create" ? "Crear PIN y Entrar" : "Verificar PIN y Entrar";
             }
         }
 
@@ -1024,7 +1237,13 @@
         }
 
         document.getElementById("lookupPhone").addEventListener("keydown", (e) => {
-            if (e.key === "Enter") cargarSubbot();
+            if (e.key === "Enter") manejarAcceso();
+        });
+        document.getElementById("pinInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") manejarAcceso();
+        });
+        document.getElementById("pinConfirmInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") manejarAcceso();
         });
 
         /* --- Entrada directa desde Vincular.html (?phone=...) --- */
@@ -1033,7 +1252,7 @@
             const urlPhone = (params.get("phone") || "").replace(/\D/g, "");
             if (urlPhone && urlPhone.length >= 10) {
                 document.getElementById("lookupPhone").value = urlPhone;
-                cargarSubbot();
+                manejarAcceso();
             }
         })();
 
