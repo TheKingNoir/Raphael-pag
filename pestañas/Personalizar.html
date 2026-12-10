@@ -929,7 +929,7 @@
                     <input type="text" id="botPrefix" placeholder="Ej. !" oninput="actualizarVistaPreviaMenu()">
                 </div>
 
-                <!-- Nueva Sección: Apariencia del Menú -->
+                <!-- Sección: Apariencia del Menú -->
                 <div class="menu-style-section">
                     <div class="menu-style-header">
                         <div class="menu-style-title">
@@ -970,12 +970,12 @@
                     <div class="form-group">
                         <label for="menuSeparator">Separador entre Comandos</label>
                         <p class="instruction-text">Línea o adorno que separa cada comando (déjalo vacío si no quieres separador).</p>
-                        <input type="text" id="menuSeparator" maxlength="40" placeholder="Ej. ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈" oninput="actualizarVistaPreviaMenu()">
+                        <input type="text" id="menuSeparator" maxlength="120" placeholder="┄꯭ׄ┄꯭┄꯭ׄ┄꯭┄꯭ׄ┄┄꯭ׄ┄꯭──︦͟─┄┄꯭ׄ ┄꯭┄꯭ׄ┄꯭ׄ┄꯭ ─︦┄꯭ׄ ┄꯭┄" oninput="actualizarVistaPreviaMenu()">
                         <div class="preset-row">
+                            <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '┄꯭ׄ┄꯭┄꯭ׄ┄꯭┄꯭ׄ┄┄꯭ׄ┄꯭──︦͟─┄┄꯭ׄ ┄꯭┄꯭ׄ┄꯭ׄ┄꯭ ─︦┄꯭ׄ ┄꯭┄')">Por defecto</button>
                             <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈')">┈┈┈┈┈┈┈┈</button>
                             <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '─ ─ ─ ─ ─ ─ ─ ─')">─ ─ ─ ─</button>
                             <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '═══════════════')">════════</button>
-                            <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '· · ────── · ·')">· ─── ·</button>
                             <button type="button" class="preset-chip" onclick="aplicarPreset('menuSeparator', '')">Sin separador</button>
                         </div>
                     </div>
@@ -1011,7 +1011,7 @@
         const DEFAULT_MENU_STYLE = {
             cmdIcon: "✨",
             descIcon: "☞︎",
-            separator: "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"
+            separator: "┄꯭ׄ┄꯭┄꯭ׄ┄꯭┄꯭ׄ┄┄꯭ׄ┄꯭──︦͟─┄┄꯭ׄ ┄꯭┄꯭ׄ┄꯭ׄ┄꯭ ─︦┄꯭ׄ ┄꯭┄"
         };
 
         let currentPhone = "";
