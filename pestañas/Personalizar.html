@@ -326,6 +326,13 @@
             color: var(--text-muted);
         }
 
+        .bot-meta-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .btn-switch {
             padding: 7px 13px;
             border-radius: 9px;
@@ -342,6 +349,18 @@
             border-color: var(--glass-border-hover);
             color: #ffffff;
             background: rgba(20, 34, 58, 0.85);
+        }
+
+        .btn-switch.accent {
+            color: var(--electric-cyan);
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(14, 165, 233, 0.12);
+        }
+
+        .btn-switch.accent:hover {
+            color: #ffffff;
+            border-color: var(--glass-border-hover);
+            background: rgba(14, 165, 233, 0.24);
         }
 
         /* Vista Previa */
@@ -414,7 +433,8 @@
             line-height: 1.45;
         }
 
-        .form-group input[type="text"] {
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
             width: 100%;
             padding: 12px 15px;
             border-radius: 11px;
@@ -427,11 +447,13 @@
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .form-group input[type="text"]::placeholder {
+        .form-group input[type="text"]::placeholder,
+        .form-group input[type="password"]::placeholder {
             color: var(--text-dim);
         }
 
-        .form-group input[type="text"]:focus {
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
             border-color: var(--glass-border-hover);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
         }
@@ -638,6 +660,7 @@
             font-weight: 600;
             font-size: 0.94rem;
             cursor: pointer;
+            text-decoration: none;
             box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
             transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
             margin-top: 6px;
@@ -670,7 +693,7 @@
         .feedback-msg.success { color: var(--success); }
         .feedback-msg.info { color: var(--electric-cyan); }
 
-        /* Modal de Recorte Cuadrado */
+        /* Modales (Recorte y Cambio de Número) */
         .crop-modal-overlay {
             position: fixed;
             inset: 0;
@@ -716,6 +739,7 @@
         .crop-modal-sub {
             font-size: 0.82rem;
             color: var(--text-muted);
+            line-height: 1.45;
         }
 
         .crop-stage {
@@ -762,6 +786,36 @@
         .crop-actions .btn-save {
             margin-top: 0;
             min-height: 44px;
+        }
+
+        .modal-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .modal-field label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.88rem;
+            color: #ffffff;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--glass-border);
+            background: rgba(5, 9, 18, 0.78);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .modal-field input:focus {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
         }
 
         footer {
@@ -834,6 +888,41 @@
         </div>
     </div>
 
+    <!-- Modal de Cambio de Número Vinculado -->
+    <div id="changePhoneModal" class="crop-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="changePhoneModalTitle">
+        <div class="crop-modal">
+            <div class="crop-modal-header">
+                <span id="changePhoneModalTitle" class="crop-modal-title">Cambiar Número del Sub-Bot</span>
+                <button type="button" class="close-btn" onclick="cerrarModalCambiarNumero()" aria-label="Cerrar">&times;</button>
+            </div>
+            <p class="crop-modal-sub">
+                Tu <strong>PIN</strong>, <strong>tiempo restante</strong> y <strong>personalización</strong> se mantendrán intactos. Se desvinculará <span id="modal-old-phone" style="color: var(--electric-cyan); font-family: 'JetBrains Mono', monospace;">+0000000000</span> para que puedas vincular el número nuevo.
+            </p>
+
+            <div class="modal-field">
+                <label for="newPhoneInput">Nuevo número de WhatsApp (con código de país)</label>
+                <input type="text" id="newPhoneInput" placeholder="Ej: 5213312345678" inputmode="numeric" autocomplete="off">
+            </div>
+
+            <div class="modal-field">
+                <label for="changePinInput">Confirma tu PIN de 4 dígitos (o Token)</label>
+                <input type="password" id="changePinInput" placeholder="••••" autocomplete="off">
+            </div>
+
+            <div id="change-phone-feedback" class="feedback-msg" style="margin-top: 0;"></div>
+
+            <div id="change-phone-actions" class="crop-actions">
+                <button type="button" class="btn-cancel-crop" onclick="cerrarModalCambiarNumero()">Cancelar</button>
+                <button type="button" id="btn-confirm-change-phone" class="btn-save" onclick="confirmarCambioNumero()">Cambiar Número</button>
+            </div>
+
+            <div id="change-phone-success-actions" style="display: none; flex-direction: column; gap: 10px;">
+                <a id="btn-go-vincular" href="./vincular.html" class="btn-save">Ir a Vincular Nuevo Número</a>
+                <button type="button" class="btn-cancel-crop" onclick="cerrarModalCambiarNumero()">Seguir en Personalización</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Contenido Principal -->
     <main>
         <section class="page-hero glass">
@@ -870,7 +959,7 @@
                     <button id="btn-verify-pin" class="btn-save" onclick="enviarPin()">Desbloquear</button>
                     <div class="gate-secondary-row">
                         <button type="button" id="btn-last-pin" class="btn-switch" style="display: none;" onclick="usarUltimoPin()">Usar último PIN</button>
-                        <button type="button" class="btn-switch" onclick="cambiarNumero()">Cambiar número</button>
+                        <button type="button" class="btn-switch" onclick="salirDelPanel()">Volver</button>
                     </div>
                 </div>
                 <div id="pin-feedback" class="feedback-msg"></div>
@@ -883,7 +972,10 @@
                         <span id="meta-phone" class="bot-meta-phone">+0000000000</span>
                         <span id="meta-status" class="bot-meta-sub">Estado: —</span>
                     </div>
-                    <button class="btn-switch" onclick="cambiarNumero()">Cambiar número</button>
+                    <div class="bot-meta-actions">
+                        <button type="button" class="btn-switch accent" onclick="abrirModalCambiarNumero()">Cambiar número</button>
+                        <button type="button" class="btn-switch" onclick="salirDelPanel()">Salir</button>
+                    </div>
                 </div>
 
                 <!-- Vista Previa -->
@@ -1015,12 +1107,16 @@
         };
 
         let currentPhone = "";
+        let currentVerifiedPin = "";
         let pendingSubbotData = null;
         let pinMode = "verify"; // "set" | "verify"
         let cropperInstance = null;
 
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") cerrarEditorRecorte();
+            if (e.key === "Escape") {
+                cerrarEditorRecorte();
+                cerrarModalCambiarNumero();
+            }
         });
 
         /* --- Verificar estado de la API --- */
@@ -1116,8 +1212,9 @@
             el.textContent = text;
         }
 
-        function cambiarNumero() {
+        function salirDelPanel() {
             currentPhone = "";
+            currentVerifiedPin = "";
             pendingSubbotData = null;
             document.getElementById("pinInput").value = "";
             document.getElementById("editor-panel").style.display = "none";
@@ -1129,6 +1226,95 @@
             setUploadStatus("", "info");
             if (window.history.replaceState) {
                 window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        /* --- Modal de Cambio de Número Vinculado --- */
+        function abrirModalCambiarNumero() {
+            if (!currentPhone) return;
+            document.getElementById("modal-old-phone").textContent = `+${currentPhone}`;
+            document.getElementById("newPhoneInput").value = "";
+            document.getElementById("changePinInput").value = currentVerifiedPin || "";
+            setFeedback("change-phone-feedback", "", "info");
+            document.getElementById("change-phone-actions").style.display = "grid";
+            document.getElementById("change-phone-success-actions").style.display = "none";
+            document.getElementById("changePhoneModal").classList.add("open");
+            document.getElementById("newPhoneInput").focus();
+        }
+
+        function cerrarModalCambiarNumero() {
+            document.getElementById("changePhoneModal").classList.remove("open");
+        }
+
+        async function confirmarCambioNumero() {
+            if (!currentPhone) return;
+
+            const newPhone = document.getElementById("newPhoneInput").value.replace(/\D/g, "");
+            const pin = document.getElementById("changePinInput").value.trim();
+            const btn = document.getElementById("btn-confirm-change-phone");
+
+            if (!newPhone || newPhone.length < 8) {
+                setFeedback("change-phone-feedback", "Ingresa un número nuevo válido con código de país.", "error");
+                return;
+            }
+            if (newPhone === currentPhone) {
+                setFeedback("change-phone-feedback", "El número nuevo debe ser diferente al actual.", "error");
+                return;
+            }
+            if (!pin) {
+                setFeedback("change-phone-feedback", "Ingresa tu PIN de 4 dígitos (o Token) para confirmar.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Cambiando...";
+            setFeedback("change-phone-feedback", "Transfiriendo licencia y personalización...", "info");
+
+            try {
+                const res = await fetch(`${API_URL}/api/subbot/change-number`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        oldPhone: currentPhone,
+                        newPhone,
+                        pin
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok || !data.ok) {
+                    setFeedback("change-phone-feedback", data.message || "No se pudo cambiar el número.", "error");
+                    return;
+                }
+
+                // Copiar automáticamente el PIN de 4 dígitos al número nuevo en Cloudflare Worker
+                if (/^\d{4}$/.test(pin)) {
+                    await postPinApi("/pin/set", { phone: data.newPhone, pin }).catch(() => {});
+                }
+
+                currentPhone = data.newPhone;
+                document.getElementById("meta-phone").textContent = `+${data.newPhone}`;
+                const remLabel = data.remaining ? ` · Tiempo: ${data.remaining}` : "";
+                document.getElementById("meta-status").textContent = `Desconectado${remLabel}`;
+
+                if (window.history.replaceState) {
+                    window.history.replaceState({}, document.title, `${window.location.pathname}?phone=${data.newPhone}`);
+                }
+
+                document.getElementById("btn-go-vincular").href = `./vincular.html?phone=${encodeURIComponent(data.newPhone)}`;
+                document.getElementById("change-phone-actions").style.display = "none";
+                document.getElementById("change-phone-success-actions").style.display = "flex";
+                setFeedback(
+                    "change-phone-feedback",
+                    `✔ Listo. Tu Sub-Bot ahora es +${data.newPhone} (PIN, tiempo y diseño conservados).`,
+                    "success"
+                );
+            } catch (err) {
+                console.error(err);
+                setFeedback("change-phone-feedback", "No se pudo conectar con el servidor.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Cambiar Número";
             }
         }
 
@@ -1264,6 +1450,7 @@
                     pin
                 });
 
+                currentVerifiedPin = pin;
                 if (!result.isMaster) {
                     localStorage.setItem(STORAGE_LAST_PIN, pin);
                 }
@@ -1452,7 +1639,14 @@
             if (e.key === "Enter") enviarPin();
         });
 
-        /* --- Entrada directa desde Vincular.html (?phone=...) --- */
+        document.getElementById("newPhoneInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") document.getElementById("changePinInput").focus();
+        });
+        document.getElementById("changePinInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") confirmarCambioNumero();
+        });
+
+        /* --- Entrada directa desde vincular.html (?phone=...) --- */
         (function autoLoadFromUrl() {
             const params = new URLSearchParams(window.location.search);
             const urlPhone = (params.get("phone") || "").replace(/\D/g, "");
