@@ -28,15 +28,8 @@
             --text-dim: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-black);
@@ -48,7 +41,6 @@
             position: relative;
         }
 
-        /* Fondo eléctrico */
         #electric-canvas {
             position: fixed;
             inset: 0;
@@ -68,19 +60,15 @@
             background: radial-gradient(circle at 50% 40%, transparent 25%, rgba(0, 0, 0, 0.72) 100%);
         }
 
-        /* Glassmorphism base */
         .glass {
             background: var(--glass-bg);
             backdrop-filter: blur(14px) saturate(130%);
             -webkit-backdrop-filter: blur(14px) saturate(130%);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                0 16px 36px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             contain: content;
         }
 
-        /* Badge de estado flotante arriba a la derecha */
         .status-badge-floating {
             position: fixed;
             top: 18px;
@@ -115,14 +103,12 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Contenedor Principal */
         .doc-container {
             max-width: 920px;
             margin: 0 auto;
             padding: 72px 20px 60px 20px;
         }
 
-        /* Cabecera Hero */
         .doc-hero {
             border-radius: 24px;
             padding: 40px 30px;
@@ -185,10 +171,31 @@
             color: var(--text-muted);
             font-size: 0.98rem;
             max-width: 560px;
-            margin: 0 auto;
+            margin: 0 auto 20px auto;
         }
 
-        /* Tarjetas de Endpoints */
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.28) 100%);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            border-color: rgba(110, 231, 183, 0.7);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+        }
+
         .endpoints-list {
             display: flex;
             flex-direction: column;
@@ -203,9 +210,7 @@
             transition: border-color 0.22s ease, background 0.22s ease;
         }
 
-        .endpoint-card:hover {
-            border-color: rgba(56, 189, 248, 0.32);
-        }
+        .endpoint-card:hover { border-color: rgba(56, 189, 248, 0.32); }
 
         .endpoint-title {
             font-family: 'Space Grotesk', sans-serif;
@@ -243,7 +248,6 @@
             margin-top: 14px;
         }
 
-        /* Caja de URL / Header con botón copiar */
         .url-box {
             display: flex;
             align-items: center;
@@ -263,10 +267,7 @@
             font-size: 0.86rem;
         }
 
-        .endpoint-header {
-            color: #93c5fd;
-            font-size: 0.84rem;
-        }
+        .endpoint-header { color: #93c5fd; font-size: 0.84rem; }
 
         .copy-btn {
             display: inline-flex;
@@ -285,24 +286,18 @@
             transition: all 0.2s ease;
         }
 
-        .copy-btn svg {
-            width: 14px;
-            height: 14px;
-        }
-
+        .copy-btn svg { width: 14px; height: 14px; }
         .copy-btn:hover {
             border-color: var(--glass-border-hover);
             background: rgba(20, 34, 58, 0.95);
             color: #ffffff;
         }
-
         .copy-btn.copied {
             background: rgba(16, 185, 129, 0.22);
             border-color: rgba(52, 211, 153, 0.5);
             color: #34d399;
         }
 
-        /* Lista de parámetros */
         .params-list {
             list-style: none;
             margin: 10px 0 16px 0;
@@ -311,10 +306,7 @@
             gap: 6px;
         }
 
-        .params-list li {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
+        .params-list li { font-size: 0.88rem; color: var(--text-muted); }
 
         .params-list code {
             font-family: 'JetBrains Mono', monospace;
@@ -327,12 +319,8 @@
             margin-right: 4px;
         }
 
-        .param-note {
-            color: var(--text-dim);
-            font-style: italic;
-        }
+        .param-note { color: var(--text-dim); font-style: italic; }
 
-        /* Bloque de código */
         pre {
             background: rgba(3, 6, 12, 0.88);
             padding: 16px;
@@ -364,32 +352,19 @@
         }
 
         @media (max-width: 600px) {
-            .doc-container {
-                padding-top: 68px;
-            }
-            .doc-hero {
-                padding: 30px 20px;
-            }
-            .endpoint-card {
-                padding: 20px 18px;
-            }
-            .url-box {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .copy-btn {
-                justify-content: center;
-            }
+            .doc-container { padding-top: 68px; }
+            .doc-hero { padding: 30px 20px; }
+            .endpoint-card { padding: 20px 18px; }
+            .url-box { flex-direction: column; align-items: stretch; }
+            .copy-btn { justify-content: center; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Fondo animado eléctrico -->
     <canvas id="electric-canvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
 
-    <!-- Badge de estado flotante -->
     <div class="status-badge-floating">
         <span class="status-dot"></span>
         <span>En Línea</span>
@@ -402,19 +377,25 @@
             </div>
             <span class="hero-kicker">Referencia Técnica</span>
             <h1 class="doc-title">DOCUMENTACIÓN API YOUTUBE</h1>
-            <p class="doc-subtitle">Guía de integración para el buscador, extractor de metadatos y descargas multimedia de YouTube.</p>
+            <p class="doc-subtitle">Guía de integración para descargas de audio y video de YouTube mediante API Key.</p>
+            <a href="https://wa.me/584125891414?text=Hola%20Ares%20me%20gustar%C3%ADa%20comprar%20tu%20Api%20de%20descargas%20en%20Youtube"
+               class="btn-cta"
+               target="_blank"
+               rel="noopener noreferrer">
+                Obtener API Key por WhatsApp
+            </a>
         </section>
 
         <div class="endpoints-list">
 
-            <!-- Endpoint 1 -->
+            <!-- Endpoint 1: Health -->
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Verificar estado de la API</span>
+                    <span>Verificar estado de la API (Público)</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-1">https://yt-api.raphaelbot.com/health</span>
+                    <span class="endpoint-url" id="url-1">https://yt-api.raphaelbot.com/api/health</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-1', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
@@ -422,38 +403,28 @@
                 </div>
                 <p class="field-label">Ejemplo de resultado:</p>
                 <pre>{
-  "status": "OK",
-  "message": "API de YouTube Scraper funcionando",
-  "endpoints": {
-    "public": [
-      "/health"
-    ],
-    "protected": [
-      "/search",
-      "/metadata",
-      "/channel",
-      "/ytmp3",
-      "/ytmp4"
-    ]
-  }
+  "status": true,
+  "name": "API Arcane YT",
+  "activeJobs": 0,
+  "queuedJobs": 0
 }</pre>
             </article>
 
-            <!-- Endpoint 2 -->
+            <!-- Endpoint 2: Status -->
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Buscar videos en YouTube</span>
+                    <span>Consultar estado y límite de tu API Key</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-2">https://yt-api.raphaelbot.com/search?query=[TEXTO]</span>
+                    <span class="endpoint-url" id="url-2">https://yt-api.raphaelbot.com/api/status?apikey=[TU_API_KEY]</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-2', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
                     </button>
                 </div>
 
-                <p class="field-label strong">Headers requeridos:</p>
+                <p class="field-label strong">Header alternativo:</p>
                 <div class="url-box">
                     <span class="endpoint-url endpoint-header" id="header-1">x-api-key: [TU_API_KEY]</span>
                     <button class="copy-btn" onclick="copyToClipboard('header-1', this)">
@@ -462,166 +433,111 @@
                     </button>
                 </div>
 
-                <ul class="params-list">
-                    <li><code>[TEXTO]</code> Lo que quieres buscar (Ej: Bad Bunny)</li>
-                    <li><code>[TU_API_KEY]</code> Tu clave secreta (Ej: 8affc894-...)</li>
-                    <li class="param-note">(Opcional en query params: <code>?query=[TEXTO]&amp;apiKey=[TU_API_KEY]</code>)</li>
-                </ul>
-
                 <p class="field-label">Ejemplo de resultado:</p>
                 <pre>{
-  "success": true,
-  "results": [
-    {
-      "title": "Título del Video",
-      "url": "https://www.youtube.com/watch?v=...",
-      "duration": "3:45",
-      "author": "Nombre del Canal"
-    }
-  ]
+  "status": true,
+  "owner": "Nombre del Cliente",
+  "active": true,
+  "limit": 100,
+  "used": 12,
+  "remaining": 88,
+  "resetDate": "2026-12-13"
 }</pre>
             </article>
 
-            <!-- Endpoint 3 -->
+            <!-- Endpoint 3: Audio -->
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Obtener Metadata de un Video</span>
+                    <span>Descargar Audio (OGG / Opus)</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-3">https://yt-api.raphaelbot.com/metadata?url=[URL_VIDEO]</span>
+                    <span class="endpoint-url" id="url-3">https://yt-api.raphaelbot.com/api/ytmp3?query=[URL_O_NOMBRE]&amp;apikey=[TU_API_KEY]</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-3', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
                     </button>
                 </div>
 
-                <p class="field-label strong">Headers requeridos:</p>
-                <div class="url-box">
-                    <span class="endpoint-url endpoint-header" id="header-2">x-api-key: [TU_API_KEY]</span>
-                    <button class="copy-btn" onclick="copyToClipboard('header-2', this)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Copiar
-                    </button>
-                </div>
-
                 <ul class="params-list">
-                    <li><code>[URL_VIDEO]</code> URL completa del video de YouTube (Ej: https://www.youtube.com/watch?v=dQw4w9WgXcQ)</li>
+                    <li><code>query</code> Enlace de YouTube o nombre de la canción (también acepta <code>url</code> o <code>q</code>)</li>
+                    <li><code>apikey</code> Tu clave privada (o envíala en el header <code>x-api-key</code>)</li>
+                    <li class="param-note">Duración máxima permitida: 20 minutos.</li>
                 </ul>
 
                 <p class="field-label">Ejemplo de resultado:</p>
                 <pre>{
-  "success": true,
-  "data": {
+  "status": true,
+  "creator": "Ares Arcane",
+  "result": {
     "title": "Título del Video",
-    "description": "Descripción del video...",
-    "views": "1000000",
-    "likes": "50000",
-    "author": "Nombre del Canal"
+    "duration": "3:45",
+    "channel": "Nombre del Canal",
+    "views": 1250000,
+    "thumbnail": "https://i.ytimg.com/vi/.../hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=...",
+    "dl": "https://yt-api.raphaelbot.com/dl/VIDEO_ID.ogg"
   }
 }</pre>
             </article>
 
-            <!-- Endpoint 4 -->
+            <!-- Endpoint 4: Video -->
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Obtener Metadata de un Canal</span>
+                    <span>Descargar Video (MP4)</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-4">https://yt-api.raphaelbot.com/channel?channel=[CANAL]</span>
+                    <span class="endpoint-url" id="url-4">https://yt-api.raphaelbot.com/api/ytmp4?query=[URL_O_NOMBRE]&amp;quality=480&amp;apikey=[TU_API_KEY]</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-4', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
                     </button>
                 </div>
 
-                <p class="field-label strong">Headers requeridos:</p>
-                <div class="url-box">
-                    <span class="endpoint-url endpoint-header" id="header-3">x-api-key: [TU_API_KEY]</span>
-                    <button class="copy-btn" onclick="copyToClipboard('header-3', this)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Copiar
-                    </button>
-                </div>
-
                 <ul class="params-list">
-                    <li><code>[CANAL]</code> URL del canal o @handle (Ej: @youtube o https://www.youtube.com/@youtube)</li>
+                    <li><code>query</code> Enlace de YouTube o nombre del video (también acepta <code>url</code> o <code>q</code>)</li>
+                    <li><code>quality</code> Calidad disponible: <code>360</code>, <code>480</code> o <code>720</code> (Opcional, por defecto: <code>480</code>)</li>
+                    <li><code>apikey</code> Tu clave privada (o envíala en el header <code>x-api-key</code>)</li>
+                    <li class="param-note">Duración máxima permitida: 20 minutos.</li>
                 </ul>
 
                 <p class="field-label">Ejemplo de resultado:</p>
                 <pre>{
-  "success": true,
-  "data": {
-    "channelName": "Nombre del Canal",
-    "subscribers": "1M",
-    "avatar": "https://.../avatar.jpg"
+  "status": true,
+  "creator": "Ares Arcane",
+  "result": {
+    "title": "Título del Video",
+    "duration": "3:45",
+    "channel": "Nombre del Canal",
+    "quality": "480p",
+    "thumbnail": "https://i.ytimg.com/vi/.../hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=...",
+    "dl": "https://yt-api.raphaelbot.com/dl/VIDEO_ID_480p.mp4"
   }
 }</pre>
             </article>
 
-            <!-- Endpoint 5 -->
+            <!-- Endpoint 5: Descarga directa -->
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Descargar Audio MP3</span>
+                    <span>Descarga Directa de Archivo</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-5">https://yt-api.raphaelbot.com/ytmp3?url=[URL_VIDEO]&amp;quality=[CALIDAD]</span>
+                    <span class="endpoint-url" id="url-5">https://yt-api.raphaelbot.com/dl/[NOMBRE_ARCHIVO]</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-5', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
                     </button>
                 </div>
 
-                <p class="field-label strong">Headers requeridos:</p>
-                <div class="url-box">
-                    <span class="endpoint-url endpoint-header" id="header-4">x-api-key: [TU_API_KEY]</span>
-                    <button class="copy-btn" onclick="copyToClipboard('header-4', this)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Copiar
-                    </button>
-                </div>
-
                 <ul class="params-list">
-                    <li><code>[URL_VIDEO]</code> URL del video de YouTube</li>
-                    <li><code>[CALIDAD]</code> Calidad del audio en kbps (Opcional, por defecto: 128)</li>
+                    <li><code>[NOMBRE_ARCHIVO]</code> Enlace devuelto en el campo <code>result.dl</code> de <code>/api/ytmp3</code> o <code>/api/ytmp4</code>.</li>
                 </ul>
 
-                <p class="field-label">Ejemplo de resultado:</p>
-                <pre>El archivo MP3 (descarga directa)</pre>
-            </article>
-
-            <!-- Endpoint 6 -->
-            <article class="endpoint-card glass">
-                <div class="endpoint-title">
-                    <span class="method-get">GET</span>
-                    <span>Descargar Video MP4</span>
-                </div>
-                <div class="url-box">
-                    <span class="endpoint-url" id="url-6">https://yt-api.raphaelbot.com/ytmp4?url=[URL_VIDEO]&amp;quality=[CALIDAD]</span>
-                    <button class="copy-btn" onclick="copyToClipboard('url-6', this)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Copiar
-                    </button>
-                </div>
-
-                <p class="field-label strong">Headers requeridos:</p>
-                <div class="url-box">
-                    <span class="endpoint-url endpoint-header" id="header-5">x-api-key: [TU_API_KEY]</span>
-                    <button class="copy-btn" onclick="copyToClipboard('header-5', this)">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        Copiar
-                    </button>
-                </div>
-
-                <ul class="params-list">
-                    <li><code>[URL_VIDEO]</code> URL del video de YouTube</li>
-                    <li><code>[CALIDAD]</code> Calidad del video p.ej. 360, 720, 1080 (Opcional, por defecto: 360)</li>
-                </ul>
-
-                <p class="field-label">Ejemplo de resultado:</p>
-                <pre>El archivo MP4 (descarga directa)</pre>
+                <p class="field-label">Respuesta:</p>
+                <pre>Stream binario directo del archivo (.ogg o .mp4)</pre>
             </article>
 
         </div>
@@ -632,21 +548,17 @@
     </footer>
 
     <script>
-        /* --- Copiar al portapapeles --- */
         function copyToClipboard(elementId, btnElement) {
             const textToCopy = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(textToCopy).then(() => {
                 const originalHTML = btnElement.innerHTML;
                 btnElement.innerText = "Copiado";
                 btnElement.classList.add("copied");
-
                 setTimeout(() => {
                     btnElement.innerHTML = originalHTML;
                     btnElement.classList.remove("copied");
                 }, 2000);
-            }).catch(err => {
-                console.error('Error al copiar: ', err);
-            });
+            }).catch(err => console.error('Error al copiar: ', err));
         }
 
         /* --- Fondo Eléctrico Azul Optimizado --- */
@@ -689,9 +601,7 @@
         }
 
         function buildLightningPath(x1, y1, x2, y2, displace) {
-            if (displace < 10) {
-                return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
-            }
+            if (displace < 10) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
             const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
             const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
             const left = buildLightningPath(x1, y1, midX, midY, displace * 0.55);
@@ -705,10 +615,8 @@
             const startY = Math.random() * height;
             const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
             const endY = startY + (Math.random() - 0.5) * 300;
-
             const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
             const branches = [];
-
             const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
             for (let i = 0; i < branchCount; i++) {
                 const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
@@ -719,40 +627,34 @@
                     branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
                 }
             }
-
-            bolts.push({
-                path: mainPath,
-                branches,
-                alpha: 0.9,
-                decay: 0.025 + Math.random() * 0.02
-            });
+            bolts.push({ path: mainPath, branches, alpha: 0.9, decay: 0.025 + Math.random() * 0.02 });
         }
 
         function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
             if (points.length < 2) return;
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 1; i < points.length; i++) {
-                ctx.lineTo(points[i].x, points[i].y);
-            }
+            for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
             ctx.lineWidth = outerWidth;
             ctx.strokeStyle = outerColor;
             ctx.stroke();
-
             ctx.lineWidth = innerWidth;
             ctx.strokeStyle = innerColor;
             ctx.stroke();
         }
 
         function animate(timestamp) {
+            animId = requestAnimationFrame(animate);
+            const frameInterval = isMobile ? 33 : 16;
+            if (timestamp - lastFrameTime < frameInterval) return;
+            lastFrameTime = timestamp;
             ctx.clearRect(0, 0, width, height);
 
+            const step = isMobile ? 42 : 30;
             for (const c of conduits) {
                 c.phase += c.speed;
                 c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
-
                 ctx.beginPath();
-                const step = 28;
                 const pts = [];
                 for (let x = -step; x <= width + step; x += step) {
                     const y = c.yBase
@@ -762,16 +664,11 @@
                     if (x === -step) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 }
-
                 ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
                 ctx.lineWidth = 1;
                 ctx.stroke();
-
                 const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
-                const segStart = Math.max(0, pulseCenter - 3);
-                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
-                const segment = pts.slice(segStart, segEnd + 1);
-
+                const segment = pts.slice(Math.max(0, pulseCenter - 3), Math.min(pts.length - 1, pulseCenter + 3) + 1);
                 drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
             }
 
@@ -783,29 +680,12 @@
             for (let i = bolts.length - 1; i >= 0; i--) {
                 const b = bolts[i];
                 const flicker = b.alpha * (0.78 + Math.random() * 0.22);
-
-                drawGlowPath(
-                    b.path,
-                    6,
-                    `rgba(0, 168, 255, ${flicker * 0.25})`,
-                    1.3,
-                    `rgba(224, 242, 254, ${flicker * 0.9})`
-                );
-
+                drawGlowPath(b.path, 6, `rgba(0, 168, 255, ${flicker * 0.25})`, 1.3, `rgba(224, 242, 254, ${flicker * 0.9})`);
                 for (const br of b.branches) {
-                    drawPath(
-                        br,
-                        3.5,
-                        `rgba(14, 165, 233, ${flicker * 0.2})`,
-                        0.8,
-                        `rgba(186, 230, 253, ${flicker * 0.7})`
-                    );
+                    drawGlowPath(br, 3.5, `rgba(14, 165, 233, ${flicker * 0.2})`, 0.8, `rgba(186, 230, 253, ${flicker * 0.7})`);
                 }
-
                 b.alpha -= b.decay;
-                if (b.alpha <= 0) {
-                    bolts.splice(i, 1);
-                }
+                if (b.alpha <= 0) bolts.splice(i, 1);
             }
         }
 
@@ -825,7 +705,6 @@
         animId = requestAnimationFrame(animate);
     </script>
 
-    <!-- Navegación centralizada (Sidebar PC + Dock Móvil + Botón Volver) -->
     <script src="../nav.js" data-root="../" data-active="apis" data-back="../pestañas/apis.html" data-back-label="APIs"></script>
 </body>
 </html>
