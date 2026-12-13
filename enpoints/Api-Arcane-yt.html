@@ -256,7 +256,7 @@
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
             font-size: 0.95rem;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -265,6 +265,53 @@
         .input-url:focus {
             border-color: var(--glass-border-hover);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .option-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .option-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding-left: 2px;
+        }
+
+        .select-field {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(5, 9, 18, 0.78);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .select-field:focus {
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        .select-field option {
+            background: #070d1a;
+            color: #f1f5f9;
         }
 
         .button-group {
@@ -358,6 +405,7 @@
             main { padding-top: 68px; }
             .page-hero { padding: 32px 20px; }
             .api-card { padding: 24px 18px; }
+            .options-grid,
             .button-group { grid-template-columns: 1fr; }
         }
     </style>
@@ -384,7 +432,7 @@
 
         <div class="section-header">
             <h2 class="section-title">Prueba Nuestra API</h2>
-            <span class="section-sub">Audio / MP4</span>
+            <span class="section-sub">OGG / MP3 / MP4</span>
         </div>
 
         <section class="api-card glass">
@@ -400,6 +448,24 @@
             <div id="status"></div>
 
             <input type="text" id="ytUrl" class="input-url" placeholder="Pon el nombre o pega el enlace...">
+
+            <div class="options-grid">
+                <div class="option-box">
+                    <label for="audioFormat" class="option-label">Formato de Audio</label>
+                    <select id="audioFormat" class="select-field">
+                        <option value="mp3" selected>MP3 (Universal)</option>
+                        <option value="ogg">OGG (Opus Nativo)</option>
+                    </select>
+                </div>
+                <div class="option-box">
+                    <label for="videoQuality" class="option-label">Calidad de Video</label>
+                    <select id="videoQuality" class="select-field">
+                        <option value="360">360p (Ligero)</option>
+                        <option value="480" selected>480p (Estándar)</option>
+                        <option value="720">720p (HD)</option>
+                    </select>
+                </div>
+            </div>
 
             <div class="button-group">
                 <button class="btn btn-primary" onclick="descargar('audio', this)">
@@ -440,10 +506,12 @@
                 .slice(0, 80);
         }
 
-        /* --- Lógica de Descarga --- */
         async function descargar(tipo, btn) {
             const urlInput = document.getElementById('ytUrl').value.trim();
+            const audioFormat = document.getElementById('audioFormat').value;
+            const videoQuality = document.getElementById('videoQuality').value;
             const statusEl = document.getElementById('status');
+
             if (!urlInput) {
                 alert("Por favor, ingresa el nombre o un enlace.");
                 return;
@@ -452,11 +520,15 @@
             const buttons = document.querySelectorAll('.button-group button');
             buttons.forEach(b => b.disabled = true);
 
-            statusEl.innerText = tipo === 'audio' ? "Buscando y preparando audio..." : "Buscando y preparando video...";
+            statusEl.innerText = tipo === 'audio'
+                ? `Preparando audio (${audioFormat.toUpperCase()})...`
+                : `Preparando video (${videoQuality}p)...`;
 
             try {
                 const route = tipo === 'audio' ? '/api/ytmp3' : '/api/ytmp4';
-                const extra = tipo === 'video' ? '&quality=480' : '';
+                const extra = tipo === 'audio'
+                    ? `&format=${encodeURIComponent(audioFormat)}`
+                    : `&quality=${encodeURIComponent(videoQuality)}`;
                 const endpoint = `${API_BASE}${route}?query=${encodeURIComponent(urlInput)}${extra}&apikey=${encodeURIComponent(DEMO_KEY)}`;
 
                 const response = await fetch(endpoint);
@@ -467,7 +539,7 @@
                 }
 
                 const { title, dl } = data.result;
-                const ext = tipo === 'audio' ? 'ogg' : 'mp4';
+                const ext = tipo === 'audio' ? audioFormat : 'mp4';
                 const fileName = `${sanitizeFileName(title)}.${ext}`;
 
                 statusEl.innerText = `Descargando: ${title.slice(0, 40)}...`;
@@ -485,7 +557,9 @@
                 a.remove();
                 window.URL.revokeObjectURL(blobUrl);
 
-                statusEl.innerText = tipo === 'audio' ? "Audio descargado correctamente" : "Video descargado correctamente";
+                statusEl.innerText = tipo === 'audio'
+                    ? `Audio ${audioFormat.toUpperCase()} descargado`
+                    : `Video ${videoQuality}p descargado`;
 
                 setTimeout(() => {
                     statusEl.innerText = "";
@@ -500,7 +574,6 @@
             }
         }
 
-        /* --- Fondo Eléctrico Azul Optimizado --- */
         const canvas = document.getElementById("electric-canvas");
         const ctx = canvas.getContext("2d", { alpha: true });
 
