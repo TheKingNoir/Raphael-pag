@@ -494,7 +494,6 @@
     </footer>
 
     <script>
-        /* --- Verificación en tiempo real de cada API --- */
         async function checkApiStatus(url, elementId) {
             const badge = document.getElementById(elementId);
             try {
@@ -518,7 +517,6 @@
             checkApiStatus('https://yt-api.raphaelbot.com/api/health', 'status-yt');
         });
 
-        /* --- Fondo Eléctrico Azul Optimizado --- */
         const canvas = document.getElementById("electric-canvas");
         const ctx = canvas.getContext("2d", { alpha: true });
 
