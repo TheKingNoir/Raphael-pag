@@ -28,15 +28,8 @@
             --text-dim: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-black);
@@ -48,7 +41,6 @@
             position: relative;
         }
 
-        /* Fondo eléctrico */
         #electric-canvas {
             position: fixed;
             inset: 0;
@@ -68,19 +60,15 @@
             background: radial-gradient(circle at 50% 40%, transparent 25%, rgba(0, 0, 0, 0.72) 100%);
         }
 
-        /* Glassmorphism base */
         .glass {
             background: var(--glass-bg);
             backdrop-filter: blur(14px) saturate(130%);
             -webkit-backdrop-filter: blur(14px) saturate(130%);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                0 16px 36px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             contain: content;
         }
 
-        /* Badge de estado flotante arriba a la derecha */
         .status-badge-floating {
             position: fixed;
             top: 18px;
@@ -115,14 +103,12 @@
             50% { opacity: 0.55; transform: scale(0.85); }
         }
 
-        /* Contenedor Principal */
         main {
             max-width: 920px;
             margin: 0 auto;
             padding: 72px 20px 60px 20px;
         }
 
-        /* Tarjeta Hero */
         .page-hero {
             border-radius: 24px;
             padding: 42px 32px;
@@ -188,7 +174,6 @@
             margin: 0 auto;
         }
 
-        /* Encabezado de sección */
         .section-header {
             margin-bottom: 22px;
             display: flex;
@@ -214,7 +199,6 @@
             letter-spacing: 0.08em;
         }
 
-        /* Lista de Tarjetas API */
         .api-list {
             display: flex;
             flex-direction: column;
@@ -250,9 +234,7 @@
             border-color: var(--glass-border-hover);
         }
 
-        .api-card:hover::after {
-            opacity: 1;
-        }
+        .api-card:hover::after { opacity: 1; }
 
         .api-top {
             display: flex;
@@ -299,7 +281,6 @@
             color: var(--text-muted);
         }
 
-        /* Insignia de estado de cada API */
         .api-status {
             display: inline-flex;
             align-items: center;
@@ -345,7 +326,6 @@
             box-shadow: 0 0 8px #ef4444;
         }
 
-        /* Botones alineados del mismo tamaño */
         .api-btn-group {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -368,19 +348,9 @@
             transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn svg {
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn:active {
-            transform: translateY(0) scale(0.98);
-        }
+        .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(0) scale(0.98); }
 
         .btn-primary {
             background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
@@ -424,34 +394,23 @@
         }
 
         @media (max-width: 640px) {
-            main {
-                padding-top: 68px;
-            }
-            .page-hero {
-                padding: 34px 20px;
-            }
-            .api-card {
-                padding: 20px;
-            }
-            .api-btn-group {
-                grid-template-columns: 1fr;
-            }
+            main { padding-top: 68px; }
+            .page-hero { padding: 34px 20px; }
+            .api-card { padding: 20px; }
+            .api-btn-group { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Fondo animado eléctrico -->
     <canvas id="electric-canvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
 
-    <!-- Badge de estado flotante -->
     <div class="status-badge-floating">
         <span class="top-status-dot"></span>
         <span>En Línea</span>
     </div>
 
-    <!-- Contenido Principal -->
     <main>
         <section class="page-hero glass">
             <div class="logo-frame">
@@ -491,7 +450,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         Documentación
                     </a>
-                    <a href="https://wa.me/+584125891414?text=Hola+Ares+me+gustaría+obtener+tu+APi+de+busqueda+de+YouTube." class="btn btn-glass" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/584125891414?text=Hola%20Ares%20me%20gustar%C3%ADa%20comprar%20tu%20Api%20de%20descargas%20en%20Youtube" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                         Obtener API
                     </a>
@@ -521,7 +480,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         Documentación
                     </a>
-                    <a href="https://wa.me/+584125891414?text=Hola+Ares+me+gustaría+obtener+tu+APi+de+busqueda+de+imágenes." class="btn btn-glass" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/584125891414?text=Hola%20Ares%20me%20gustar%C3%ADa%20obtener%20tu%20APi%20de%20busqueda%20de%20im%C3%A1genes." class="btn btn-glass" target="_blank" rel="noopener noreferrer">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                         Obtener API
                     </a>
@@ -542,7 +501,7 @@
                 const response = await fetch(url, { method: 'GET', mode: 'cors' });
                 const data = await response.json();
 
-                if (response.ok && data.status === "OK") {
+                if (response.ok && (data.status === true || data.status === "OK")) {
                     badge.className = "api-status online";
                     badge.innerHTML = `<span class="api-status-dot"></span> ACTIVO`;
                 } else {
@@ -556,7 +515,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             checkApiStatus('https://bimg-api.raphaelbot.com/health', 'status-img');
-            checkApiStatus('https://yt-api.raphaelbot.com/health', 'status-yt');
+            checkApiStatus('https://yt-api.raphaelbot.com/api/health', 'status-yt');
         });
 
         /* --- Fondo Eléctrico Azul Optimizado --- */
@@ -599,9 +558,7 @@
         }
 
         function buildLightningPath(x1, y1, x2, y2, displace) {
-            if (displace < 10) {
-                return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
-            }
+            if (displace < 10) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
             const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
             const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
             const left = buildLightningPath(x1, y1, midX, midY, displace * 0.55);
@@ -615,10 +572,8 @@
             const startY = Math.random() * height;
             const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
             const endY = startY + (Math.random() - 0.5) * 300;
-
             const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
             const branches = [];
-
             const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
             for (let i = 0; i < branchCount; i++) {
                 const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
@@ -629,26 +584,17 @@
                     branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
                 }
             }
-
-            bolts.push({
-                path: mainPath,
-                branches,
-                alpha: 0.9,
-                decay: 0.025 + Math.random() * 0.02
-            });
+            bolts.push({ path: mainPath, branches, alpha: 0.9, decay: 0.025 + Math.random() * 0.02 });
         }
 
         function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
             if (points.length < 2) return;
             ctx.beginPath();
             ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 1; i < points.length; i++) {
-                ctx.lineTo(points[i].x, points[i].y);
-            }
+            for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
             ctx.lineWidth = outerWidth;
             ctx.strokeStyle = outerColor;
             ctx.stroke();
-
             ctx.lineWidth = innerWidth;
             ctx.strokeStyle = innerColor;
             ctx.stroke();
@@ -656,18 +602,15 @@
 
         function animate(timestamp) {
             animId = requestAnimationFrame(animate);
-
             const frameInterval = isMobile ? 33 : 16;
             if (timestamp - lastFrameTime < frameInterval) return;
             lastFrameTime = timestamp;
-
             ctx.clearRect(0, 0, width, height);
 
             const step = isMobile ? 42 : 30;
             for (const c of conduits) {
                 c.phase += c.speed;
                 c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
-
                 ctx.beginPath();
                 const pts = [];
                 for (let x = -step; x <= width + step; x += step) {
@@ -678,16 +621,11 @@
                     if (x === -step) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 }
-
                 ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
                 ctx.lineWidth = 1;
                 ctx.stroke();
-
                 const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
-                const segStart = Math.max(0, pulseCenter - 3);
-                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
-                const segment = pts.slice(segStart, segEnd + 1);
-
+                const segment = pts.slice(Math.max(0, pulseCenter - 3), Math.min(pts.length - 1, pulseCenter + 3) + 1);
                 drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
             }
 
@@ -699,29 +637,12 @@
             for (let i = bolts.length - 1; i >= 0; i--) {
                 const b = bolts[i];
                 const flicker = b.alpha * (0.78 + Math.random() * 0.22);
-
-                drawGlowPath(
-                    b.path,
-                    6,
-                    `rgba(0, 168, 255, ${flicker * 0.25})`,
-                    1.3,
-                    `rgba(224, 242, 254, ${flicker * 0.9})`
-                );
-
+                drawGlowPath(b.path, 6, `rgba(0, 168, 255, ${flicker * 0.25})`, 1.3, `rgba(224, 242, 254, ${flicker * 0.9})`);
                 for (const br of b.branches) {
-                    drawGlowPath(
-                        br,
-                        3.5,
-                        `rgba(14, 165, 233, ${flicker * 0.2})`,
-                        0.8,
-                        `rgba(186, 230, 253, ${flicker * 0.7})`
-                    );
+                    drawGlowPath(br, 3.5, `rgba(14, 165, 233, ${flicker * 0.2})`, 0.8, `rgba(186, 230, 253, ${flicker * 0.7})`);
                 }
-
                 b.alpha -= b.decay;
-                if (b.alpha <= 0) {
-                    bolts.splice(i, 1);
-                }
+                if (b.alpha <= 0) bolts.splice(i, 1);
             }
         }
 
@@ -741,7 +662,6 @@
         animId = requestAnimationFrame(animate);
     </script>
 
-    <!-- Navegación centralizada (Sidebar PC + Dock Móvil) -->
     <script src="../nav.js" data-root="../" data-active="apis"></script>
 </body>
 </html>
