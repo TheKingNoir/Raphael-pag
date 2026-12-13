@@ -449,10 +449,10 @@
             <article class="endpoint-card glass">
                 <div class="endpoint-title">
                     <span class="method-get">GET</span>
-                    <span>Descargar Audio (OGG / Opus)</span>
+                    <span>Descargar Audio (OGG / MP3)</span>
                 </div>
                 <div class="url-box">
-                    <span class="endpoint-url" id="url-3">https://yt-api.raphaelbot.com/api/ytmp3?query=[URL_O_NOMBRE]&amp;apikey=[TU_API_KEY]</span>
+                    <span class="endpoint-url" id="url-3">https://yt-api.raphaelbot.com/api/ytmp3?query=[URL_O_NOMBRE]&amp;format=ogg&amp;apikey=[TU_API_KEY]</span>
                     <button class="copy-btn" onclick="copyToClipboard('url-3', this)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                         Copiar
@@ -461,6 +461,7 @@
 
                 <ul class="params-list">
                     <li><code>query</code> Enlace de YouTube o nombre de la canción (también acepta <code>url</code> o <code>q</code>)</li>
+                    <li><code>format</code> Formato de salida: <code>ogg</code> (Opus 160 kbps, por defecto) o <code>mp3</code> (192 kbps)</li>
                     <li><code>apikey</code> Tu clave privada (o envíala en el header <code>x-api-key</code>)</li>
                     <li class="param-note">Duración máxima permitida: 20 minutos.</li>
                 </ul>
@@ -537,7 +538,7 @@
                 </ul>
 
                 <p class="field-label">Respuesta:</p>
-                <pre>Stream binario directo del archivo (.ogg o .mp4)</pre>
+                <pre>Stream binario directo del archivo (.ogg, .mp3 o .mp4)</pre>
             </article>
 
         </div>
@@ -561,7 +562,6 @@
             }).catch(err => console.error('Error al copiar: ', err));
         }
 
-        /* --- Fondo Eléctrico Azul Optimizado --- */
         const canvas = document.getElementById("electric-canvas");
         const ctx = canvas.getContext("2d", { alpha: true });
 
