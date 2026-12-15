@@ -207,7 +207,7 @@
         .page-hero p {
             color: var(--text-muted);
             font-size: 0.98rem;
-            max-width: 500px;
+            max-width: 520px;
             margin: 0 auto;
         }
 
@@ -342,13 +342,18 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             cursor: pointer;
-            transition: border-color 0.2s, color 0.2s, background 0.2s;
+            transition: border-color 0.2s, color 0.2s, background 0.2s, opacity 0.2s;
         }
 
-        .btn-switch:hover {
+        .btn-switch:hover:not(:disabled) {
             border-color: var(--glass-border-hover);
             color: #ffffff;
             background: rgba(20, 34, 58, 0.85);
+        }
+
+        .btn-switch:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .btn-switch.accent {
@@ -357,7 +362,7 @@
             background: rgba(14, 165, 233, 0.12);
         }
 
-        .btn-switch.accent:hover {
+        .btn-switch.accent:hover:not(:disabled) {
             color: #ffffff;
             border-color: var(--glass-border-hover);
             background: rgba(14, 165, 233, 0.24);
@@ -434,7 +439,8 @@
         }
 
         .form-group input[type="text"],
-        .form-group input[type="password"] {
+        .form-group input[type="password"],
+        .form-group textarea {
             width: 100%;
             padding: 12px 15px;
             border-radius: 11px;
@@ -444,21 +450,69 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.94rem;
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .form-group textarea {
+            min-height: 108px;
+            resize: vertical;
+            line-height: 1.5;
         }
 
         .form-group input[type="text"]::placeholder,
-        .form-group input[type="password"]::placeholder {
+        .form-group input[type="password"]::placeholder,
+        .form-group textarea::placeholder {
             color: var(--text-dim);
         }
 
         .form-group input[type="text"]:focus,
-        .form-group input[type="password"]:focus {
+        .form-group input[type="password"]:focus,
+        .form-group textarea:focus {
             border-color: var(--glass-border-hover);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
         }
 
-        /* Sección de Apariencia del Menú */
+        .form-group input:disabled,
+        .form-group textarea:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .label-row-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .label-row-between label {
+            margin-bottom: 0;
+        }
+
+        .char-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .char-counter.limit {
+            color: var(--danger);
+        }
+
+        .ai-disabled-banner {
+            display: none;
+            padding: 11px 14px;
+            border-radius: 11px;
+            margin-bottom: 16px;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #fecaca;
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+
+        /* Sección de Apariencia del Menú y Sección de IA */
         .menu-style-section {
             margin: 28px 0 24px 0;
             padding: 20px;
@@ -522,16 +576,21 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.76rem;
             cursor: pointer;
-            transition: border-color 0.18s, color 0.18s, background 0.18s;
+            transition: border-color 0.18s, color 0.18s, background 0.18s, opacity 0.18s;
         }
 
-        .preset-chip:hover {
+        .preset-chip:hover:not(:disabled) {
             border-color: var(--glass-border-hover);
             color: #ffffff;
             background: rgba(14, 165, 233, 0.16);
         }
 
-        /* Vista previa del menú estilo burbuja de WhatsApp */
+        .preset-chip:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Vista previa estilo burbuja de WhatsApp */
         .wa-preview-wrap {
             margin-top: 16px;
             padding-top: 14px;
@@ -559,6 +618,15 @@
             color: #e9edef;
             word-break: break-word;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        }
+
+        .wa-bubble code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-size: 0.84rem;
+            color: #f8fafc;
         }
 
         .wa-bubble-quote {
@@ -589,6 +657,16 @@
             color: #8696a0;
             margin: 2px 0 6px 0;
             white-space: pre-wrap;
+        }
+
+        .wa-ai-frame {
+            white-space: pre-wrap;
+            line-height: 1.45;
+        }
+
+        .wa-ai-reply {
+            font-style: italic;
+            color: #e9edef;
         }
 
         .upload-row {
@@ -934,7 +1012,7 @@
             </div>
             <span class="hero-kicker">Bot Configuration</span>
             <h1>Panel de Personalización</h1>
-            <p>Ingresa el número de tu Sub-Bot para editar su nombre, prefijo, imagen y apariencia del menú en tiempo real.</p>
+            <p>Ingresa el número de tu Sub-Bot para editar su nombre, prefijo, imagen, apariencia del menú y personalidad de la IA en tiempo real.</p>
         </section>
 
         <section class="panel-card glass">
@@ -1019,6 +1097,48 @@
                     </label>
                     <p class="instruction-text">Elige un signo o símbolo para activar tus comandos (ej. <strong>!</strong>, <strong>.</strong>, <strong>#</strong>).</p>
                     <input type="text" id="botPrefix" placeholder="Ej. !" oninput="actualizarVistaPreviaMenu()">
+                </div>
+
+                <!-- Sección: Personalización de la IA (Autoresponder) -->
+                <div class="menu-style-section" id="ai-config-section">
+                    <div class="menu-style-header">
+                        <div class="menu-style-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-2v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2H6a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3h2V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg>
+                            Personalización de IA (Autoresponder)
+                        </div>
+                        <button type="button" id="btn-reset-ai" class="btn-switch" onclick="restablecerIA()">Restablecer</button>
+                    </div>
+
+                    <div id="ai-disabled-banner" class="ai-disabled-banner">
+                        ⛔ El autoresponder IA fue deshabilitado para este Sub-Bot por el creador.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aiName">Nombre de la IA (Marco)</label>
+                        <p class="instruction-text">Cambia el título y la firma del marco de respuestas de la IA. Déjalo vacío para usar <strong>RAPHAEL</strong>.</p>
+                        <input type="text" id="aiName" maxlength="30" placeholder="Ej. Kurumi" oninput="actualizarVistaPreviaIA()">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row-between">
+                            <label for="aiPrompt">Personalidad / Prompt de la IA</label>
+                            <span id="aiPromptCount" class="char-counter">0 / 500</span>
+                        </div>
+                        <p class="instruction-text">Describe cómo hablará y se comportará la IA de tu Sub-Bot en los grupos. Déjalo vacío para mantener la personalidad base de Raphael.</p>
+                        <textarea id="aiPrompt" maxlength="500" placeholder="Ej. Eres Kurumi, elegante, burlona y directa. Respondes con ingenio pero siempre ayudas cuando te piden algo." oninput="actualizarVistaPreviaIA()"></textarea>
+                        <div class="preset-row" id="ai-presets">
+                            <button type="button" class="preset-chip" onclick="aplicarPresetIA('Eres elegante, burlona y directa. Hablas con confianza, sarcasmo fino y respondes al grano.')">Elegante</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetIA('Eres amigable, energética y bromista. Tratas a todos con buena vibra y humor natural.')">Amigable</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetIA('Eres seria, fría y analítica. Das respuestas cortas, precisas y sin rodeos.')">Seria / Fría</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetIA('Eres un pirata sarcástico y fanfarrón que habla con jerga marinera pero siempre ayuda al grupo.')">Pirata</button>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa en Vivo del Marco de la IA -->
+                    <div class="wa-preview-wrap">
+                        <span class="wa-preview-label">Vista Previa del Marco IA</span>
+                        <div id="aiLivePreview" class="wa-bubble wa-ai-frame"></div>
+                    </div>
                 </div>
 
                 <!-- Sección: Apariencia del Menú -->
@@ -1108,6 +1228,8 @@
 
         let currentPhone = "";
         let currentVerifiedPin = "";
+        let currentAiDisabled = false;
+        let currentIsMaster = false;
         let pendingSubbotData = null;
         let pinMode = "verify"; // "set" | "verify"
         let cropperInstance = null;
@@ -1139,7 +1261,7 @@
         }
         checkApiHealth();
 
-        /* --- Escapar HTML para la vista previa en vivo --- */
+        /* --- Escapar HTML para las vistas previas en vivo --- */
         function escapeHtml(str) {
             return String(str ?? "")
                 .replace(/&/g, "&amp;")
@@ -1193,6 +1315,76 @@
             actualizarVistaPreviaMenu();
         }
 
+        /* --- Vista Previa en Vivo de la IA --- */
+        function actualizarVistaPreviaIA() {
+            const nameInput = document.getElementById("aiName");
+            const promptInput = document.getElementById("aiPrompt");
+            const counter = document.getElementById("aiPromptCount");
+            const preview = document.getElementById("aiLivePreview");
+            if (!preview || !nameInput || !promptInput) return;
+
+            const rawName = nameInput.value.trim().slice(0, 30);
+            const rawPrompt = promptInput.value;
+            const len = rawPrompt.length;
+
+            if (counter) {
+                counter.textContent = `${len} / 500`;
+                counter.classList.toggle("limit", len >= 480);
+            }
+
+            const titleName = rawName ? rawName.toUpperCase() : "RAPHAEL";
+            const signHtml = rawName
+                ? `<strong>${escapeHtml(rawName.replace(/\*/g, ""))}</strong>`
+                : "𝐑𝐚𝐩𝐡𝐚𝐞𝐥";
+            const sampleText = rawName
+                ? `¿Me llamabas? Aquí está ${rawName} lista para responder.`
+                : "¿Qué pasa ahora? Dime qué necesitas y vamos al grano.";
+
+            preview.innerHTML =
+                `👑 <code>${escapeHtml(titleName)} IA 2.0</code> 👑\n` +
+                `──────✧₊∘℘∘₊✧──────\n` +
+                `          '꒷︶꒷꒥꒷‧₊˚꒷︶꒷꒥˚\n\n` +
+                `ᅟ꯭ 🪽𓂅: <span class="wa-ai-reply">${escapeHtml(sampleText)}</span>\n\n` +
+                `──.────✧₊∘℘∘₊✧──.────\n` +
+                `       ֺᨳ︪︩፝֟͝    ␥ ⃟${signHtml} ²⁰²⁶ ©\n` +
+                `          '꒷︶꒷꒥꒷‧₊˚꒷︶꒷꒥˚`;
+        }
+
+        function aplicarPresetIA(promptText) {
+            const promptEl = document.getElementById("aiPrompt");
+            if (!promptEl || promptEl.disabled) return;
+            promptEl.value = promptText;
+            actualizarVistaPreviaIA();
+        }
+
+        function restablecerIA() {
+            const nameEl = document.getElementById("aiName");
+            const promptEl = document.getElementById("aiPrompt");
+            if (nameEl.disabled) return;
+            nameEl.value = "";
+            promptEl.value = "";
+            actualizarVistaPreviaIA();
+        }
+
+        function aplicarEstadoBloqueoIA(disabled, isMaster) {
+            currentAiDisabled = Boolean(disabled);
+            const lockInputs = currentAiDisabled && !isMaster;
+            const banner = document.getElementById("ai-disabled-banner");
+            banner.style.display = currentAiDisabled ? "block" : "none";
+            if (currentAiDisabled && isMaster) {
+                banner.textContent = "⛔ Este Sub-Bot tiene la IA deshabilitada (Acceso Maestro activo: puedes ver/editar los campos, pero no responderá hasta usar !autoresponder enable).";
+            } else {
+                banner.textContent = "⛔ El autoresponder IA fue deshabilitado para este Sub-Bot por el creador.";
+            }
+
+            document.getElementById("aiName").disabled = lockInputs;
+            document.getElementById("aiPrompt").disabled = lockInputs;
+            document.getElementById("btn-reset-ai").disabled = lockInputs;
+            document.querySelectorAll("#ai-presets .preset-chip").forEach((b) => {
+                b.disabled = lockInputs;
+            });
+        }
+
         /* --- Lógica de Personalización --- */
         function actualizarVistaPrevia() {
             const imageUrl = document.getElementById("botImage").value.trim();
@@ -1215,6 +1407,8 @@
         function salirDelPanel() {
             currentPhone = "";
             currentVerifiedPin = "";
+            currentAiDisabled = false;
+            currentIsMaster = false;
             pendingSubbotData = null;
             document.getElementById("pinInput").value = "";
             document.getElementById("editor-panel").style.display = "none";
@@ -1333,10 +1527,11 @@
 
         function abrirPanelConDatos(data, isMaster = false) {
             currentPhone = data.phone;
+            currentIsMaster = Boolean(isMaster);
             document.getElementById("meta-phone").textContent = `+${data.phone}`;
             const connLabel = data.connected ? "Conectado" : "Desconectado";
             const remLabel = data.remaining ? ` · Tiempo: ${data.remaining}` : "";
-            const masterLabel = isMaster ? " · Acceso Maestro" : "";
+            const masterLabel = currentIsMaster ? " · Acceso Maestro" : "";
             document.getElementById("meta-status").textContent = `${connLabel}${remLabel}${masterLabel}`;
 
             document.getElementById("botName").value = data.config?.botName || "Raphael Bot";
@@ -1348,8 +1543,13 @@
             document.getElementById("menuSeparator").value =
                 data.config?.menuSeparator !== undefined ? data.config.menuSeparator : DEFAULT_MENU_STYLE.separator;
 
+            document.getElementById("aiName").value = data.config?.aiName || "";
+            document.getElementById("aiPrompt").value = data.config?.aiPrompt || "";
+            aplicarEstadoBloqueoIA(Boolean(data.config?.aiDisabled), currentIsMaster);
+
             actualizarVistaPrevia();
             actualizarVistaPreviaMenu();
+            actualizarVistaPreviaIA();
 
             document.getElementById("auth-gate").style.display = "none";
             document.getElementById("pin-gate").style.display = "none";
@@ -1587,25 +1787,34 @@
             const menuCmdIcon = document.getElementById("menuCmdIcon").value.trim() || DEFAULT_MENU_STYLE.cmdIcon;
             const menuDescIcon = document.getElementById("menuDescIcon").value.trim() || DEFAULT_MENU_STYLE.descIcon;
             const menuSeparator = document.getElementById("menuSeparator").value.trim();
+            const aiName = document.getElementById("aiName").value.trim().slice(0, 30);
+            const aiPrompt = document.getElementById("aiPrompt").value.trim().slice(0, 500);
             const btn = document.getElementById("btn-save");
 
             btn.disabled = true;
             btn.textContent = "Guardando...";
             setFeedback("save-feedback", "Aplicando cambios...", "info");
 
+            const payload = {
+                phone: currentPhone,
+                botName,
+                prefix,
+                menuImage,
+                menuCmdIcon,
+                menuDescIcon,
+                menuSeparator
+            };
+
+            if (!currentAiDisabled || currentIsMaster) {
+                payload.aiName = aiName;
+                payload.aiPrompt = aiPrompt;
+            }
+
             try {
                 const res = await fetch(`${API_URL}/api/subbot/config/save`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        phone: currentPhone,
-                        botName,
-                        prefix,
-                        menuImage,
-                        menuCmdIcon,
-                        menuDescIcon,
-                        menuSeparator
-                    })
+                    body: JSON.stringify(payload)
                 });
                 const data = await res.json();
 
