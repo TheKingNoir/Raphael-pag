@@ -30,5 +30,13 @@
     "rom": "./juegos/roms/contra-force.zip",
     "desc": "Clásico de NES. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "classic-nes-series-the-legend-of-zelda": {
+    "title": "CLASSIC NES SERIES - THE LEGEND OF ZELDA",
+    "console": "GBA",
+    "core": "gba",
+    "rom": "./juegos/roms/classic-nes-series-the-legend-of-zelda.gba",
+    "desc": "Clásico de GBA. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
