@@ -14,5 +14,13 @@
     "rom": "./juegos/roms/super-mario-bros-3.nes",
     "desc": "Clásico de NES. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "contra": {
+    "title": "CONTRA",
+    "console": "NES",
+    "core": "nes",
+    "rom": "./juegos/roms/contra.zip",
+    "desc": "Clásico de NES. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
