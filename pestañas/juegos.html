@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Zona de Juegos - Raphael-WA-BOT</title>
 
     <link rel="icon" type="image/jpeg" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
@@ -452,7 +452,7 @@
             height: 100%;
         }
 
-        /* Limpieza de botones táctiles centrales del emulador */
+        /* Oculta Rápido y Lento siempre */
         #game .raphael-hidden-btn {
             display: none !important;
         }
@@ -473,63 +473,50 @@
                 font-size: 0.82rem;
             }
 
-            /* Saca Select y Start del centro del juego y los manda arriba a la izquierda (zona negra) */
-            #game .ejs_virtualGamepad_bottom,
-            #game .ejs_virtualGamepad_center,
+            /* Neutraliza cualquier transform/desplazamiento del contenedor padre de Select y Start */
             #game .raphael-bottom-zone {
-                left: 12px !important;
-                right: auto !important;
-                top: 10px !important;
-                bottom: auto !important;
+                position: fixed !important;
+                inset: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
                 transform: none !important;
-                width: auto !important;
-                height: auto !important;
-                display: flex !important;
-                flex-direction: row !important;
-                align-items: center !important;
-                gap: 8px !important;
-                pointer-events: auto !important;
-            }
-
-            #game .raphael-bottom-zone .raphael-meta-btn {
-                position: static !important;
-                left: auto !important;
-                right: auto !important;
-                top: auto !important;
-                bottom: auto !important;
-                transform: none !important;
-            }
-
-            #game .ejs_virtualGamepad_parent > .raphael-btn-select {
-                position: absolute !important;
-                left: 12px !important;
-                top: 10px !important;
-                right: auto !important;
-                bottom: auto !important;
-                transform: none !important;
-            }
-
-            #game .ejs_virtualGamepad_parent > .raphael-btn-start {
-                position: absolute !important;
-                left: 78px !important;
-                top: 10px !important;
-                right: auto !important;
-                bottom: auto !important;
-                transform: none !important;
-            }
-
-            #game .raphael-meta-btn {
-                width: auto !important;
-                min-width: 56px !important;
-                height: 26px !important;
-                padding: 0 10px !important;
                 margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                pointer-events: none !important;
+            }
+
+            /* Ancla Select (abajo izquierda) y Start (abajo derecha) dentro de las franjas negras */
+            #game .raphael-btn-select,
+            #game .raphael-btn-start {
+                position: fixed !important;
+                top: auto !important;
+                bottom: 14px !important;
+                transform: none !important;
+                margin: 0 !important;
+                width: auto !important;
+                min-width: 62px !important;
+                height: 28px !important;
+                padding: 0 12px !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 font-size: 11px !important;
+                line-height: 1 !important;
                 border-radius: 999px !important;
-                opacity: 0.58 !important;
+                opacity: 0.65 !important;
+                z-index: 100001 !important;
+                pointer-events: auto !important;
+            }
+
+            #game .raphael-btn-select {
+                left: calc(24px + env(safe-area-inset-left, 0px)) !important;
+                right: auto !important;
+            }
+
+            #game .raphael-btn-start {
+                left: auto !important;
+                right: calc(24px + env(safe-area-inset-right, 0px)) !important;
             }
         }
 
@@ -712,21 +699,48 @@
                 "lento", "slow motion", "slow"
             ]);
 
+            const resolveButtonRoot = (el, txt, rootParent) => {
+                let target = el.closest(".ejs_virtualGamepad_button, [class*='virtualGamepad_button'], button") || el;
+                while (
+                    target.parentElement &&
+                    target.parentElement !== rootParent &&
+                    target.parentElement !== stage &&
+                    !target.classList.contains("ejs_virtualGamepad_button") &&
+                    !target.parentElement.classList.contains("ejs_virtualGamepad_parent") &&
+                    !target.parentElement.classList.contains("ejs_virtualGamepad_bottom") &&
+                    !target.parentElement.classList.contains("ejs_virtualGamepad_center") &&
+                    (target.parentElement.textContent || "").trim().toLowerCase() === txt
+                ) {
+                    target = target.parentElement;
+                }
+                return target;
+            };
+
             const markElement = (el, rootParent) => {
                 const txt = (el.textContent || "").trim().toLowerCase();
                 if (!txt) return;
 
                 if (hideLabels.has(txt)) {
-                    el.classList.add("raphael-hidden-btn");
+                    const target = resolveButtonRoot(el, txt, rootParent);
+                    target.classList.add("raphael-hidden-btn");
                     return;
                 }
 
                 if (txt === "select" || txt === "start") {
-                    el.classList.add("raphael-meta-btn");
-                    el.classList.add(txt === "select" ? "raphael-btn-select" : "raphael-btn-start");
-                    const parent = el.parentElement;
-                    if (parent && parent !== rootParent && parent !== stage && !parent.classList.contains("ejs_virtualGamepad_parent")) {
-                        parent.classList.add("raphael-bottom-zone");
+                    const target = resolveButtonRoot(el, txt, rootParent);
+                    target.classList.add(txt === "select" ? "raphael-btn-select" : "raphael-btn-start");
+
+                    let p = target.parentElement;
+                    while (p && p !== stage && p !== rootParent) {
+                        if (
+                            p.classList.contains("ejs_virtualGamepad_parent") ||
+                            p.classList.contains("ejs_parent") ||
+                            p.querySelector("canvas, .ejs_virtualGamepad_left, .ejs_virtualGamepad_right")
+                        ) {
+                            break;
+                        }
+                        p.classList.add("raphael-bottom-zone");
+                        p = p.parentElement;
                     }
                 }
             };
@@ -734,11 +748,11 @@
             const applyFix = () => {
                 const rootParent = stage.querySelector(".ejs_virtualGamepad_parent") || stage;
                 const btns = stage.querySelectorAll(
-                    ".ejs_virtualGamepad_button, .ejs_virtualGamepad_parent button, .ejs_virtualGamepad_parent [role='button']"
+                    ".ejs_virtualGamepad_button, [class*='virtualGamepad_button'], .ejs_virtualGamepad_parent button"
                 );
                 btns.forEach((btn) => markElement(btn, rootParent));
 
-                rootParent.querySelectorAll("div").forEach((el) => {
+                rootParent.querySelectorAll("div, span").forEach((el) => {
                     if (el.children.length > 0) return;
                     markElement(el, rootParent);
                 });
