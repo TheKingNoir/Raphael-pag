@@ -30,13 +30,5 @@
     "rom": "./juegos/roms/contra-force.zip",
     "desc": "Clásico de NES. Controles táctiles y guardado local.",
     "cover": ""
-  },
-  "legend-of-zelda-hearts-hair-comb-2871668": {
-    "title": "LEGEND OF ZELDA HEARTS HAIR COMB 2871668",
-    "console": "NES",
-    "core": "nes",
-    "rom": "./juegos/roms/legend-of-zelda-hearts-hair-comb-2871668.zip",
-    "desc": "Clásico de NES. Controles táctiles y guardado local.",
-    "cover": ""
   }
 }
