@@ -6,5 +6,13 @@
     "rom": "./juegos/roms/super-mario-bros.zip",
     "desc": "Clásico de NES. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "super-mario-bros-3": {
+    "title": "SUPER MARIO BROS. 3",
+    "console": "NES",
+    "core": "nes",
+    "rom": "./juegos/roms/super-mario-bros-3.nes",
+    "desc": "Clásico de NES. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
