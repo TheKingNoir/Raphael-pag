@@ -382,32 +382,43 @@
 
         .emu-topbar {
             flex-shrink: 0;
-            height: 48px;
-            padding: 0 14px;
+            height: 46px;
+            padding: 0 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             background: rgba(8, 13, 24, 0.96);
             border-bottom: 1px solid rgba(56, 189, 248, 0.22);
         }
 
-        .emu-back-btn {
+        .emu-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .emu-back-btn,
+        .emu-fs-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            padding: 5px 12px;
+            padding: 5px 11px;
             border-radius: 8px;
             background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.3);
             color: #e0f2fe;
             text-decoration: none;
-            font-size: 0.8rem;
+            font-family: inherit;
+            font-size: 0.78rem;
             font-weight: 500;
+            cursor: pointer;
             transition: background 0.18s ease;
         }
 
-        .emu-back-btn:hover {
+        .emu-back-btn:hover,
+        .emu-fs-btn:hover {
             background: rgba(56, 189, 248, 0.24);
         }
 
@@ -420,7 +431,7 @@
 
         .emu-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: #ffffff;
             white-space: nowrap;
@@ -439,6 +450,87 @@
         #game {
             width: 100%;
             height: 100%;
+        }
+
+        /* Limpieza de botones táctiles centrales del emulador */
+        #game .raphael-hidden-btn {
+            display: none !important;
+        }
+
+        @media (orientation: landscape) and (max-height: 540px) {
+            .emu-topbar {
+                height: 36px;
+                padding: 0 10px;
+            }
+
+            .emu-back-btn,
+            .emu-fs-btn {
+                padding: 3px 9px;
+                font-size: 0.74rem;
+            }
+
+            .emu-title {
+                font-size: 0.82rem;
+            }
+
+            /* Saca Select y Start del centro del juego y los manda arriba a la izquierda (zona negra) */
+            #game .ejs_virtualGamepad_bottom,
+            #game .ejs_virtualGamepad_center,
+            #game .raphael-bottom-zone {
+                left: 12px !important;
+                right: auto !important;
+                top: 10px !important;
+                bottom: auto !important;
+                transform: none !important;
+                width: auto !important;
+                height: auto !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 8px !important;
+                pointer-events: auto !important;
+            }
+
+            #game .raphael-bottom-zone .raphael-meta-btn {
+                position: static !important;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                bottom: auto !important;
+                transform: none !important;
+            }
+
+            #game .ejs_virtualGamepad_parent > .raphael-btn-select {
+                position: absolute !important;
+                left: 12px !important;
+                top: 10px !important;
+                right: auto !important;
+                bottom: auto !important;
+                transform: none !important;
+            }
+
+            #game .ejs_virtualGamepad_parent > .raphael-btn-start {
+                position: absolute !important;
+                left: 78px !important;
+                top: 10px !important;
+                right: auto !important;
+                bottom: auto !important;
+                transform: none !important;
+            }
+
+            #game .raphael-meta-btn {
+                width: auto !important;
+                min-width: 56px !important;
+                height: 26px !important;
+                padding: 0 10px !important;
+                margin: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                font-size: 11px !important;
+                border-radius: 999px !important;
+                opacity: 0.58 !important;
+            }
         }
 
         .emu-error {
@@ -532,7 +624,10 @@
     <!-- Vista Emulador Pantalla Completa (se activa al abrir ?game=...) -->
     <section id="emulator-view" aria-label="Emulador de juegos">
         <header class="emu-topbar">
-            <a href="#" id="emu-back" class="emu-back-btn">&larr; Catálogo</a>
+            <div class="emu-actions">
+                <a href="#" id="emu-back" class="emu-back-btn">&larr; Catálogo</a>
+                <button type="button" id="emu-fs" class="emu-fs-btn" title="Pantalla completa">&#x26F6;</button>
+            </div>
             <div class="emu-meta">
                 <span class="emu-title" id="emu-title">Raphael Arcade</span>
                 <span class="console-tag" id="emu-console">NES</span>
@@ -577,7 +672,7 @@
                     <article class="game-card glass">
                         <div class="game-info">
                             <h3 class="game-title">Sin juegos todavía</h3>
-                            <p class="game-desc">Sube el primer juego desde WhatsApp usando <b>!addjuego</b>.</p>
+                            <p class="game-desc">Sube el primer juego desde WhatsApp usando <b>!addjuego</b> o <b>!buscarrom</b>.</p>
                         </div>
                     </article>
                 `;
@@ -607,16 +702,75 @@
             }).join("");
         }
 
+        /* --- Limpia y reubica botones táctiles que tapan el juego --- */
+        function setupCleanVirtualGamepad() {
+            const stage = document.getElementById("game");
+            if (!stage) return;
+
+            const hideLabels = new Set([
+                "rápido", "rapido", "fast forward", "fast",
+                "lento", "slow motion", "slow"
+            ]);
+
+            const markElement = (el, rootParent) => {
+                const txt = (el.textContent || "").trim().toLowerCase();
+                if (!txt) return;
+
+                if (hideLabels.has(txt)) {
+                    el.classList.add("raphael-hidden-btn");
+                    return;
+                }
+
+                if (txt === "select" || txt === "start") {
+                    el.classList.add("raphael-meta-btn");
+                    el.classList.add(txt === "select" ? "raphael-btn-select" : "raphael-btn-start");
+                    const parent = el.parentElement;
+                    if (parent && parent !== rootParent && parent !== stage && !parent.classList.contains("ejs_virtualGamepad_parent")) {
+                        parent.classList.add("raphael-bottom-zone");
+                    }
+                }
+            };
+
+            const applyFix = () => {
+                const rootParent = stage.querySelector(".ejs_virtualGamepad_parent") || stage;
+                const btns = stage.querySelectorAll(
+                    ".ejs_virtualGamepad_button, .ejs_virtualGamepad_parent button, .ejs_virtualGamepad_parent [role='button']"
+                );
+                btns.forEach((btn) => markElement(btn, rootParent));
+
+                rootParent.querySelectorAll("div").forEach((el) => {
+                    if (el.children.length > 0) return;
+                    markElement(el, rootParent);
+                });
+            };
+
+            applyFix();
+            const observer = new MutationObserver(applyFix);
+            observer.observe(stage, { childList: true, subtree: true });
+        }
+
         /* --- Modo Emulador --- */
         function launchEmulator(key) {
             const emuView = document.getElementById("emulator-view");
             const backBtn = document.getElementById("emu-back");
+            const fsBtn = document.getElementById("emu-fs");
             const titleEl = document.getElementById("emu-title");
             const consoleEl = document.getElementById("emu-console");
 
             document.body.classList.add("playing-mode");
             emuView.classList.add("active");
             backBtn.href = window.location.pathname;
+
+            if (fsBtn) {
+                fsBtn.addEventListener("click", () => {
+                    const target = document.documentElement;
+                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                        (target.requestFullscreen || target.webkitRequestFullscreen)?.call(target)?.catch?.(() => {});
+                    } else {
+                        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+                    }
+                });
+            }
 
             const selected = GAMES[key];
             if (!selected) {
@@ -635,6 +789,8 @@
             document.title = `${selected.title} - Raphael Arcade`;
             titleEl.textContent = selected.title;
             consoleEl.textContent = selected.console;
+
+            setupCleanVirtualGamepad();
 
             window.EJS_player = "#game";
             window.EJS_core = selected.core;
