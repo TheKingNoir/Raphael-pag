@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Zona de Juegos - Raphael-WA-BOT</title>
 
     <link rel="icon" type="image/jpeg" href="https://files.yuki-wabot.my.id/cdn/o4L8InXt.jpeg">
@@ -46,6 +46,12 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
+        }
+
+        body.playing-mode {
+            overflow: hidden;
+            height: 100dvh;
+            touch-action: none;
         }
 
         /* Fondo eléctrico */
@@ -260,8 +266,11 @@
             height: 96px;
             border-radius: 12px;
             overflow: hidden;
-            background-color: #05080f;
+            background: linear-gradient(145deg, #0b1830 0%, #05080f 100%);
             border: 1px solid rgba(56, 189, 248, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .game-img {
@@ -269,6 +278,16 @@
             height: 100%;
             object-fit: cover;
             display: block;
+        }
+
+        .game-placeholder {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--electric-cyan);
+            text-align: center;
+            padding: 8px;
         }
 
         .game-info {
@@ -279,17 +298,37 @@
             min-width: 0;
         }
 
+        .game-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
         .game-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 600;
             color: #ffffff;
-            margin-bottom: 4px;
             letter-spacing: 0.02em;
         }
 
+        .console-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+            color: var(--electric-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
         .game-desc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             margin-bottom: 12px;
         }
@@ -319,6 +358,101 @@
 
         .btn-primary:active {
             transform: translateY(0) scale(0.98);
+        }
+
+        /* Vista de Emulador Pantalla Completa */
+        #emulator-view {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #030508;
+            flex-direction: column;
+            width: 100%;
+            height: 100dvh;
+        }
+
+        #emulator-view.active {
+            display: flex;
+        }
+
+        .emu-topbar {
+            flex-shrink: 0;
+            height: 48px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(8, 13, 24, 0.96);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .emu-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #e0f2fe;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: background 0.18s ease;
+        }
+
+        .emu-back-btn:hover {
+            background: rgba(56, 189, 248, 0.24);
+        }
+
+        .emu-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .emu-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #emu-stage {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background: #000000;
+            position: relative;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+
+        .emu-error {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+
+        .emu-error h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #ffffff;
+            font-size: 1.3rem;
         }
 
         footer {
@@ -366,225 +500,338 @@
     <!-- Badge de estado flotante -->
     <div class="status-badge-floating">
         <span class="status-dot"></span>
-        <span>En Línea</span>
+        <span>Arcade Activo</span>
     </div>
 
-    <main>
+    <main id="catalog-view">
         <section class="page-hero glass">
             <div class="logo-frame">
                 <img src="https://files.yuki-wabot.my.id/cdn/czIqrdU1.jpeg" alt="Logo Zona de Juegos">
             </div>
-            <span class="hero-kicker">Interactive Hub</span>
+            <span class="hero-kicker">Raphael Arcade</span>
             <h1>ZONA DE JUEGOS</h1>
-            <p>Explora tus juegos favoritos y contenido interactivo.</p>
+            <p>Juega clásicos retro directo desde tu navegador con controles táctiles y guardado local.</p>
         </section>
 
         <div class="section-header">
             <h2 class="section-title">Elige Tu Juego</h2>
-            <span class="section-sub">Servidores Activos</span>
+            <span class="section-sub" id="games-count">Emulador Web</span>
         </div>
 
-        <div class="games-list">
-            <article class="game-card glass">
-                <div class="game-img-container">
-                    <img src="https://files.yuki-wabot.my.id/cdn/jZlymkt3.jpeg" alt="Minecraft" class="game-img">
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">MINECRAFT</h3>
-                    <p class="game-desc">Servidor disponible para Java y Bedrock.</p>
-                    <a href="juegos/minecraft.html" class="btn-primary">
-                        Ir al Servidor &rarr;
-                    </a>
-                </div>
-            </article>
-        </div>
+        <div class="games-list" id="games-list"></div>
     </main>
 
-    <footer>
+    <footer id="page-footer">
         <p>Raphael-WA-BOT - Todos los derechos reservados.</p>
     </footer>
 
+    <!-- Vista Emulador Pantalla Completa (se activa al abrir ?game=...) -->
+    <section id="emulator-view" aria-label="Emulador de juegos">
+        <header class="emu-topbar">
+            <a href="#" id="emu-back" class="emu-back-btn">&larr; Catálogo</a>
+            <div class="emu-meta">
+                <span class="emu-title" id="emu-title">Raphael Arcade</span>
+                <span class="console-tag" id="emu-console">NES</span>
+            </div>
+        </header>
+        <div id="emu-stage">
+            <div id="game"></div>
+        </div>
+    </section>
+
     <script>
-        /* --- Fondo Eléctrico Azul Optimizado --- */
-        const canvas = document.getElementById("electric-canvas");
-        const ctx = canvas.getContext("2d", { alpha: true });
+        /* =========================================================
+           CATÁLOGO DE JUEGOS — Para agregar más, solo añade un bloque
+           ========================================================= */
+        const GAMES = {
+            mario: {
+                title: "SUPER MARIO BROS.",
+                console: "NES",
+                core: "nes",
+                rom: "./roms/mario.nes",
+                desc: "El clásico de plataformas de 1985. Controles táctiles y guardado local.",
+                cover: "" // Opcional: pega aquí el link de la portada (.jpg o .png)
+            }
+            /* Ejemplo para el próximo juego:
+            ,
+            pokemon: {
+                title: "POKÉMON ESMERALDA",
+                console: "GBA",
+                core: "gba",
+                rom: "./roms/esmeralda.gba",
+                desc: "Aventura clásica de Game Boy Advance en español.",
+                cover: ""
+            }
+            */
+        };
 
-        let width, height, dpr, isMobile;
-        let bolts = [];
-        let conduits = [];
-        let lastBoltTime = 0;
-        let lastFrameTime = 0;
-        let animId = null;
+        const params = new URLSearchParams(window.location.search);
+        const requestedGame = (params.get("game") || "").toLowerCase().trim();
+        const isPlaying = Boolean(requestedGame);
 
-        function resizeCanvas() {
-            width = window.innerWidth;
-            height = window.innerHeight;
-            isMobile = width <= 768;
-            dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            initConduits();
+        /* --- Renderizado del Catálogo --- */
+        function renderCatalog() {
+            const listEl = document.getElementById("games-list");
+            const countEl = document.getElementById("games-count");
+            const entries = Object.entries(GAMES);
+
+            countEl.textContent = `${entries.length} ${entries.length === 1 ? "Juego Activo" : "Juegos Activos"}`;
+
+            listEl.innerHTML = entries.map(([key, g]) => {
+                const media = g.cover
+                    ? `<img src="${g.cover}" alt="${g.title}" class="game-img" loading="lazy">`
+                    : `<div class="game-placeholder">${g.console}</div>`;
+
+                return `
+                    <article class="game-card glass">
+                        <div class="game-img-container">${media}</div>
+                        <div class="game-info">
+                            <div class="game-head">
+                                <h3 class="game-title">${g.title}</h3>
+                                <span class="console-tag">${g.console}</span>
+                            </div>
+                            <p class="game-desc">${g.desc}</p>
+                            <a href="?game=${encodeURIComponent(key)}" class="btn-primary">
+                                Jugar Ahora &rarr;
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
         }
 
-        function initConduits() {
-            conduits = [];
-            const count = isMobile ? 3 : 5;
-            for (let i = 0; i < count; i++) {
-                const yBase = (height / (count + 1)) * (i + 1);
-                conduits.push({
-                    yBase,
-                    amplitude: 24 + Math.random() * 40,
-                    frequency: 0.002 + Math.random() * 0.0022,
-                    phase: Math.random() * Math.PI * 2,
-                    speed: 0.005 + Math.random() * 0.006,
-                    pulsePos: Math.random(),
-                    pulseSpeed: 0.0022 + Math.random() * 0.0025
+        /* --- Modo Emulador --- */
+        function launchEmulator(key) {
+            const emuView = document.getElementById("emulator-view");
+            const backBtn = document.getElementById("emu-back");
+            const titleEl = document.getElementById("emu-title");
+            const consoleEl = document.getElementById("emu-console");
+
+            document.body.classList.add("playing-mode");
+            emuView.classList.add("active");
+            backBtn.href = window.location.pathname;
+
+            const selected = GAMES[key];
+            if (!selected) {
+                titleEl.textContent = "Juego no encontrado";
+                consoleEl.style.display = "none";
+                document.getElementById("game").innerHTML = `
+                    <div class="emu-error">
+                        <h2>Juego no encontrado</h2>
+                        <p>Revisa el enlace enviado por Raphael o elige un juego del catálogo.</p>
+                        <a href="${window.location.pathname}" class="btn-primary">Volver al Catálogo</a>
+                    </div>
+                `;
+                return;
+            }
+
+            document.title = `${selected.title} - Raphael Arcade`;
+            titleEl.textContent = selected.title;
+            consoleEl.textContent = selected.console;
+
+            window.EJS_player = "#game";
+            window.EJS_core = selected.core;
+            window.EJS_gameName = selected.title;
+            window.EJS_gameUrl = selected.rom;
+            window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+            window.EJS_language = "es-ES";
+            window.EJS_startOnLoaded = false;
+            window.EJS_color = "#00a8ff";
+
+            const script = document.createElement("script");
+            script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+            document.body.appendChild(script);
+        }
+
+        if (isPlaying) {
+            launchEmulator(requestedGame);
+        } else {
+            renderCatalog();
+            initElectricBackground();
+        }
+
+        /* --- Fondo Eléctrico Azul Optimizado (solo corre en el catálogo) --- */
+        function initElectricBackground() {
+            const canvas = document.getElementById("electric-canvas");
+            const ctx = canvas.getContext("2d", { alpha: true });
+
+            let width, height, dpr, isMobile;
+            let bolts = [];
+            let conduits = [];
+            let lastBoltTime = 0;
+            let lastFrameTime = 0;
+            let animId = null;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                isMobile = width <= 768;
+                dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initConduits();
+            }
+
+            function initConduits() {
+                conduits = [];
+                const count = isMobile ? 3 : 5;
+                for (let i = 0; i < count; i++) {
+                    const yBase = (height / (count + 1)) * (i + 1);
+                    conduits.push({
+                        yBase,
+                        amplitude: 24 + Math.random() * 40,
+                        frequency: 0.002 + Math.random() * 0.0022,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.005 + Math.random() * 0.006,
+                        pulsePos: Math.random(),
+                        pulseSpeed: 0.0022 + Math.random() * 0.0025
+                    });
+                }
+            }
+
+            function buildLightningPath(x1, y1, x2, y2, displace) {
+                if (displace < 10) {
+                    return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+                }
+                const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+                const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
+                const left = buildLightningPath(x1, y1, midX, midY, displace * 0.55);
+                const right = buildLightningPath(midX, midY, x2, y2, displace * 0.55);
+                return left.slice(0, -1).concat(right);
+            }
+
+            function spawnBolt() {
+                const fromLeft = Math.random() > 0.5;
+                const startX = fromLeft ? -20 : width + 20;
+                const startY = Math.random() * height;
+                const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
+                const endY = startY + (Math.random() - 0.5) * 300;
+
+                const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
+                const branches = [];
+
+                const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
+                for (let i = 0; i < branchCount; i++) {
+                    const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
+                    const origin = mainPath[idx];
+                    if (origin) {
+                        const bx = origin.x + (Math.random() - 0.5) * 180;
+                        const by = origin.y + (Math.random() - 0.5) * 160;
+                        branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
+                    }
+                }
+
+                bolts.push({
+                    path: mainPath,
+                    branches,
+                    alpha: 0.9,
+                    decay: 0.025 + Math.random() * 0.02
                 });
             }
-        }
 
-        function buildLightningPath(x1, y1, x2, y2, displace) {
-            if (displace < 10) {
-                return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
-            }
-            const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
-            const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
-            const left = buildLightningPath(x1, y1, midX, midY, displace * 0.55);
-            const right = buildLightningPath(midX, midY, x2, y2, displace * 0.55);
-            return left.slice(0, -1).concat(right);
-        }
-
-        function spawnBolt() {
-            const fromLeft = Math.random() > 0.5;
-            const startX = fromLeft ? -20 : width + 20;
-            const startY = Math.random() * height;
-            const endX = fromLeft ? width * (0.45 + Math.random() * 0.6) : width * (Math.random() * 0.55);
-            const endY = startY + (Math.random() - 0.5) * 300;
-
-            const mainPath = buildLightningPath(startX, startY, endX, endY, 100);
-            const branches = [];
-
-            const branchCount = isMobile ? 1 : 1 + Math.floor(Math.random() * 2);
-            for (let i = 0; i < branchCount; i++) {
-                const idx = Math.floor(mainPath.length * (0.25 + Math.random() * 0.5));
-                const origin = mainPath[idx];
-                if (origin) {
-                    const bx = origin.x + (Math.random() - 0.5) * 180;
-                    const by = origin.y + (Math.random() - 0.5) * 160;
-                    branches.push(buildLightningPath(origin.x, origin.y, bx, by, 50));
-                }
-            }
-
-            bolts.push({
-                path: mainPath,
-                branches,
-                alpha: 0.9,
-                decay: 0.025 + Math.random() * 0.02
-            });
-        }
-
-        function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
-            if (points.length < 2) return;
-            ctx.beginPath();
-            ctx.moveTo(points[0].x, points[0].y);
-            for (let i = 1; i < points.length; i++) {
-                ctx.lineTo(points[i].x, points[i].y);
-            }
-            ctx.lineWidth = outerWidth;
-            ctx.strokeStyle = outerColor;
-            ctx.stroke();
-
-            ctx.lineWidth = innerWidth;
-            ctx.strokeStyle = innerColor;
-            ctx.stroke();
-        }
-
-        function animate(timestamp) {
-            animId = requestAnimationFrame(animate);
-
-            const frameInterval = isMobile ? 33 : 16;
-            if (timestamp - lastFrameTime < frameInterval) return;
-            lastFrameTime = timestamp;
-
-            ctx.clearRect(0, 0, width, height);
-
-            const step = isMobile ? 42 : 30;
-            for (const c of conduits) {
-                c.phase += c.speed;
-                c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
-
+            function drawGlowPath(points, outerWidth, outerColor, innerWidth, innerColor) {
+                if (points.length < 2) return;
                 ctx.beginPath();
-                const pts = [];
-                for (let x = -step; x <= width + step; x += step) {
-                    const y = c.yBase
-                        + Math.sin(x * c.frequency + c.phase) * c.amplitude
-                        + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.28);
-                    pts.push({ x, y });
-                    if (x === -step) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(points[i].x, points[i].y);
                 }
-
-                ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
-                ctx.lineWidth = 1;
+                ctx.lineWidth = outerWidth;
+                ctx.strokeStyle = outerColor;
                 ctx.stroke();
 
-                const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
-                const segStart = Math.max(0, pulseCenter - 3);
-                const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
-                const segment = pts.slice(segStart, segEnd + 1);
-
-                drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
+                ctx.lineWidth = innerWidth;
+                ctx.strokeStyle = innerColor;
+                ctx.stroke();
             }
 
-            if (timestamp - lastBoltTime > 2000 + Math.random() * 2400) {
-                spawnBolt();
-                lastBoltTime = timestamp;
-            }
-
-            for (let i = bolts.length - 1; i >= 0; i--) {
-                const b = bolts[i];
-                const flicker = b.alpha * (0.78 + Math.random() * 0.22);
-
-                drawGlowPath(
-                    b.path,
-                    6,
-                    `rgba(0, 168, 255, ${flicker * 0.25})`,
-                    1.3,
-                    `rgba(224, 242, 254, ${flicker * 0.9})`
-                );
-
-                for (const br of b.branches) {
-                    drawGlowPath(
-                        br,
-                        3.5,
-                        `rgba(14, 165, 233, ${flicker * 0.2})`,
-                        0.8,
-                        `rgba(186, 230, 253, ${flicker * 0.7})`
-                    );
-                }
-
-                b.alpha -= b.decay;
-                if (b.alpha <= 0) {
-                    bolts.splice(i, 1);
-                }
-            }
-        }
-
-        document.addEventListener("visibilitychange", () => {
-            if (document.hidden) {
-                if (animId) cancelAnimationFrame(animId);
-                animId = null;
-            } else if (!animId) {
-                lastFrameTime = 0;
+            function animate(timestamp) {
                 animId = requestAnimationFrame(animate);
-            }
-        });
 
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-        spawnBolt();
-        animId = requestAnimationFrame(animate);
+                const frameInterval = isMobile ? 33 : 16;
+                if (timestamp - lastFrameTime < frameInterval) return;
+                lastFrameTime = timestamp;
+
+                ctx.clearRect(0, 0, width, height);
+
+                const step = isMobile ? 42 : 30;
+                for (const c of conduits) {
+                    c.phase += c.speed;
+                    c.pulsePos = (c.pulsePos + c.pulseSpeed) % 1;
+
+                    ctx.beginPath();
+                    const pts = [];
+                    for (let x = -step; x <= width + step; x += step) {
+                        const y = c.yBase
+                            + Math.sin(x * c.frequency + c.phase) * c.amplitude
+                            + Math.cos(x * c.frequency * 2.1 - c.phase * 1.4) * (c.amplitude * 0.28);
+                        pts.push({ x, y });
+                        if (x === -step) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+
+                    ctx.strokeStyle = "rgba(14, 165, 233, 0.14)";
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+
+                    const pulseCenter = Math.floor(c.pulsePos * (pts.length - 1));
+                    const segStart = Math.max(0, pulseCenter - 3);
+                    const segEnd = Math.min(pts.length - 1, pulseCenter + 3);
+                    const segment = pts.slice(segStart, segEnd + 1);
+
+                    drawGlowPath(segment, 5, "rgba(0, 168, 255, 0.22)", 1.3, "rgba(224, 242, 254, 0.8)");
+                }
+
+                if (timestamp - lastBoltTime > 2000 + Math.random() * 2400) {
+                    spawnBolt();
+                    lastBoltTime = timestamp;
+                }
+
+                for (let i = bolts.length - 1; i >= 0; i--) {
+                    const b = bolts[i];
+                    const flicker = b.alpha * (0.78 + Math.random() * 0.22);
+
+                    drawGlowPath(
+                        b.path,
+                        6,
+                        `rgba(0, 168, 255, ${flicker * 0.25})`,
+                        1.3,
+                        `rgba(224, 242, 254, ${flicker * 0.9})`
+                    );
+
+                    for (const br of b.branches) {
+                        drawGlowPath(
+                            br,
+                            3.5,
+                            `rgba(14, 165, 233, ${flicker * 0.2})`,
+                            0.8,
+                            `rgba(186, 230, 253, ${flicker * 0.7})`
+                        );
+                    }
+
+                    b.alpha -= b.decay;
+                    if (b.alpha <= 0) {
+                        bolts.splice(i, 1);
+                    }
+                }
+            }
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    if (animId) cancelAnimationFrame(animId);
+                    animId = null;
+                } else if (!animId) {
+                    lastFrameTime = 0;
+                    animId = requestAnimationFrame(animate);
+                }
+            });
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+            spawnBolt();
+            animId = requestAnimationFrame(animate);
+        }
     </script>
 
     <!-- Navegación centralizada (Sidebar PC + Dock Móvil) -->
