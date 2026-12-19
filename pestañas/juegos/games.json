@@ -62,5 +62,13 @@
     "rom": "./juegos/roms/pokemon-radical-red.gba",
     "desc": "Clásico de GBA. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "pokemon-green": {
+    "title": "POKEMON GREEN",
+    "console": "Game Boy",
+    "core": "gb",
+    "rom": "./juegos/roms/pokemon-green.zip",
+    "desc": "Clásico de Game Boy. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
