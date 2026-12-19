@@ -38,5 +38,13 @@
     "rom": "./juegos/roms/classic-nes-series-the-legend-of-zelda.gba",
     "desc": "Clásico de GBA. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "pokemon-crystal-version": {
+    "title": "POKEMON - CRYSTAL VERSION",
+    "console": "Game Boy Color",
+    "core": "gbc",
+    "rom": "./juegos/roms/pokemon-crystal-version.gbc",
+    "desc": "Clásico de Game Boy Color. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
