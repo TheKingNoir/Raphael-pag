@@ -70,5 +70,13 @@
     "rom": "./juegos/roms/pokemon-green.zip",
     "desc": "Clásico de Game Boy. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "pokemon-impact": {
+    "title": "POKEMON IMPACT",
+    "console": "Game Boy Color",
+    "core": "gbc",
+    "rom": "./juegos/roms/pokemon-impact.gbc",
+    "desc": "Clásico de Game Boy Color. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
