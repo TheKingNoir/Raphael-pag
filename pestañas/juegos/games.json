@@ -46,5 +46,13 @@
     "rom": "./juegos/roms/pokemon-crystal-version.gbc",
     "desc": "Clásico de Game Boy Color. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "pokemon-odyssey": {
+    "title": "POKEMON - ODYSSEY",
+    "console": "GBA",
+    "core": "gba",
+    "rom": "./juegos/roms/pokemon-odyssey.gba",
+    "desc": "Clásico de GBA. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
