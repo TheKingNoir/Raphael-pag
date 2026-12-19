@@ -54,6 +54,10 @@
             touch-action: none;
         }
 
+        body.playing-mode .status-badge-floating {
+            display: none;
+        }
+
         /* Fondo eléctrico */
         #electric-canvas {
             position: fixed;
@@ -515,7 +519,7 @@
 
         <div class="section-header">
             <h2 class="section-title">Elige Tu Juego</h2>
-            <span class="section-sub" id="games-count">Emulador Web</span>
+            <span class="section-sub" id="games-count">Cargando...</span>
         </div>
 
         <div class="games-list" id="games-list"></div>
@@ -541,29 +545,20 @@
 
     <script>
         /* =========================================================
-           CATÁLOGO DE JUEGOS — Para agregar más, solo añade un bloque
+           CATÁLOGO AUTOMÁTICO (lee desde ./juegos/games.json)
            ========================================================= */
-        const GAMES = {
-            mario: {
-                title: "SUPER MARIO BROS.",
-                console: "NES",
-                core: "nes",
-                rom: "./roms/mario.nes",
-                desc: "El clásico de plataformas de 1985. Controles táctiles y guardado local.",
-                cover: "" // Opcional: pega aquí el link de la portada (.jpg o .png)
+        let GAMES = {};
+
+        async function loadGamesCatalog() {
+            try {
+                const res = await fetch(`./juegos/games.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return {};
+                const data = await res.json();
+                return data && typeof data === "object" ? data : {};
+            } catch {
+                return {};
             }
-            /* Ejemplo para el próximo juego:
-            ,
-            pokemon: {
-                title: "POKÉMON ESMERALDA",
-                console: "GBA",
-                core: "gba",
-                rom: "./roms/esmeralda.gba",
-                desc: "Aventura clásica de Game Boy Advance en español.",
-                cover: ""
-            }
-            */
-        };
+        }
 
         const params = new URLSearchParams(window.location.search);
         const requestedGame = (params.get("game") || "").toLowerCase().trim();
@@ -576,6 +571,18 @@
             const entries = Object.entries(GAMES);
 
             countEl.textContent = `${entries.length} ${entries.length === 1 ? "Juego Activo" : "Juegos Activos"}`;
+
+            if (!entries.length) {
+                listEl.innerHTML = `
+                    <article class="game-card glass">
+                        <div class="game-info">
+                            <h3 class="game-title">Sin juegos todavía</h3>
+                            <p class="game-desc">Sube el primer juego desde WhatsApp usando <b>!addjuego</b>.</p>
+                        </div>
+                    </article>
+                `;
+                return;
+            }
 
             listEl.innerHTML = entries.map(([key, g]) => {
                 const media = g.cover
@@ -590,7 +597,7 @@
                                 <h3 class="game-title">${g.title}</h3>
                                 <span class="console-tag">${g.console}</span>
                             </div>
-                            <p class="game-desc">${g.desc}</p>
+                            <p class="game-desc">${g.desc || "Clásico retro jugable en navegador."}</p>
                             <a href="?game=${encodeURIComponent(key)}" class="btn-primary">
                                 Jugar Ahora &rarr;
                             </a>
@@ -643,14 +650,17 @@
             document.body.appendChild(script);
         }
 
-        if (isPlaying) {
-            launchEmulator(requestedGame);
-        } else {
-            renderCatalog();
-            initElectricBackground();
-        }
+        (async () => {
+            GAMES = await loadGamesCatalog();
+            if (isPlaying) {
+                launchEmulator(requestedGame);
+            } else {
+                renderCatalog();
+                initElectricBackground();
+            }
+        })();
 
-        /* --- Fondo Eléctrico Azul Optimizado (solo corre en el catálogo) --- */
+        /* --- Fondo Eléctrico Azul Optimizado --- */
         function initElectricBackground() {
             const canvas = document.getElementById("electric-canvas");
             const ctx = canvas.getContext("2d", { alpha: true });
