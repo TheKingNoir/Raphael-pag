@@ -54,5 +54,13 @@
     "rom": "./juegos/roms/pokemon-odyssey.gba",
     "desc": "Clásico de GBA. Controles táctiles y guardado local.",
     "cover": ""
+  },
+  "pokemon-radical-red": {
+    "title": "POKEMON RADICAL RED",
+    "console": "GBA",
+    "core": "gba",
+    "rom": "./juegos/roms/pokemon-radical-red.gba",
+    "desc": "Clásico de GBA. Controles táctiles y guardado local.",
+    "cover": ""
   }
 }
